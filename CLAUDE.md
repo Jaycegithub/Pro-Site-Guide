@@ -1,0 +1,30 @@
+# ProSiteGuide: standing rules for Claude
+
+These are the owner's instructions. Follow them in every session.
+
+## Blog content
+
+- **No duplicate or same-idea articles.** Before adding any topic to a plan, and again before writing it,
+  check it against ALL posts on prositeguide.com (published, scheduled and draft): titles AND every H2/H3
+  heading. If an existing article already covers the topic, or has a section on it, choose a different topic.
+  Record the result in the "Duplicate check" column of the Daily Blog Plan sheet.
+- Every article is at least 2,000 words.
+- Audience is general (small businesses, professionals, creators). Do not write new articles for law firms only.
+- Add affiliate links only where they genuinely fit (Automattic: WordPress.com, Jetpack, Pressable, WooCommerce,
+  Akismet, Sensei, WP Job Manager; Namecheap). Use rel="sponsored nofollow noopener".
+- Verify facts on official sources before publishing; leave out anything that can't be confirmed.
+- After publishing or scheduling, confirm the post is actually live (scheduled posts have missed their time before).
+
+## Keywords Everywhere credits
+
+- Credits must last until November 2027. Check the "Keyword Bank" tab before spending credits and never pay
+  for the same keyword twice. Log every run in the "KE Credit Budget" tab.
+
+## Planning spreadsheet
+
+- Google Sheet ID: 175OG7f6SlBm-aY2Yho4GUsIg-5na-vVNt-99Do4CAR0 (tabs: Dec Ranking Plan, Social Media Plan,
+  Post Captions, KE Credit Budget, Keyword Bank, Weekly Scorecard, Daily Blog Plan, Competitors).
+
+## Never commit credentials
+
+- Never write passwords, API keys or auth headers into files in this repository.
