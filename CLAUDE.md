@@ -25,6 +25,10 @@ These are the owner's instructions. Follow them in every session.
 - Google Sheet ID: 175OG7f6SlBm-aY2Yho4GUsIg-5na-vVNt-99Do4CAR0 (tabs: Dec Ranking Plan, Social Media Plan,
   Post Captions, KE Credit Budget, Keyword Bank, Weekly Scorecard, Daily Blog Plan, Competitors).
 
+## Daily article
+
+- The daily article process is in `content/tools/RUNBOOK.md`; the tools are in `content/tools/`.
+
 ## Never commit credentials
 
 - Never write passwords, API keys or auth headers into files in this repository.
