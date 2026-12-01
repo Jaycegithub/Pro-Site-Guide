@@ -1,6 +1,8 @@
 # WhatsApp button reel: posting details
 
-Video: `whatsapp-button-reel.mp4` (22.6 s, 1080 x 1920, 9:16)
+Video: `whatsapp-button-reel-no-music.mp4` (22.6 s, 1080 x 1920, 9:16): voice + sound effects only.
+Add a trending sound in the Facebook/Instagram/YouTube editor at about 10 to 15% volume so the voice stays clear.
+(`whatsapp-button-reel.mp4` is the older version with synthesized music.)
 Cover: `cover.png` (the "0 calls" smash frame) or pick the 1.3 s frame in the app.
 Article: https://prositeguide.com/whatsapp-button-website/
 Best time to post: 9 to 10 PM Philippine time (US morning).
