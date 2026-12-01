@@ -29,31 +29,88 @@ Follow for more website fixes in 30 seconds. 🔧
 
 ---
 
-## YouTube Short
+## YouTube Short (all upload fields, in YouTube Studio order)
 
-**Title** (under 100 characters):
-Your Customers Stopped Calling? Add a FREE WhatsApp Button to Your Website #shorts
+**File:** `whatsapp-button-reel-no-music.mp4` (22.6 s, vertical, so YouTube treats it as a Short)
+
+### Details
+**Title** (100 characters max):
+```
+Your Customers Stopped Calling? Add a FREE WhatsApp Button to Your Website #Shorts
+```
 
 **Description:**
+```
 Your customers would rather message than call. Add a free WhatsApp chat button to your website in 2 minutes using WhatsApp's official click-to-chat link.
 
 How it works:
 1. Type wa.me/ followed by your phone number
-2. Use your country code. No + sign, no leading zero, no dashes or spaces
+2. Start with your country code. No + sign, no leading zero, no dashes or spaces
 3. Add ?text= to pre-fill a message (spaces become %20)
-4. Paste the link on a button on your website
+4. Paste the link on a "Chat on WhatsApp" button on your website
 
-Full step-by-step guide, including WordPress, Jetpack's WhatsApp block and free floating-button plugins:
+📖 Full step-by-step guide (WordPress, Wix, Squarespace, floating buttons):
 https://prositeguide.com/whatsapp-button-website/
 
-More free website guides for small businesses: https://prositeguide.com
+🔒 Free privacy policy template (mention WhatsApp in it):
+https://prositeguide.com/website-privacy-policy/
 
-#shorts #WhatsApp #WebsiteTips #SmallBusiness #WordPress
+🆓 More free website guides: https://prositeguide.com
 
-**Tags:** whatsapp button for website, whatsapp click to chat, wa.me link, add whatsapp to website, whatsapp chat button, small business website tips, wordpress whatsapp, website tips
+Comment "WHATSAPP" and I'll reply with the guide.
 
-**Pinned comment:**
-Free guide with all the steps: https://prositeguide.com/whatsapp-button-website/ What's the first thing customers ask you when they message? 👇
+#Shorts #WhatsApp #WebsiteTips #SmallBusiness #WordPress
+```
+
+**Thumbnail:** Shorts use a frame from the video. In the YouTube app, before posting, tap the cover/edit thumbnail option and pick the "📵 0 calls" frame (about 1.3 s).
+
+**Playlists:** create and add to a playlist called `Website Fixes in 30 Seconds` (add all future Shorts to it).
+
+**Audience:** No, it's not made for kids.
+
+**Age restriction (advanced):** No, don't restrict.
+
+### Show more
+**Paid promotion:** leave unticked (no sponsor or affiliate link in this video).
+
+**Altered content:** No. It's a cartoon character with a narrator voice, not a realistic person or real event.
+
+**Automatic chapters:** leave on (no effect on Shorts).
+
+**Featured places:** leave as is.
+
+**Tags** (comma-separated, under 500 characters):
+```
+whatsapp button for website, add whatsapp to website, whatsapp click to chat, wa.me link, whatsapp chat button, whatsapp link for website, whatsapp business, small business website, website tips, wordpress whatsapp, contact button website, prositeguide
+```
+
+**Language:** English
+**Caption certification:** None
+**Recording date / location:** leave blank
+**License:** Standard YouTube License
+**Distribution:** Everywhere. Allow embedding: ticked. Publish to subscriptions feed and notify subscribers: ticked.
+**Shorts remixing:** Allow video and audio remixing (people remixing it can bring new viewers).
+**Category:** Howto & Style
+**Comments and ratings:** On. Hold potentially inappropriate comments for review. Sort by: Top. Show how many viewers like this video: ticked.
+
+### Video elements
+**Related video:** `Who is ProSiteGuide?` (your channel trailer). It shows as a link under the Short.
+(End screens and cards are not available on Shorts.)
+
+### Checks
+Wait for "No issues found" (copyright check).
+
+### Visibility
+Public. Or **Schedule** for **9:00 PM Philippine time** today (US morning).
+
+### After it's live
+**Pinned comment** (post from your channel, then ⋮ → Pin):
+```
+Free step-by-step guide 👉 https://prositeguide.com/whatsapp-button-website/
+
+What's the first thing customers ask you when they message? 👇
+```
+**Music:** if you upload from the app, tap Sound and add a trending track at about 10 to 15% volume.
 
 ---
 
