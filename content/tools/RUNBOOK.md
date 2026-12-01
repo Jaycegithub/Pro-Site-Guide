@@ -12,6 +12,10 @@ Follow `/CLAUDE.md` (standing rules) as well as this file.
 - Google Sheet: `175OG7f6SlBm-aY2Yho4GUsIg-5na-vVNt-99Do4CAR0`. Today's row in the "Daily Blog Plan" tab:
   Nov 30 is row 9, December day D is row 9 + D. Columns: D primary keyword, E secondary keywords,
   I angle, J title, K slug, M internal links, N affiliate/money angle, O Done, P Live URL, Q duplicate check.
+- If the Google Sheets tools are not available (scheduled runs have no connectors), use
+  `content/tools/december_plan.json` (same plan: title, slug, keywords, angle, links and the tips the article
+  must cover) and say in the report that the sheet still needs updating. Before writing, check WordPress for a
+  post with that slug; if it already exists, the article is done.
 - The "Post Captions" tab (row 5 + D for December day D) holds the social captions for the article.
   The article MUST cover the tips listed in that day's Facebook caption, so the captions stay accurate.
 

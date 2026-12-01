@@ -1,0 +1,650 @@
+[
+ {
+  "date": "2026-11-30",
+  "sheet_row": 9,
+  "captions_row": 5,
+  "title": "Privacy Policy Template for Small Business Websites (Free)",
+  "slug": "website-privacy-policy",
+  "primary_keyword": "privacy policy template",
+  "secondary_keywords": "privacy policy generator free; do i need a privacy policy on my website; privacy policy for small business website",
+  "angle": "Plain-English: when you need one, what it must cover, the free WordPress built-in page, with a clear not-legal-advice note",
+  "internal_links": "best-wordpress-plugins-law-firms; ga4-search-console-law-firms",
+  "affiliate_or_money": "Services: website setup",
+  "social_hook": "Does your website have a privacy policy? If you collect emails or use Google Analytics, you probably need one.",
+  "tips_the_article_must_cover": [
+   "What you collect",
+   "Why you collect it",
+   "Who you share it with (host, email tool, payments)",
+   "How long you keep it",
+   "How people can contact you about their data"
+  ],
+  "status": "published"
+ },
+ {
+  "date": "2026-12-01",
+  "sheet_row": 10,
+  "captions_row": 6,
+  "title": "How to Add a WhatsApp Button to Your Website (Free)",
+  "slug": "whatsapp-button-website",
+  "primary_keyword": "how to add whatsapp button to website",
+  "secondary_keywords": "whatsapp chat button for website; whatsapp link for website; click to chat whatsapp wordpress",
+  "angle": "Free click-to-chat link method (no plugin) plus WordPress options, with privacy and speed notes",
+  "internal_links": "law-firm-website-speed; check-website-on-mobile",
+  "affiliate_or_money": "Services: website setup",
+  "social_hook": "Many customers would rather message than call. Add a WhatsApp button to your website in minutes, for free.",
+  "tips_the_article_must_cover": [
+   "Use WhatsApp's free click-to-chat link: wa.me/ + your number in international format",
+   "Put it on your contact page and as a button on mobile",
+   "Add a pre-filled message so people know what to write",
+   "Mention WhatsApp in your privacy policy"
+  ],
+  "status": "published"
+ },
+ {
+  "date": "2026-12-02",
+  "sheet_row": 11,
+  "captions_row": 7,
+  "title": "How to Check If a Website Is Safe (Before You Buy or Log In)",
+  "slug": "check-website-safe",
+  "primary_keyword": "how to check if a website is safe",
+  "secondary_keywords": "is this website safe; website safety checker; how to tell if a website is legit",
+  "angle": "Owner-friendly and buyer-friendly: 8 free checks (address, HTTPS, Google Safe Browsing, reviews, contact details, payment methods) plus what to do if you already paid",
+  "internal_links": "who-hosts-a-website; check-who-owns-a-domain",
+  "affiliate_or_money": "Services: website security",
+  "social_hook": "Not sure a website is safe to buy from? Check these things before you enter your card details.",
+  "tips_the_article_must_cover": [
+   "Check the web address carefully for misspellings",
+   "Look for HTTPS, but remember it alone doesn't prove a site is honest",
+   "Use Google's free Safe Browsing site status checker",
+   "Search the business name plus 'reviews' or 'scam'",
+   "Never pay an unknown site by bank transfer or gift card"
+  ],
+  "status": "planned"
+ },
+ {
+  "date": "2026-12-03",
+  "sheet_row": 12,
+  "captions_row": 8,
+  "title": "How to Create a Newsletter for Your Small Business (Free)",
+  "slug": "create-a-newsletter",
+  "primary_keyword": "how to create a newsletter",
+  "secondary_keywords": "email newsletter for small business; free newsletter tool; how to grow an email list",
+  "angle": "Vendor-neutral start plan: list, signup form, first 3 emails, rules (consent, unsubscribe); free options incl. Jetpack Newsletter for WordPress",
+  "internal_links": "jetpack-review; law-firm-business-email",
+  "affiliate_or_money": "Affiliate: Jetpack (Newsletter)",
+  "social_hook": "Social media reach goes up and down. Your email list belongs to you.",
+  "tips_the_article_must_cover": [
+   "Pick one email tool (many have free plans)",
+   "Add a sign-up form with a clear reason to join",
+   "Send a welcome email straight away",
+   "Send on a regular schedule, even once a month",
+   "Every email needs an unsubscribe link"
+  ],
+  "status": "planned"
+ },
+ {
+  "date": "2026-12-04",
+  "sheet_row": 13,
+  "captions_row": 9,
+  "title": "Website Not Loading? An Owner's Checklist to Fix It",
+  "slug": "website-not-loading",
+  "primary_keyword": "website not loading",
+  "secondary_keywords": "why is my website down; website not loading on chrome; website not loading on iphone; is my website down for everyone",
+  "angle": null,
+  "internal_links": null,
+  "affiliate_or_money": null,
+  "social_hook": "Website down? Check these things before you panic.",
+  "tips_the_article_must_cover": [
+   "Check if it's down for everyone or just you",
+   "Check your domain hasn't expired",
+   "Check your hosting account and status page",
+   "Look for an expired SSL certificate",
+   "Undo the last plugin or theme update"
+  ],
+  "status": "planned"
+ },
+ {
+  "date": "2026-12-05",
+  "sheet_row": 14,
+  "captions_row": 10,
+  "title": "What Is a Favicon? How to Make and Add One (Free)",
+  "slug": "favicon",
+  "primary_keyword": "what is a favicon",
+  "secondary_keywords": "favicon wordpress; site icon; favicon size",
+  "angle": "Owner-friendly: right size, WordPress Site Icon, Wix/Squarespace steps, why it shows in Google results",
+  "internal_links": "how-to-start-a-wordpress-website",
+  "affiliate_or_money": "Services: branding / logo",
+  "social_hook": "That tiny icon in the browser tab also shows next to your site in Google results.",
+  "tips_the_article_must_cover": [
+   "It's the small icon in the browser tab",
+   "It also shows next to your site in Google results",
+   "Use a simple square version of your logo",
+   "In WordPress, upload it as the Site Icon (at least 512 x 512 px)"
+  ],
+  "status": "planned"
+ },
+ {
+  "date": "2026-12-06",
+  "sheet_row": 15,
+  "captions_row": 11,
+  "title": "How to Add a Google Map to Your Website (Free)",
+  "slug": "embed-google-map",
+  "primary_keyword": "how to embed google maps on website",
+  "secondary_keywords": "add google map to website; google map wordpress; embed map without api key",
+  "angle": "Free embed method without an API key, plus a speed tip (load on click) and mobile check",
+  "internal_links": "google-business-profile-law-firms; law-firm-website-speed",
+  "affiliate_or_money": "Services: local SEO",
+  "social_hook": "Make it easy to find you: add a Google Map to your contact page for free.",
+  "tips_the_article_must_cover": [
+   "Find your business on Google Maps",
+   "Click Share, then Embed a map",
+   "Paste the code into your contact page",
+   "Free, no API key needed",
+   "Make sure the address matches your Google Business Profile"
+  ],
+  "status": "planned"
+ },
+ {
+  "date": "2026-12-07",
+  "sheet_row": 16,
+  "captions_row": 12,
+  "title": "How to Create a Portfolio Website (Free and Paid Options)",
+  "slug": "portfolio-website",
+  "primary_keyword": "how to create a portfolio website",
+  "secondary_keywords": "portfolio website examples; free portfolio website; portfolio website for designers",
+  "angle": "Step-by-step for creators and freelancers: platform choice (WordPress.com, WordPress + theme, builders), what to include per project, real structure",
+  "internal_links": "how-to-start-a-wordpress-website; how-to-choose-a-domain-name",
+  "affiliate_or_money": "Affiliate: WordPress.com, Namecheap; services: portfolio site build",
+  "social_hook": "Your best work deserves better than a social media grid. Here's how to build a portfolio website.",
+  "tips_the_article_must_cover": [
+   "Pick 6 to 12 of your best projects, not everything",
+   "Show the result and the problem you solved for each",
+   "Add a short About section and a clear contact button",
+   "Use your own domain name"
+  ],
+  "status": "planned"
+ },
+ {
+  "date": "2026-12-08",
+  "sheet_row": 17,
+  "captions_row": 13,
+  "title": "How to Get Your Business Found on ChatGPT (and What llms.txt Does)",
+  "slug": "get-business-found-on-chatgpt",
+  "primary_keyword": "what is llms.txt",
+  "secondary_keywords": "how to get my business on chatgpt; rank on chatgpt; get your business listed on chatgpt; llms.txt",
+  "angle": null,
+  "internal_links": null,
+  "affiliate_or_money": null,
+  "social_hook": "People now ask ChatGPT for recommendations. Can it find your business?",
+  "tips_the_article_must_cover": [
+   "Use the same business name, address and phone everywhere online",
+   "Have clear pages that say what you do and where",
+   "Earn reviews and mentions on trusted sites",
+   "llms.txt is a simple file some sites add for AI tools; it helps, but it's not a guarantee"
+  ],
+  "status": "planned"
+ },
+ {
+  "date": "2026-12-09",
+  "sheet_row": 18,
+  "captions_row": 14,
+  "title": "How to Stop Spam Comments on WordPress (or Turn Them Off)",
+  "slug": "stop-wordpress-comment-spam",
+  "primary_keyword": "how to stop spam comments on wordpress",
+  "secondary_keywords": "disable comments wordpress; wordpress comment spam; akismet",
+  "angle": "Decide first: turn comments off (most business sites) or filter them; built-in settings, Akismet, and closing old posts",
+  "internal_links": "best-wordpress-plugins-law-firms; law-firm-website-security-checklist",
+  "affiliate_or_money": "Affiliate: Akismet, Jetpack",
+  "social_hook": "Getting dozens of spam comments? Most business sites can turn comments off in a minute.",
+  "tips_the_article_must_cover": [
+   "Most business sites don't need blog comments",
+   "Turn them off in Settings > Discussion",
+   "Or close comments on older posts automatically",
+   "Keeping comments? Use Akismet to filter spam"
+  ],
+  "status": "planned"
+ },
+ {
+  "date": "2026-12-10",
+  "sheet_row": 19,
+  "captions_row": 15,
+  "title": "How to Make an Invoice (Free Template + Free Software)",
+  "slug": "how-to-make-an-invoice",
+  "primary_keyword": "how to make an invoice",
+  "secondary_keywords": "free invoice software; invoice app for freelancers; how to make an invoice",
+  "angle": "Verified free-plan limits side by side for freelancers and small businesses; checked on official pricing pages before publishing",
+  "internal_links": "e-signature-law-firms; appointment-scheduling-law-firms",
+  "affiliate_or_money": "Affiliate: WooCommerce (if selling online); services",
+  "social_hook": "Getting paid faster starts with a clear invoice. Free template inside.",
+  "tips_the_article_must_cover": [
+   "Your business name, contact details and an invoice number",
+   "Invoice date, due date and payment terms",
+   "A clear list of what you did and the price",
+   "How to pay you",
+   "Check your local tax rules"
+  ],
+  "status": "planned"
+ },
+ {
+  "date": "2026-12-11",
+  "sheet_row": 20,
+  "captions_row": 16,
+  "title": "How to Duplicate a Page in WordPress (3 Easy Ways)",
+  "slug": "duplicate-page-wordpress",
+  "primary_keyword": "how to duplicate a page in wordpress",
+  "secondary_keywords": "duplicate post wordpress; copy page wordpress; elementor duplicate page",
+  "angle": "All 3 methods (no plugin, page builder, plugin) with when to use each, plus the SEO step most guides skip (unique title and description)",
+  "internal_links": "best-wordpress-plugins-law-firms; how-to-start-a-wordpress-website",
+  "affiliate_or_money": "Services: WordPress help",
+  "social_hook": "Need a new page that looks like an existing one? Duplicate it instead of starting from scratch.",
+  "tips_the_article_must_cover": [
+   "Block editor: use 'Copy all blocks' and paste them into a new page",
+   "Page builders like Elementor can save a page as a template",
+   "A duplicate plugin copies the page in one click",
+   "Change the title, URL and SEO details on the copy"
+  ],
+  "status": "planned"
+ },
+ {
+  "date": "2026-12-12",
+  "sheet_row": 21,
+  "captions_row": 17,
+  "title": "How to Password Protect a Page in WordPress (Free)",
+  "slug": "password-protect-wordpress-page",
+  "primary_keyword": "how to password protect a page in wordpress",
+  "secondary_keywords": "private page wordpress; password protect wordpress site; members only page",
+  "angle": "Built-in method in 2 minutes, when to use private pages vs a full members area",
+  "internal_links": "sell-online-courses-wordpress-sensei",
+  "affiliate_or_money": "Affiliate: Sensei (members/courses)",
+  "social_hook": "Need a private page for clients? WordPress can do it for free.",
+  "tips_the_article_must_cover": [
+   "Edit the page",
+   "Open the visibility settings and choose Password protected",
+   "Share the password only with the right people",
+   "For a full members area, use a membership plugin"
+  ],
+  "status": "planned"
+ },
+ {
+  "date": "2026-12-13",
+  "sheet_row": 22,
+  "captions_row": 18,
+  "title": "How to Add an Email Signature in Outlook and Gmail",
+  "slug": "email-signature",
+  "primary_keyword": "how to add signature in outlook",
+  "secondary_keywords": "professional email signature gmail; outlook email signature; email signature template",
+  "angle": "Steps for Gmail and Outlook plus what to include and avoid (big images, quotes)",
+  "internal_links": "law-firm-business-email; google-workspace-setup-law-firms",
+  "affiliate_or_money": "Services: branding",
+  "social_hook": "Your email signature is seen in every email you send. Make it work for you.",
+  "tips_the_article_must_cover": [
+   "Name, role and business name",
+   "One phone number and your website",
+   "Keep images small, or skip them",
+   "Gmail: Settings > See all settings > General > Signature"
+  ],
+  "status": "planned"
+ },
+ {
+  "date": "2026-12-14",
+  "sheet_row": 23,
+  "captions_row": 19,
+  "title": "How to Screenshot a Full Web Page (Free, Any Browser)",
+  "slug": "screenshot-full-webpage",
+  "primary_keyword": "how to screenshot a full webpage",
+  "secondary_keywords": "full page screenshot chrome; scrolling screenshot; full page screenshot iphone",
+  "angle": "Built-in methods for Chrome, Firefox, Edge, Safari on iPhone and Android, no extensions needed",
+  "internal_links": "check-website-on-mobile",
+  "affiliate_or_money": "Services: website review",
+  "social_hook": "Need a screenshot of a whole web page, top to bottom? You don't need an app.",
+  "tips_the_article_must_cover": [
+   "Chrome: open DevTools, press Ctrl+Shift+P and run 'Capture full size screenshot'",
+   "Firefox: right-click, choose Take Screenshot, then Save full page",
+   "iPhone Safari: take a screenshot, tap it and choose Full Page",
+   "Save it as a PDF if you need to share it"
+  ],
+  "status": "planned"
+ },
+ {
+  "date": "2026-12-15",
+  "sheet_row": 24,
+  "captions_row": 20,
+  "title": "How to Back Up a WordPress Site for Free (3 Easy Ways)",
+  "slug": "backup-wordpress-site",
+  "primary_keyword": "how to backup wordpress site for free",
+  "secondary_keywords": "backup wordpress site and database; backup wordpress manually; backup from cpanel",
+  "angle": null,
+  "internal_links": null,
+  "affiliate_or_money": null,
+  "social_hook": "If your website disappeared today, could you get it back?",
+  "tips_the_article_must_cover": [
+   "Back up files AND the database",
+   "Keep at least one copy away from your host",
+   "Automate it daily or weekly",
+   "Test a restore so you know it works"
+  ],
+  "status": "planned"
+ },
+ {
+  "date": "2026-12-16",
+  "sheet_row": 25,
+  "captions_row": 21,
+  "title": "Do I Need a Website for My Small Business? Honest Answer",
+  "slug": "do-i-need-a-website",
+  "primary_keyword": "do i need a website for my small business",
+  "secondary_keywords": "should i get a website for my small business; is a facebook page enough; website vs social media",
+  "angle": null,
+  "internal_links": null,
+  "affiliate_or_money": null,
+  "social_hook": "Is a Facebook page enough for your business? An honest answer.",
+  "tips_the_article_must_cover": [
+   "Social reach goes up and down; your website is yours",
+   "Google Business Profile helps people find you locally",
+   "A simple 5-page website is enough to start",
+   "Always own your domain name"
+  ],
+  "status": "planned"
+ },
+ {
+  "date": "2026-12-17",
+  "sheet_row": 26,
+  "captions_row": 22,
+  "title": "How to Translate Your WordPress Website (Free and Paid)",
+  "slug": "translate-wordpress-website",
+  "primary_keyword": "how to translate wordpress website",
+  "secondary_keywords": "multilingual wordpress; add language switcher; translate website for free",
+  "angle": "When you need it, free vs paid options, SEO basics (separate URLs, hreflang) in plain English",
+  "internal_links": "best-wordpress-plugins-law-firms; how-to-get-your-website-on-google",
+  "affiliate_or_money": "Affiliate: WordPress.com (built-in translation where available); services",
+  "social_hook": "Customers who speak another language? Here is how to translate your WordPress site.",
+  "tips_the_article_must_cover": [
+   "First check where your customers are",
+   "Use a separate URL for each language",
+   "Machine translation is a start; have key pages checked by a person",
+   "Add a clear language switcher"
+  ],
+  "status": "planned"
+ },
+ {
+  "date": "2026-12-18",
+  "sheet_row": 27,
+  "captions_row": 23,
+  "title": "WordPress Login URL: How to Find Your Login Page",
+  "slug": "wordpress-login-url",
+  "primary_keyword": "wordpress login url",
+  "secondary_keywords": "how to find my wordpress login; how to change wordpress password; wp-admin login",
+  "angle": "Every way to find your login page (wp-admin, wp-login.php, host dashboard), plus what to do if it was moved or blocked",
+  "internal_links": "law-firm-website-security-checklist; how-to-start-a-wordpress-website",
+  "affiliate_or_money": "Affiliate: Jetpack (secure login)",
+  "social_hook": "Forgot where to log in to your WordPress site? Every way to find it.",
+  "tips_the_article_must_cover": [
+   "Try yourdomain.com/wp-admin",
+   "Or yourdomain.com/wp-login.php",
+   "Your host's dashboard often has a one-click login",
+   "Security plugins can change the login address, so bookmark it"
+  ],
+  "status": "planned"
+ },
+ {
+  "date": "2026-12-19",
+  "sheet_row": 28,
+  "captions_row": 24,
+  "title": "How to Write a Website Homepage (Free Template)",
+  "slug": "write-website-homepage",
+  "primary_keyword": "how to write a website homepage",
+  "secondary_keywords": "website homepage examples; what to put on a homepage; homepage checklist",
+  "angle": null,
+  "internal_links": null,
+  "affiliate_or_money": null,
+  "social_hook": "Your homepage has a few seconds to tell visitors what you do, who it is for and what to do next.",
+  "tips_the_article_must_cover": [
+   "Say what you do in one line",
+   "Say who it's for",
+   "Use one main button",
+   "Show proof: reviews, results, client logos",
+   "Make contact details easy to find"
+  ],
+  "status": "planned"
+ },
+ {
+  "date": "2026-12-20",
+  "sheet_row": 29,
+  "captions_row": 25,
+  "title": "How to Find Out When a Website Was Published",
+  "slug": "when-was-website-published",
+  "primary_keyword": "how to find out when a website was published",
+  "secondary_keywords": "how to find the date a website was published; website publish date; wayback machine",
+  "angle": "Every free method in order of reliability, including page source and the Wayback Machine, plus how to cite a page with no date",
+  "internal_links": "check-who-owns-a-domain; who-hosts-a-website",
+  "affiliate_or_money": "—",
+  "social_hook": "Need the date for a citation or to check if information is current? Here's how to find when a page was published.",
+  "tips_the_article_must_cover": [
+   "Look near the title or at the bottom of the page for a date",
+   "Check the page source for 'datePublished'",
+   "Search Google and look at the date under the result",
+   "Use the Wayback Machine to see when it first appeared"
+  ],
+  "status": "planned"
+ },
+ {
+  "date": "2026-12-21",
+  "sheet_row": 30,
+  "captions_row": 26,
+  "title": "How to Create a Landing Page on WordPress (Free)",
+  "slug": "landing-page-wordpress",
+  "primary_keyword": "how to create a landing page on wordpress",
+  "secondary_keywords": "how to create a landing page for free; landing page vs website; elementor landing page",
+  "angle": null,
+  "internal_links": null,
+  "affiliate_or_money": null,
+  "social_hook": "Running ads? Send people to a landing page, not your homepage.",
+  "tips_the_article_must_cover": [
+   "One goal per page",
+   "A headline that matches your ad or post",
+   "Remove distracting menus",
+   "One form or one button",
+   "Test it on your phone"
+  ],
+  "status": "planned"
+ },
+ {
+  "date": "2026-12-22",
+  "sheet_row": 31,
+  "captions_row": 27,
+  "title": "How to Add Google Reviews to Your Website (Free Widgets)",
+  "slug": "add-google-reviews-to-website",
+  "primary_keyword": "google reviews widget",
+  "secondary_keywords": "how to add google reviews to website wordpress; how to add google reviews to website for free; how to add google reviews to wix; how to add google reviews to squarespace",
+  "angle": null,
+  "internal_links": null,
+  "affiliate_or_money": null,
+  "social_hook": "Show your best Google reviews on your website, for free.",
+  "tips_the_article_must_cover": [
+   "Use a free reviews widget or plugin",
+   "Show reviews near your contact form",
+   "Keep them real and recent",
+   "Link to your Google profile so people can read more"
+  ],
+  "status": "planned"
+ },
+ {
+  "date": "2026-12-23",
+  "sheet_row": 32,
+  "captions_row": 28,
+  "title": "How Much Does a Logo Cost? (What You Should Get)",
+  "slug": "logo-design-cost",
+  "primary_keyword": "how much does a logo design cost",
+  "secondary_keywords": "logo design cost for small business; freelance logo price; what you get with a logo",
+  "angle": null,
+  "internal_links": null,
+  "affiliate_or_money": null,
+  "social_hook": "How much should a logo cost, and what should you get for the money?",
+  "tips_the_article_must_cover": [
+   "Ask for vector files and colour versions",
+   "Make sure you own the copyright",
+   "Ask how many revisions are included",
+   "Very cheap logos often skip research"
+  ],
+  "status": "planned"
+ },
+ {
+  "date": "2026-12-24",
+  "sheet_row": 33,
+  "captions_row": 29,
+  "title": "How to Clear Cache in WordPress (Browser, Plugin and Host)",
+  "slug": "clear-cache-wordpress",
+  "primary_keyword": "how to clear cache in wordpress",
+  "secondary_keywords": "clear wordpress cache; clear browser cache to see website changes; why website changes are not showing",
+  "angle": "All 3 layers in one guide (browser, plugin, host or CDN cache) and why your changes don't show",
+  "internal_links": "law-firm-website-speed; cloudflare-law-firm-website",
+  "affiliate_or_money": "Affiliate: Jetpack Boost, Pressable",
+  "social_hook": "Made changes to your website but can't see them? Clear the cache.",
+  "tips_the_article_must_cover": [
+   "Changes not showing? It's usually cache",
+   "Browser: hard refresh with Ctrl+Shift+R (Cmd+Shift+R on Mac)",
+   "Clear your caching plugin",
+   "Clear your host or CDN cache too"
+  ],
+  "status": "planned"
+ },
+ {
+  "date": "2026-12-25",
+  "sheet_row": 34,
+  "captions_row": 30,
+  "title": "How to Create an FAQ Page (Examples + Template)",
+  "slug": "faq-page",
+  "primary_keyword": "how to create a faq page",
+  "secondary_keywords": "faq page examples; faq page template; faq page for website",
+  "angle": "Template plus where to get questions (emails, calls, Search Console) and how to lay it out so people find answers fast",
+  "internal_links": "website-privacy-policy; how-to-get-your-website-on-google",
+  "affiliate_or_money": "Services: website copy",
+  "social_hook": "Answer the same customer questions once, on one page.",
+  "tips_the_article_must_cover": [
+   "Collect the real questions customers ask",
+   "Group them by topic",
+   "Keep answers short and link to details",
+   "Update it when new questions come in"
+  ],
+  "status": "planned"
+ },
+ {
+  "date": "2026-12-26",
+  "sheet_row": 35,
+  "captions_row": 31,
+  "title": "Free Link in Bio Page on Your Own Website (No Linktree)",
+  "slug": "link-in-bio-page",
+  "primary_keyword": "free link in bio",
+  "secondary_keywords": "linktree alternative; free link in bio; link in bio wordpress",
+  "angle": "Own your link page on your domain: build it in WordPress for free, track clicks, why it beats a third-party page",
+  "internal_links": "how-to-start-a-wordpress-website; ga4-search-console-law-firms",
+  "affiliate_or_money": "Affiliate: WordPress.com; services",
+  "social_hook": "Build your own link-in-bio page on your website instead of renting one.",
+  "tips_the_article_must_cover": [
+   "Make a simple page on your own site, like yourdomain.com/links",
+   "Big buttons, newest content first",
+   "Track clicks in your analytics",
+   "You own it, so it can't disappear"
+  ],
+  "status": "planned"
+ },
+ {
+  "date": "2026-12-27",
+  "sheet_row": 36,
+  "captions_row": 32,
+  "title": "Out of Office Message Templates (and How to Set One Up)",
+  "slug": "out-of-office-message",
+  "primary_keyword": "out of office message",
+  "secondary_keywords": "auto reply outlook; holiday auto reply message examples; vacation responder",
+  "angle": "Both Gmail and Outlook in one page plus copy-paste holiday messages for businesses",
+  "internal_links": "google-workspace-setup-law-firms; microsoft-365-setup-law-firms",
+  "affiliate_or_money": "Services: email setup",
+  "social_hook": "Going away for the holidays? Copy these out-of-office messages.",
+  "tips_the_article_must_cover": [
+   "Say when you'll be back",
+   "Say who to contact if it's urgent",
+   "Keep it short",
+   "Set start and end dates so it switches off by itself"
+  ],
+  "status": "planned"
+ },
+ {
+  "date": "2026-12-28",
+  "sheet_row": 37,
+  "captions_row": 33,
+  "title": "How to Sell Digital Downloads on WordPress",
+  "slug": "sell-digital-downloads-wordpress",
+  "primary_keyword": "how to sell digital downloads on wordpress",
+  "secondary_keywords": "sell ebooks on wordpress; sell digital products woocommerce; sell templates online",
+  "angle": "Small-creator setup with WooCommerce: product setup, file protection, payments, taxes to check",
+  "internal_links": "essential-woocommerce-extensions; sell-online-courses-wordpress-sensei",
+  "affiliate_or_money": "Affiliate: WooCommerce, WordPress.com",
+  "social_hook": "Sell templates, ebooks or guides from your own WordPress site.",
+  "tips_the_article_must_cover": [
+   "WooCommerce lets you sell downloadable products",
+   "Mark the product as Virtual and Downloadable",
+   "Set a download limit and expiry",
+   "Check the tax rules for digital products"
+  ],
+  "status": "planned"
+ },
+ {
+  "date": "2026-12-29",
+  "sheet_row": 38,
+  "captions_row": 34,
+  "title": "How to Delete a WordPress Site (Safely)",
+  "slug": "delete-wordpress-site",
+  "primary_keyword": "how to delete a wordpress site",
+  "secondary_keywords": "delete wordpress.com site; remove wordpress from cpanel; delete wordpress account",
+  "angle": "Self-hosted and WordPress.com covered separately, with a before-you-delete checklist (backup, email, domain, redirects)",
+  "internal_links": "who-hosts-a-website; move-law-firm-website-new-host",
+  "affiliate_or_money": "Services: website migration",
+  "social_hook": "Closing an old website? Delete it the right way so you don't lose anything you need.",
+  "tips_the_article_must_cover": [
+   "Download a full backup first",
+   "Decide what happens to the domain and email",
+   "Self-hosted: delete the files and database at your host",
+   "WordPress.com: delete it from the site settings"
+  ],
+  "status": "planned"
+ },
+ {
+  "date": "2026-12-30",
+  "sheet_row": 39,
+  "captions_row": 35,
+  "title": "How to Embed Your Instagram Feed on Your Website (Free)",
+  "slug": "embed-instagram-feed",
+  "primary_keyword": "how to embed instagram feed on website",
+  "secondary_keywords": "instagram feed wordpress; instagram widget for website; show instagram posts on website",
+  "angle": "Free options for WordPress and builders, with a speed check (feeds can slow pages down)",
+  "internal_links": "law-firm-website-speed; link-in-bio-page",
+  "affiliate_or_money": "Services: website setup",
+  "social_hook": "Show your latest Instagram posts on your website automatically.",
+  "tips_the_article_must_cover": [
+   "Use your site builder's Instagram block or a free feed plugin",
+   "Connect your account once and the feed updates by itself",
+   "Show 6 to 9 posts, not dozens",
+   "Check your page speed after adding it"
+  ],
+  "status": "planned"
+ },
+ {
+  "date": "2026-12-31",
+  "sheet_row": 40,
+  "captions_row": 36,
+  "title": "Website Copyright Notice: What to Write + Auto-Update the Year",
+  "slug": "website-copyright-notice",
+  "primary_keyword": "copyright notice",
+  "secondary_keywords": "copyright footer year; auto update copyright wordpress; copyright notice website",
+  "angle": "New Year timing: 2-minute fix for WordPress, Elementor, Wix and Squarespace, plus a 2027 website checklist link",
+  "internal_links": "website-audit-checklist (Dec 29)",
+  "affiliate_or_money": "Services: maintenance",
+  "social_hook": "Does your website footer still show an old year? Fix it for good in 2 minutes.",
+  "tips_the_article_must_cover": [
+   "Format: © Year Business Name",
+   "Use a dynamic year so it updates itself",
+   "Check your footer today",
+   "It takes 2 minutes in most builders"
+  ],
+  "status": "planned"
+ }
+]
