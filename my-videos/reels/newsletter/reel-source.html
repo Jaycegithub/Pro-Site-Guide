@@ -1,0 +1,131 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="style.css"><style>
+.ck{display:flex;align-items:center;gap:12px;margin-top:12px;font-size:21px;font-weight:700;opacity:0}
+.ckb{width:30px;height:30px;border-radius:8px;border:2px solid #475569;display:flex;align-items:center;justify-content:center;font-size:20px;color:#fff}
+.mo{width:62px;height:54px;border-radius:10px;background:#1E293B;border:2px solid #334155;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#94A3B8}
+.bar{width:44px;border-radius:8px 8px 0 0;background:linear-gradient(180deg,#60A5FA,#1D4ED8);position:absolute;bottom:0}
+</style></head><body>
+<div id="bg"></div><div id="dots"></div>
+<div class="orb" id="o1" style="width:260px;height:260px;background:#2563EB;left:-60px;top:300px"></div>
+<div class="orb" id="o2" style="width:220px;height:220px;background:#1D4ED8;right:-50px;top:520px"></div>
+<div id="floor"></div>
+<img id="logo" src="logo.svg">
+<div id="cap"></div>
+<div id="stage">
+ <!-- S1 followers smash -->
+ <div class="sc" id="s1"><div class="glow" id="s1card" style="text-align:center">
+  <div style="display:flex;align-items:center;gap:14px;text-align:left"><div style="width:62px;height:62px;border-radius:50%;background:linear-gradient(135deg,#F59E0B,#EC4899,#8B5CF6)"></div><div><div style="font-weight:700;font-size:22px">@yourbusiness</div><div style="font-size:15px;color:#94A3B8;font-weight:600">Business page</div></div></div>
+  <div style="font-family:SG;font-size:58px;font-weight:700;margin-top:14px" id="s1n">12,480</div>
+  <div class="lbl" style="margin-top:2px">followers</div>
+ </div>
+ <div id="s1zero" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:SG;font-size:50px;font-weight:700;color:#EF4444;opacity:0;white-space:nowrap;text-shadow:0 0 30px rgba(239,68,68,.6);text-align:center">Rented,<br>not owned.</div>
+ </div>
+ <!-- S2 reach drop -->
+ <div class="sc" id="s2"><div class="glow">
+  <div style="display:flex;justify-content:space-between;align-items:baseline"><div class="lbl">Post reach</div><div id="s2tag" style="color:#EF4444;font-weight:700;font-size:22px;opacity:0">▼ Algorithm update</div></div>
+  <div style="position:relative;height:200px;margin-top:16px;border-bottom:2px solid #334155">
+   <div class="bar" id="b0" style="left:10px"></div><div class="bar" id="b1" style="left:70px"></div><div class="bar" id="b2" style="left:130px"></div><div class="bar" id="b3" style="left:190px"></div><div class="bar" id="b4" style="left:250px"></div><div class="bar" id="b5" style="left:310px"></div>
+  </div></div></div>
+ <!-- S3 email list owned -->
+ <div class="sc" id="s3"><div class="glow">
+  <div style="display:flex;align-items:center;justify-content:space-between"><div class="lbl">Your email list</div><div style="background:#052e16;border:2px solid #22C55E;color:#4ADE80;border-radius:20px;padding:4px 12px;font-weight:700;font-size:15px">🔒 Owned by you</div></div>
+  <div style="font-family:SG;font-size:52px;font-weight:700;margin-top:12px"><span id="s3n">0</span> <span style="font-size:22px;color:#94A3B8">subscribers</span></div>
+  <div id="s3rows"></div>
+ </div></div>
+ <!-- S4 free -->
+ <div class="sc" id="s4" style="text-align:center">
+  <div id="s4stamp" style="display:inline-block;font-family:SG;font-weight:700;font-size:110px;color:#FACC15;border:8px solid #FACC15;border-radius:24px;padding:0 30px;transform:rotate(-8deg);text-shadow:0 0 30px rgba(250,204,21,.5);box-shadow:0 0 40px rgba(250,204,21,.35)">FREE</div>
+  <div id="s4chip" style="margin:26px auto 0;display:inline-flex;gap:10px;align-items:center;background:#0F172A;border:2px solid #3B82F6;border-radius:40px;padding:10px 22px;font-size:24px;font-weight:700;box-shadow:0 0 24px rgba(59,130,246,.5)">✉️ 4 simple steps</div>
+ </div>
+ <!-- S5 tool checklist -->
+ <div class="sc" id="s5"><div class="glow">
+  <div class="lbl">Step 1 · Pick one email tool</div>
+  <div class="ck" id="k1"><div class="ckb" id="kb1"></div>Free plan for small lists</div>
+  <div class="ck" id="k2"><div class="ckb" id="kb2"></div>Sign-up forms</div>
+  <div class="ck" id="k3"><div class="ckb" id="kb3"></div>Automatic welcome email</div>
+  <div class="ck" id="k4"><div class="ckb" id="kb4"></div>Export your list anytime</div>
+ </div></div>
+ <!-- S6 signup form -->
+ <div class="sc" id="s6"><div class="glow">
+  <div class="lbl">Step 2 · Sign-up form</div>
+  <div class="lt" style="margin-top:14px;padding:20px">
+   <div style="font-weight:700;font-size:23px;line-height:1.2">Get one practical tip a month</div>
+   <div style="font-size:15px;color:#64748B;font-weight:600;margin-top:4px">No spam. Unsubscribe any time.</div>
+   <div style="border:2px solid #CBD5E1;border-radius:10px;padding:12px 14px;margin-top:14px;font-size:18px;font-weight:600;min-height:50px"><span id="s6t"></span><span style="color:#1D4ED8">|</span></div>
+   <div id="s6btn" style="background:#1D4ED8;color:#fff;text-align:center;font-weight:700;font-size:19px;padding:13px;border-radius:10px;margin-top:10px">Send me the tips</div>
+  </div></div></div>
+ <!-- S7 welcome email -->
+ <div class="sc" id="s7"><div class="glow" style="padding:16px">
+  <div class="lbl">Step 3 · Welcome email</div>
+  <div id="s7n" style="margin-top:14px;background:#fff;color:#0F172A;border-radius:16px;padding:14px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.4)">
+   <img src="icon.svg" style="width:46px;height:46px;border-radius:12px">
+   <div style="flex:1"><div style="display:flex;justify-content:space-between"><b style="font-size:17px">Your Business</b><span style="font-size:13px;color:#64748B">now</span></div><div style="font-weight:700;font-size:16px">Welcome! Here's your first tip 👋</div><div style="font-size:14px;color:#64748B">Thanks for joining. Once a month I'll send...</div></div></div>
+  <div id="s7c" style="opacity:0;margin-top:14px;display:flex;align-items:center;gap:10px;font-size:19px;font-weight:700;color:#4ADE80">⚡ Sent automatically, instantly</div>
+ </div></div>
+ <!-- S8 monthly calendar -->
+ <div class="sc" id="s8"><div class="glow">
+  <div class="lbl">Step 4 · Every month</div>
+  <div id="cal" style="display:grid;grid-template-columns:repeat(6,62px);gap:8px;margin-top:14px;justify-content:center"></div>
+ </div></div>
+ <!-- S9 unsubscribe -->
+ <div class="sc" id="s9"><div class="glow">
+  <div class="lt" style="padding:18px">
+   <div style="height:10px;width:90%;background:#E2E8F0;border-radius:5px"></div><div style="height:10px;width:70%;background:#E2E8F0;border-radius:5px;margin-top:8px"></div>
+   <div style="border-top:1px solid #E2E8F0;margin-top:16px;padding-top:12px;font-size:15px;color:#64748B;font-weight:600;text-align:center">Your Business · 123 Main St<br><span id="s9u" style="display:inline-block;margin-top:6px;padding:3px 10px;border-radius:6px;color:#1D4ED8;text-decoration:underline">Unsubscribe</span></div>
+  </div>
+  <div id="s9c" style="opacity:0;margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"><span style="background:#1E293B;border:2px solid #FACC15;border-radius:10px;padding:8px 12px;font-weight:700;font-size:16px">⚖️ Required in the US (CAN-SPAM)</span><span style="background:#1E293B;border:2px solid #3B82F6;border-radius:10px;padding:8px 12px;font-weight:700;font-size:16px">+ your postal address</span></div>
+ </div></div>
+ <!-- S10 article -->
+ <div class="sc" id="s10"><div class="glow" style="padding:14px">
+  <div style="display:flex;gap:6px;align-items:center;margin-bottom:10px"><span style="width:10px;height:10px;border-radius:50%;background:#EF4444"></span><span style="width:10px;height:10px;border-radius:50%;background:#FACC15"></span><span style="width:10px;height:10px;border-radius:50%;background:#22C55E"></span><span class="mono" style="margin-left:10px;font-size:14px;color:#CBD5E1;background:#1E293B;border-radius:6px;padding:4px 10px;flex:1">🔒 prositeguide.com/create-a-newsletter</span></div>
+  <img src="feat.png" style="width:100%;border-radius:10px;display:block">
+  <div style="font-weight:700;font-size:20px;margin-top:12px;line-height:1.25">How to Create a Newsletter for Your Small Business (Free)</div>
+ </div></div>
+ <!-- S11 follow -->
+ <div class="sc" id="s11" style="text-align:center"><div class="glow" style="padding:28px">
+  <img src="icon.svg" style="width:84px;height:84px;border-radius:20px">
+  <div style="font-family:SG;font-weight:700;font-size:34px;margin-top:12px">ProSiteGuide</div>
+  <div style="font-size:18px;color:#CBD5E1;margin-top:6px;font-weight:600">Website &amp; business tips that work</div>
+  <div id="s11btn" style="margin:18px auto 0;display:inline-block;background:#FACC15;color:#0F172A;font-weight:700;font-size:24px;border-radius:14px;padding:12px 34px">+ Follow</div>
+ </div></div>
+</div>
+<div id="plat"></div>
+<div id="me"></div>
+<div id="flash"></div>
+<script>
+const T=JSON.parse(`{"starts": [0.05, 1.782, 4.758, 7.523, 9.391, 11.293, 14.097, 15.985, 18.238, 20.64, 22.974], "durs": [1.572, 2.815, 2.416, 1.708, 1.742, 2.645, 1.728, 2.093, 2.052, 2.174, 1.546], "end": 25.58, "env": [0.0, 0.002, 0.109, 0.325, 0.365, 0.069, 0.01, 0.017, 0.394, 0.864, 0.95, 0.785, 0.568, 0.407, 0.329, 0.272, 0.146, 0.054, 0.083, 0.053, 0.332, 0.271, 0.16, 0.053, 0.012, 0.013, 0.048, 0.129, 0.242, 0.393, 0.276, 0.274, 0.318, 0.176, 0.109, 0.098, 0.181, 0.246, 0.224, 0.198, 0.163, 0.087, 0.031, 0.014, 0.036, 0.039, 0.02, 0.002, 0.0, 0.0, 0.0, 0.0, 0.0, 0.001, 0.198, 0.501, 0.505, 0.307, 0.498, 0.651, 0.643, 0.632, 0.605, 0.206, 0.082, 0.04, 0.146, 0.266, 0.304, 0.287, 0.127, 0.007, 0.001, 0.008, 0.12, 0.136, 0.086, 0.004, 0.032, 0.115, 0.052, 0.147, 0.172, 0.149, 0.128, 0.095, 0.039, 0.031, 0.039, 0.007, 0.0, 0.0, 0.0, 0.0, 0.031, 0.189, 0.181, 0.202, 0.292, 0.45, 0.59, 0.188, 0.066, 0.522, 0.516, 0.305, 0.084, 0.181, 0.159, 0.063, 0.12, 0.195, 0.091, 0.22, 0.334, 0.309, 0.165, 0.076, 0.082, 0.181, 0.026, 0.001, 0.011, 0.083, 0.361, 0.425, 0.268, 0.061, 0.041, 0.071, 0.066, 0.029, 0.008, 0.007, 0.03, 0.028, 0.007, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.294, 1.0, 0.275, 0.028, 0.094, 0.374, 0.42, 0.08, 0.048, 0.355, 0.694, 0.761, 0.531, 0.582, 0.564, 0.584, 0.531, 0.28, 0.187, 0.268, 0.23, 0.059, 0.149, 0.189, 0.206, 0.029, 0.001, 0.021, 0.003, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.042, 0.451, 0.825, 0.275, 0.009, 0.035, 0.129, 0.303, 0.387, 0.329, 0.227, 0.19, 0.12, 0.076, 0.102, 0.114, 0.211, 0.25, 0.262, 0.215, 0.207, 0.134, 0.078, 0.031, 0.053, 0.073, 0.053, 0.015, 0.001, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.001, 0.096, 0.349, 0.305, 0.184, 0.201, 0.081, 0.484, 0.639, 0.235, 0.006, 0.015, 0.044, 0.099, 0.054, 0.013, 0.282, 0.401, 0.19, 0.117, 0.267, 0.139, 0.139, 0.166, 0.203, 0.239, 0.211, 0.105, 0.058, 0.122, 0.463, 0.449, 0.17, 0.132, 0.181, 0.151, 0.048, 0.006, 0.001, 0.0, 0.0, 0.0, 0.0, 0.008, 0.159, 0.27, 0.247, 0.142, 0.091, 0.046, 0.011, 0.004, 0.0, 0.0, 0.0, 0.0, 0.0, 0.028, 0.572, 0.426, 0.018, 0.044, 0.094, 0.452, 0.641, 0.458, 0.43, 0.379, 0.319, 0.228, 0.224, 0.315, 0.34, 0.289, 0.15, 0.022, 0.001, 0.061, 0.042, 0.138, 0.332, 0.26, 0.166, 0.21, 0.361, 0.153, 0.02, 0.118, 0.077, 0.011, 0.015, 0.057, 0.347, 0.369, 0.278, 0.081, 0.001, 0.001, 0.025, 0.078, 0.368, 0.329, 0.262, 0.185, 0.135, 0.074, 0.049, 0.016, 0.006, 0.0, 0.0, 0.0, 0.0, 0.0, 0.082, 0.522, 0.587, 0.195, 0.087, 0.276, 0.074, 0.121, 0.144, 0.078, 0.289, 0.3, 0.234, 0.183, 0.154, 0.204, 0.083, 0.002, 0.003, 0.007, 0.013, 0.073, 0.157, 0.151, 0.15, 0.116, 0.104, 0.098, 0.061, 0.028, 0.003, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.009, 0.134, 0.007, 0.008, 0.137, 0.087, 0.049, 0.071, 0.151, 0.207, 0.242, 0.21, 0.139, 0.049, 0.028, 0.069, 0.167, 0.209, 0.213, 0.076, 0.046, 0.091, 0.108, 0.091, 0.065, 0.064, 0.056, 0.013, 0.028, 0.038, 0.099, 0.088, 0.073, 0.067, 0.053, 0.047, 0.038, 0.017, 0.005, 0.0, 0.0, 0.0, 0.0, 0.0, 0.02, 0.075, 0.424, 0.686, 0.24, 0.208, 0.483, 0.302, 0.141, 0.244, 0.532, 0.533, 0.191, 0.007, 0.019, 0.207, 0.261, 0.161, 0.097, 0.153, 0.22, 0.247, 0.237, 0.174, 0.198, 0.325, 0.256, 0.222, 0.13, 0.044, 0.014, 0.002, 0.0, 0.0, 0.0, 0.0, 0.013, 0.212, 0.587, 0.575, 0.213, 0.189, 0.251, 0.187, 0.27, 0.437, 0.437, 0.305, 0.15, 0.035, 0.008, 0.0, 0.0, 0.0, 0.0, 0.0, 0.001, 0.319, 0.691, 0.256, 0.112, 0.197, 0.256, 0.211, 0.543, 0.548, 0.355, 0.288, 0.073, 0.2, 0.141, 0.425, 0.447, 0.262, 0.05, 0.002, 0.021, 0.143, 0.2, 0.208, 0.173, 0.241, 0.283, 0.272, 0.1, 0.109, 0.139, 0.025, 0.008, 0.096, 0.307, 0.192, 0.047, 0.005, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.023, 0.343, 0.459, 0.158, 0.136, 0.318, 0.248, 0.176, 0.188, 0.257, 0.288, 0.22, 0.147, 0.043, 0.008, 0.001, 0.009, 0.011, 0.003, 0.0, 0.0, 0.0, 0.0, 0.0, 0.006, 0.209, 0.402, 0.259, 0.281, 0.533, 0.645, 0.725, 0.6, 0.382, 0.217, 0.31, 0.267, 0.173, 0.074, 0.067, 0.037, 0.033, 0.187, 0.341, 0.381, 0.411, 0.437, 0.105, 0.177, 0.268, 0.219, 0.17, 0.182, 0.2, 0.111, 0.036, 0.043, 0.048, 0.128, 0.042, 0.011, 0.038, 0.13, 0.077, 0.002, 0.009, 0.06, 0.322, 0.462, 0.365, 0.172, 0.043, 0.014, 0.062, 0.118, 0.176, 0.213, 0.155, 0.118, 0.09, 0.032, 0.005, 0.0, 0.005, 0.002, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.01, 0.183, 0.131, 0.014, 0.022, 0.315, 0.516, 0.452, 0.296, 0.128, 0.041, 0.009, 0.141, 0.531, 0.623, 0.543, 0.451, 0.226, 0.069, 0.146, 0.117, 0.064, 0.096, 0.231, 0.162, 0.096, 0.006, 0.004, 0.032, 0.182, 0.46, 0.591, 0.441, 0.072, 0.098, 0.074, 0.263, 0.13, 0.008, 0.001, 0.009, 0.166, 0.456, 0.406, 0.234, 0.046, 0.02, 0.1, 0.426, 0.533, 0.342, 0.05, 0.002, 0.0, 0.0, 0.041, 0.027, 0.165, 0.23, 0.213, 0.182, 0.166, 0.05, 0.027, 0.007, 0.001, 0.0, 0.0, 0.0, 0.0, 0.004, 0.304, 0.771, 0.798, 0.584, 0.5, 0.408, 0.136, 0.009, 0.003, 0.021, 0.17, 0.193, 0.223, 0.25, 0.241, 0.266, 0.354, 0.313, 0.213, 0.084, 0.045, 0.417, 0.378, 0.099, 0.116, 0.049, 0.019, 0.195, 0.186, 0.093, 0.147, 0.071, 0.002, 0.059, 0.549, 0.623, 0.082, 0.004, 0.001, 0.024, 0.075, 0.078, 0.046, 0.017, 0.002, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]}`);const S=T.starts,D=T.durs;
+const CAPS=["Your followers aren't [really] yours.","One *algorithm* change, and nobody sees your posts.","But your [email] [list?] That one's yours.","Here's how to start a newsletter, {free.}","Pick *one* email tool with a free plan.","Add a sign-up form with a *real* *reason* to join.","Send a *welcome* *email* right away.","Then send something *useful* every month.","And always add an [unsubscribe] link.","Full guide on *prositeguide.com*","Follow for more [business] [tips.]"];
+const POSE=['p22','p16','p04','p02','p07','p05','p03','p00','p11','p18','p06'];
+const me=document.getElementById('me');POSE.forEach(p=>{const i=document.createElement('img');i.src=p+'.png';i.id='im'+p;me.appendChild(i)});
+const shards=[];for(let k=0;k<18;k++){const d=document.createElement('div');d.className='shard';document.getElementById('stage').appendChild(d);
+ const r=Math.sin(k*91.7)*0.5+0.5,r2=Math.sin(k*37.3)*0.5+0.5;shards.push({el:d,x:-150+(k%6)*60,y:-80+Math.floor(k/6)*60,vx:(r-0.5)*900,vy:-300-r2*500,rot:(r2-0.5)*900,w:40+r*50,h:30+r2*50});
+ d.style.clipPath=`polygon(${10*r}% 0,100% ${30*r2}%,${80+20*r}% 100%,0 ${70+30*r2}%)`;}
+const rows=document.getElementById('s3rows');['anna@...','mike@...','sara@...'].forEach((e,k)=>{rows.innerHTML+=`<div id="r${k}" style="display:flex;align-items:center;gap:10px;margin-top:10px;background:#1E293B;border-radius:10px;padding:9px 12px;font-weight:600;font-size:17px;opacity:0"><span style="width:28px;height:28px;border-radius:50%;background:#3B82F6;display:inline-block"></span>${e}<span style="margin-left:auto;color:#4ADE80">✓ subscribed</span></div>`});
+const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];const cal=document.getElementById('cal');M.forEach((m,k)=>{cal.innerHTML+=`<div class="mo" id="m${k}">${m}<span id="mc${k}" style="color:#4ADE80;font-size:18px;opacity:0">✓</span></div>`});
+function cl(x,a=0,b=1){return Math.max(a,Math.min(b,x))}function eo(x){x=cl(x);return 1-Math.pow(1-x,3)}function back(x){x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)}
+function scene(t){for(let i=S.length-1;i>=0;i--) if(t>=S[i]-0.08) return i;return 0}
+function capHTML(i,t){const ws=CAPS[i].split(' ');const L=ws.reduce((a,w)=>a+w.length+2,0);let acc=0,h='';
+ ws.forEach(w=>{const st=S[i]+D[i]*0.92*(acc/L);acc+=w.length+2;const p=eo((t-st)/0.12);let cls='',txt=w;
+  if(/^\[.*\]/.test(w)){cls='bx';txt=w.replace(/[\[\]]/g,'')}else if(/^\*.*\*/.test(w)){cls='it';txt=w.replace(/\*/g,'')}else if(/^\{.*\}/.test(w)){cls='yl';txt=w.replace(/[{}]/g,'')}
+  h+=`<span class="${cls}" style="opacity:${p};transform:translateY(${(1-p)*10}px) scale(${0.9+0.1*p})">${txt}</span>`});return h}
+function show(id,t0,t,dur=0.25){const e=document.getElementById(id);const p=back((t-t0)/dur);e.style.opacity=cl((t-t0)/0.12);e.style.transform=`translate(-50%,-50%) scale(${0.6+0.4*p})`;return e}
+function $(i){return document.getElementById(i)}
+function render(t){const i=scene(t),ts=t-S[i];$('cap').innerHTML=capHTML(i,t);
+ $('o1').style.transform=`translate(${Math.sin(t*.6)*30}px,${Math.cos(t*.5)*24}px)`;$('o2').style.transform=`translate(${Math.cos(t*.4)*30}px,${Math.sin(t*.7)*24}px)`;
+ for(let k=1;k<=11;k++) $('s'+k).style.opacity=0; shards.forEach(s=>s.el.style.opacity=0); show('s'+(i+1),S[i]-0.08,t); $('flash').style.opacity=0;
+ if(i==0){const SM=0.72,card=$('s1card');const sh=t<SM&&t>SM-0.25?Math.sin(t*120)*4:0;card.style.transform=`translateX(${sh}px)`;card.style.opacity=t<SM?1:0;
+   $('s1n').textContent=t<SM-0.3?'12,480':(t<SM?'1,204':'0');
+   if(t>=SM){const u=t-SM;$('flash').style.opacity=cl(0.7-u*4);shards.forEach(s=>{s.el.style.opacity=cl(1-u*1.1);s.el.style.width=s.w+'px';s.el.style.height=s.h+'px';s.el.style.left=(270+s.x+s.vx*u)+'px';s.el.style.top=(200+s.y+s.vy*u+900*u*u)+'px';s.el.style.transform=`rotate(${s.rot*u}deg)`});
+     const z=$('s1zero');const p=back((u-0.12)/0.3);z.style.opacity=cl((u-0.12)/0.1);z.style.transform=`translate(-50%,-50%) scale(${0.5+0.5*p})`;} else $('s1zero').style.opacity=0;}
+ if(i==1){const H=[150,170,160,185,175,180];const drop=eo((ts-0.9)/0.6);H.forEach((h,k)=>{const e=$('b'+k);const grow=eo((ts-k*0.05)/0.3);const hh=k>=3?h*grow*(1-0.85*drop*(k-2)/3):h*grow;e.style.height=hh+'px';e.style.background=k>=3&&drop>0.1?'linear-gradient(180deg,#F87171,#B91C1C)':''});$('s2tag').style.opacity=cl((ts-0.9)/0.2);}
+ if(i==2){$('s3n').textContent=Math.round(eo(ts/1.4)*1248).toLocaleString('en-US');[0,1,2].forEach(k=>{const e=$('r'+k);e.style.opacity=cl((ts-0.3-k*0.25)/0.15);e.style.transform=`translateX(${(1-eo((ts-0.3-k*0.25)/0.25))*-30}px)`});}
+ if(i==3){const st=$('s4stamp');const p=eo(ts/0.22);st.style.transform=`rotate(-8deg) scale(${2.2-1.2*p})`;st.style.opacity=cl(ts/0.1);$('s4chip').style.opacity=cl((ts-0.5)/0.15);}
+ if(i==4){[1,2,3,4].forEach(k=>{const d=0.15+(k-1)*0.33;$('k'+k).style.opacity=cl((ts-d)/0.12);const b=$('kb'+k);const on=ts>d+0.18;b.textContent=on?'✓':'';b.style.background=on?'#22C55E':'transparent';b.style.borderColor=on?'#22C55E':'#475569'});}
+ if(i==5){const E='you@email.com';const n=Math.floor(cl((ts-0.3)/1.0)*E.length);$('s6t').textContent=E.slice(0,n);const pr=ts>1.6&&ts<1.8;const b=$('s6btn');b.style.transform=`scale(${pr?0.95:1})`;if(ts>1.8){b.textContent="✓ You're in!";b.style.background='#16A34A'}else{b.textContent='Send me the tips';b.style.background='#1D4ED8'}}
+ if(i==6){const n=$('s7n');const p=back((ts-0.15)/0.3);n.style.transform=`translateY(${(1-p)*-60}px)`;n.style.opacity=cl((ts-0.15)/0.1);$('s7c').style.opacity=cl((ts-0.8)/0.2);}
+ if(i==7){M.forEach((m,k)=>{const d=0.1+k*0.13;$('mc'+k).style.opacity=cl((ts-d)/0.08);$('m'+k).style.borderColor=ts>d?'#22C55E':'#334155';$('m'+k).style.color=ts>d?'#fff':'#94A3B8'});}
+ if(i==8){const u=$('s9u');const on=ts>0.9;u.style.background=on?'#FACC15':'transparent';u.style.color=on?'#0F172A':'#1D4ED8';u.style.transform=`scale(${on?1+0.15*Math.max(0,1-(ts-0.9)*4):1})`;$('s9c').style.opacity=cl((ts-1.3)/0.2);}
+ if(i==10){$('s11btn').style.transform=`scale(${1+0.06*Math.sin(t*8)})`;}
+ POSE.forEach((p,k)=>{const im=$('im'+p);if(k!==i){im.style.opacity=0;return}const pop=back((t-S[i]+0.08)/0.28);const e=T.env[Math.floor(t*30)]||0;im.style.opacity=1;im.style.transform=`translateX(-50%) translateY(${-Math.sin(t*9)*e*3}px) scale(${0.75+0.25*pop})`});
+ $('plat').style.opacity=0.8+0.2*Math.sin(t*3);}
+</script></body></html>
