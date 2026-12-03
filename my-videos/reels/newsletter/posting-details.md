@@ -1,6 +1,6 @@
 # Newsletter reel: posting details
 
-Video: `newsletter-reel.mp4` (25.6 s, 1080 x 1920, 9:16). Voice + sound effects only.
+Video: `newsletter-reel.mp4` (32.9 s, 1080 x 1920, 9:16). Calm, natural-paced voice + sound effects only.
 Add a trending sound in the Facebook/Instagram/YouTube editor at about 10 to 15% volume.
 Cover: `cover.png` ("Rented, not owned." frame, about 1.5 s).
 Article: https://prositeguide.com/create-a-newsletter/
@@ -82,7 +82,7 @@ Comment "NEWSLETTER" and I'll reply with the guide.
 #Shorts #EmailMarketing #Newsletter #SmallBusiness #MarketingTips
 ```
 
-**Thumbnail:** pick the "Rented, not owned." frame (about 1.5 s) in the YouTube app.
+**Thumbnail:** pick the "Rented, not owned." frame (about 1.7 s) in the YouTube app.
 
 **Playlists:** `Website Fixes in 30 Seconds` (or create `Small Business Marketing Tips`).
 
