@@ -1,0 +1,11 @@
+Your website is down.
+And a customer just messaged you about it.
+Don't panic. Check these five things, in order.
+One. Is it down for everyone, or just you? Try your phone on mobile data.
+Two. Has your domain expired? Check the renewal date.
+Three. Log in to your hosting account, and check its status page.
+Four. Has your SSL certificate run out?
+Five. Did you just update a plugin, or your theme? Undo that change.
+And just like that, you're back online.
+The full checklist is on prosite guide dot com.
+Follow, so your website never goes down without a plan.

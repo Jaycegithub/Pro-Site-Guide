@@ -1,0 +1,183 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:SG;src:url(SpaceGrotesk-Bold.ttf);font-weight:700}
+@font-face{font-family:SG;src:url(SpaceGrotesk-SemiBold.ttf);font-weight:600}
+@font-face{font-family:I;src:url(Inter-Bold.ttf);font-weight:700}
+@font-face{font-family:I;src:url(Inter-SemiBold.ttf);font-weight:600}
+@font-face{font-family:I;src:url(Inter-Medium.ttf);font-weight:500}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:540px;height:960px;overflow:hidden;font-family:I,sans-serif;color:#fff;background:#0B1120}
+#bg{position:absolute;inset:0}
+#grid{position:absolute;inset:0;background-image:linear-gradient(rgba(148,163,184,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.07) 1px,transparent 1px);background-size:30px 30px}
+#scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 2px,transparent 2px 4px);pointer-events:none;z-index:40}
+#flash{position:absolute;inset:0;z-index:35;opacity:0}
+#bars{position:absolute;top:16px;left:20px;right:20px;display:flex;gap:6px;z-index:30}
+.seg{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.18);overflow:hidden}.seg i{display:block;height:100%;width:0;background:#fff}
+#logo{position:absolute;top:34px;left:20px;height:22px;z-index:30}
+#stat{position:absolute;top:32px;right:20px;z-index:30;font-weight:700;font-size:13px;letter-spacing:1px;padding:5px 10px;border-radius:20px;display:flex;align-items:center;gap:6px}
+#stat b{width:9px;height:9px;border-radius:50%;display:inline-block}
+#head{position:absolute;left:24px;right:24px;top:84px;z-index:20;display:flex;align-items:flex-end;gap:14px;opacity:0}
+#num{font-family:SG;font-weight:700;font-size:96px;line-height:.85;color:transparent;-webkit-text-stroke:2.5px #60A5FA}
+#ttl{font-family:SG;font-weight:700;font-size:28px;line-height:1.1;padding-bottom:6px}
+#ttl small{display:block;font-family:I;font-size:13px;letter-spacing:2px;color:#93C5FD;margin-bottom:6px}
+#stage{position:absolute;left:0;right:0;top:200px;height:420px;z-index:10}
+.sc{position:absolute;left:50%;top:50%;width:470px;transform:translate(-50%,-50%);opacity:0}
+.panel{background:rgba(15,23,42,.92);border:1.5px solid #334155;border-radius:18px;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.lt{background:#fff;color:#0F172A;border-radius:14px}
+.mono{font-family:'DejaVu Sans Mono',monospace}
+.lbl{font-size:12px;font-weight:700;color:#94A3B8;letter-spacing:1.5px;text-transform:uppercase}
+.pill{display:inline-flex;align-items:center;gap:8px;border-radius:30px;padding:8px 14px;font-weight:700;font-size:17px}
+.red{background:rgba(239,68,68,.15);border:1.5px solid #EF4444;color:#FCA5A5}.grn{background:rgba(34,197,94,.15);border:1.5px solid #22C55E;color:#86EFAC}.amb{background:rgba(250,204,21,.12);border:1.5px solid #FACC15;color:#FDE68A}
+#cap{position:absolute;left:24px;right:24px;top:606px;z-index:25;text-align:center;font-family:SG;font-weight:700;font-size:34px;line-height:1.2;text-shadow:0 3px 14px rgba(0,0,0,.8)}
+#cap span{display:inline-block;margin:0 5px;transition:none}
+#cap .on{color:#FACC15;transform:scale(1.08)}
+#me{position:absolute;right:22px;bottom:40px;width:200px;height:240px;z-index:15}
+#me img{position:absolute;right:0;bottom:0;height:228px;opacity:0;transform-origin:50% 100%;filter:drop-shadow(0 0 1.5px rgba(255,255,255,.9)) drop-shadow(0 0 14px rgba(96,165,250,.45))}
+#plat{position:absolute;right:30px;bottom:26px;width:190px;height:40px;border-radius:50%;border:2px solid rgba(96,165,250,.7);background:radial-gradient(ellipse,rgba(59,130,246,.4),transparent 70%);z-index:14}
+#glitch{font-family:SG;font-weight:700;font-size:66px;line-height:1;text-align:center}
+</style></head><body>
+<div id="bg"></div><div id="grid"></div>
+<div id="bars"><div class="seg"><i id="g0"></i></div><div class="seg"><i id="g1"></i></div><div class="seg"><i id="g2"></i></div><div class="seg"><i id="g3"></i></div><div class="seg"><i id="g4"></i></div></div>
+<img id="logo" src="logo.svg">
+<div id="stat"><b></b><span></span></div>
+<div id="head"><div id="num">01</div><div id="ttl"><small>CHECK</small><span id="ttlt"></span></div></div>
+<div id="stage">
+ <!-- 0 hook -->
+ <div class="sc" id="s0">
+  <div class="panel" style="padding:0;overflow:hidden">
+   <div style="background:#1E293B;padding:10px 14px;display:flex;gap:6px;align-items:center"><span style="width:10px;height:10px;border-radius:50%;background:#EF4444"></span><span style="width:10px;height:10px;border-radius:50%;background:#FACC15"></span><span style="width:10px;height:10px;border-radius:50%;background:#22C55E"></span><span class="mono" style="margin-left:10px;font-size:13px;color:#94A3B8;background:#0F172A;border-radius:6px;padding:4px 10px;flex:1">yourbusiness.com</span></div>
+   <div style="padding:36px 26px;text-align:center">
+    <div style="font-size:54px">⚠️</div>
+    <div style="font-weight:700;font-size:24px;margin-top:10px">This site can't be reached</div>
+    <div class="mono" style="color:#94A3B8;font-size:14px;margin-top:8px">ERR_CONNECTION_TIMED_OUT</div>
+   </div></div>
+  <div id="glitch" style="margin-top:26px">YOUR WEBSITE<br>IS DOWN.</div>
+ </div>
+ <!-- 1 customer message -->
+ <div class="sc" id="s1">
+  <div class="panel" style="padding:0;overflow:hidden;opacity:.35"><div style="padding:60px 26px;text-align:center;font-weight:700;font-size:22px">This site can't be reached</div></div>
+  <div id="note" style="position:absolute;left:10px;right:10px;top:40px;background:#fff;color:#0F172A;border-radius:18px;padding:14px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 18px 40px rgba(0,0,0,.6)">
+   <div style="width:44px;height:44px;border-radius:50%;background:#DBEAFE;color:#1D4ED8;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:20px">M</div>
+   <div style="flex:1"><div style="display:flex;justify-content:space-between"><b style="font-size:16px">Maria (customer)</b><span style="font-size:12px;color:#64748B">now</span></div><div style="font-size:16px;font-weight:600">Hi, is your website broken? I can't book 😕</div></div></div>
+  <div id="note2" style="position:absolute;left:30px;right:30px;top:170px;background:#fff;color:#0F172A;border-radius:18px;padding:12px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 18px 40px rgba(0,0,0,.6)">
+   <div style="width:40px;height:40px;border-radius:50%;background:#FEE2E2;color:#B91C1C;font-weight:700;display:flex;align-items:center;justify-content:center">J</div>
+   <div style="flex:1;font-size:15px;font-weight:600">Your site isn't loading for me either</div></div>
+ </div>
+ <!-- 2 don't panic -->
+ <div class="sc" id="s2" style="text-align:center">
+  <div style="font-family:SG;font-weight:700;font-size:58px;line-height:1">Don't panic.</div>
+  <div class="panel" style="margin-top:22px;text-align:left">
+   <div class="lbl">Check in this order</div>
+   <div id="list2"></div>
+  </div></div>
+ <!-- 3 step1 -->
+ <div class="sc" id="s3"><div style="display:flex;gap:14px">
+  <div class="panel" style="flex:1;text-align:center"><div class="lbl">Office Wi-Fi</div><div style="font-size:46px;margin:10px 0">💻</div><div id="w1" class="pill red">✕ Not loading</div></div>
+  <div class="panel" style="flex:1;text-align:center"><div class="lbl">Phone · mobile data</div><div style="font-size:46px;margin:10px 0">📱</div><div id="w2" class="pill amb">… checking</div></div>
+ </div>
+ <div id="w3" class="panel" style="margin-top:14px;font-size:18px;font-weight:600;opacity:0">Loads on mobile data? The problem is <span style="color:#FACC15">your network</span>, not your website.</div></div>
+ <!-- 4 step2 domain -->
+ <div class="sc" id="s4"><div class="panel">
+  <div class="lbl">Domain lookup · lookup.icann.org</div>
+  <div class="mono" style="font-size:22px;font-weight:700;margin-top:10px">yourbusiness.com</div>
+  <div style="margin-top:14px;font-size:17px">
+   <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #334155"><span style="color:#94A3B8">Registrar</span><b>Your registrar</b></div>
+   <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #334155"><span style="color:#94A3B8">Expiry date</span><b id="exp">Checking…</b></div>
+   <div style="display:flex;justify-content:space-between;padding:10px 0"><span style="color:#94A3B8">Auto-renew</span><b id="ar">…</b></div>
+  </div>
+  <div id="d3" class="pill grn" style="margin-top:12px;opacity:0">✓ Renew it and turn on auto-renew</div>
+ </div></div>
+ <!-- 5 step3 hosting -->
+ <div class="sc" id="s5"><div class="panel">
+  <div class="lbl">Hosting account</div>
+  <div style="display:flex;gap:10px;margin-top:12px">
+   <div style="flex:1;background:#0F172A;border:1.5px solid #334155;border-radius:12px;padding:12px"><div class="lbl">Invoice</div><div id="inv" style="font-weight:700;font-size:18px;margin-top:6px">…</div></div>
+   <div style="flex:1;background:#0F172A;border:1.5px solid #334155;border-radius:12px;padding:12px"><div class="lbl">Status page</div><div id="sp" style="font-weight:700;font-size:18px;margin-top:6px">…</div></div>
+  </div>
+  <div style="margin-top:14px;display:flex;gap:4px" id="up"></div>
+  <div style="display:flex;justify-content:space-between;font-size:12px;color:#94A3B8;margin-top:6px"><span>7 days ago</span><span>Today</span></div>
+ </div></div>
+ <!-- 6 step4 SSL -->
+ <div class="sc" id="s6"><div class="lt" style="padding:0;overflow:hidden">
+  <div style="background:#F1F5F9;padding:10px 14px;display:flex;align-items:center;gap:8px"><span id="lock" style="font-size:16px">⚠️</span><span class="mono" style="font-size:13px;color:#DC2626;font-weight:700">Not secure</span><span class="mono" style="font-size:13px;color:#475569">https://yourbusiness.com</span></div>
+  <div style="padding:26px;text-align:center"><div style="font-size:44px">🔓</div><div style="font-weight:700;font-size:22px;margin-top:8px">Your connection is not private</div><div class="mono" style="font-size:13px;color:#64748B;margin-top:6px">NET::ERR_CERT_DATE_INVALID</div></div></div>
+  <div class="panel" style="margin-top:14px;display:flex;justify-content:space-between;align-items:center"><div><div class="lbl">SSL certificate</div><div id="ssl" style="font-weight:700;font-size:19px;margin-top:4px">Expired 2 days ago</div></div><div id="sslp" class="pill red">✕ Expired</div></div>
+ </div>
+ <!-- 7 step5 plugin -->
+ <div class="sc" id="s7"><div class="panel">
+  <div class="lbl">Recent changes</div>
+  <div id="pl" style="margin-top:12px"></div>
+  <div id="rb" class="pill grn" style="margin-top:12px;opacity:0">↩ Rolled back · site loads again</div>
+ </div></div>
+ <!-- 8 back online -->
+ <div class="sc" id="s8" style="text-align:center">
+  <div style="font-size:70px" id="chk">✅</div>
+  <div style="font-family:SG;font-weight:700;font-size:56px;line-height:1;margin-top:10px">Back online.</div>
+  <div class="panel" style="margin-top:20px;text-align:left"><div style="display:flex;justify-content:space-between"><span class="lbl">Response time</span><b style="color:#86EFAC">0.4 s</b></div><div style="display:flex;gap:4px;margin-top:10px" id="up2"></div></div>
+ </div>
+ <!-- 9 guide -->
+ <div class="sc" id="s9"><div class="panel" style="padding:14px">
+  <div style="display:flex;gap:6px;align-items:center;margin-bottom:10px"><span style="width:10px;height:10px;border-radius:50%;background:#EF4444"></span><span style="width:10px;height:10px;border-radius:50%;background:#FACC15"></span><span style="width:10px;height:10px;border-radius:50%;background:#22C55E"></span><span class="mono" style="margin-left:10px;font-size:13px;color:#CBD5E1;background:#1E293B;border-radius:6px;padding:4px 10px;flex:1">🔒 prositeguide.com/website-not-loading</span></div>
+  <img src="feat.webp" style="width:100%;border-radius:10px;display:block">
+  <div style="font-weight:700;font-size:20px;margin-top:12px;line-height:1.25">Website Not Loading? An Owner's Checklist to Fix It</div>
+ </div></div>
+ <!-- 10 follow -->
+ <div class="sc" id="s10" style="text-align:center"><div class="panel" style="padding:28px">
+  <img src="icon.svg" style="width:84px;height:84px;border-radius:20px">
+  <div style="font-family:SG;font-weight:700;font-size:34px;margin-top:12px">ProSiteGuide</div>
+  <div style="font-size:18px;color:#CBD5E1;margin-top:6px;font-weight:600">Fix your website without the panic</div>
+  <div id="fb" style="margin:18px auto 0;display:inline-block;background:#FACC15;color:#0F172A;font-weight:700;font-size:24px;border-radius:14px;padding:12px 34px">+ Follow</div>
+ </div></div>
+</div>
+<div id="cap"></div>
+<div id="plat"></div><div id="me"></div>
+<div id="flash"></div><div id="scan"></div>
+<script>
+const T=JSON.parse(`{"starts": [0.1, 1.865, 4.724, 8.821, 14.81, 19.858, 24.742, 28.497, 34.639, 37.518, 40.587], "durs": [1.315, 2.258, 3.497, 5.539, 4.598, 4.434, 3.305, 5.542, 2.279, 2.619, 3.239], "end": 45.275, "env": [0.0, 0.0, 0.0, 0.047, 0.243, 0.426, 0.472, 0.427, 0.272, 0.197, 0.577, 0.873, 0.865, 0.42, 0.071, 0.018, 0.109, 0.091, 0.295, 0.705, 0.636, 0.511, 0.276, 0.059, 0.08, 0.201, 0.148, 0.063, 0.076, 0.034, 0.029, 0.489, 0.526, 0.429, 0.357, 0.282, 0.185, 0.133, 0.095, 0.074, 0.015, 0.004, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.032, 0.341, 0.458, 0.552, 0.498, 0.565, 0.367, 0.014, 0.041, 0.101, 0.676, 0.568, 0.107, 0.143, 0.01, 0.024, 0.098, 0.151, 0.179, 0.25, 0.225, 0.171, 0.06, 0.037, 0.165, 0.488, 0.513, 0.42, 0.112, 0.112, 0.131, 0.043, 0.043, 0.263, 0.412, 0.506, 0.316, 0.07, 0.14, 0.095, 0.089, 0.178, 0.052, 0.039, 0.123, 0.103, 0.028, 0.037, 0.077, 0.151, 0.222, 0.26, 0.26, 0.223, 0.047, 0.014, 0.142, 0.412, 0.379, 0.29, 0.246, 0.127, 0.041, 0.176, 0.151, 0.032, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.136, 0.64, 0.692, 0.393, 0.197, 0.026, 0.001, 0.0, 0.031, 0.149, 0.296, 0.331, 0.348, 0.263, 0.216, 0.188, 0.138, 0.041, 0.006, 0.0, 0.016, 0.008, 0.002, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.041, 0.109, 0.289, 0.899, 0.764, 0.072, 0.003, 0.0, 0.001, 0.076, 0.338, 0.346, 0.162, 0.079, 0.073, 0.003, 0.004, 0.242, 0.582, 0.61, 0.537, 0.416, 0.386, 0.253, 0.097, 0.008, 0.003, 0.009, 0.061, 0.192, 0.133, 0.13, 0.108, 0.083, 0.063, 0.037, 0.054, 0.033, 0.003, 0.0, 0.0, 0.0, 0.0, 0.0, 0.002, 0.175, 0.283, 0.279, 0.271, 0.234, 0.293, 0.367, 0.343, 0.202, 0.044, 0.129, 0.141, 0.073, 0.019, 0.002, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.001, 0.015, 0.407, 0.665, 0.705, 0.602, 0.421, 0.126, 0.023, 0.004, 0.001, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.006, 0.192, 0.256, 0.173, 0.323, 0.234, 0.053, 0.051, 0.548, 0.621, 0.485, 0.425, 0.365, 0.256, 0.152, 0.007, 0.016, 0.071, 0.279, 0.376, 0.459, 0.541, 0.48, 0.279, 0.079, 0.167, 0.261, 0.202, 0.099, 0.054, 0.086, 0.151, 0.18, 0.182, 0.14, 0.097, 0.073, 0.036, 0.01, 0.002, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.109, 0.208, 0.087, 0.035, 0.048, 0.27, 0.423, 0.165, 0.132, 0.137, 0.015, 0.01, 0.065, 0.143, 0.161, 0.11, 0.019, 0.003, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.01, 0.044, 0.373, 0.789, 0.812, 0.68, 0.441, 0.298, 0.211, 0.168, 0.243, 0.101, 0.008, 0.005, 0.029, 0.268, 0.281, 0.225, 0.135, 0.096, 0.139, 0.159, 0.116, 0.126, 0.139, 0.225, 0.34, 0.329, 0.133, 0.036, 0.08, 0.197, 0.107, 0.044, 0.013, 0.002, 0.142, 0.298, 0.254, 0.209, 0.186, 0.119, 0.088, 0.064, 0.021, 0.001, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.018, 0.204, 0.449, 0.794, 0.745, 0.567, 0.106, 0.012, 0.002, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.001, 0.048, 0.31, 0.739, 0.521, 0.138, 0.158, 0.139, 0.19, 0.357, 0.396, 0.375, 0.134, 0.06, 0.054, 0.217, 0.198, 0.181, 0.31, 0.298, 0.313, 0.335, 0.247, 0.219, 0.223, 0.097, 0.002, 0.025, 0.122, 0.149, 0.077, 0.001, 0.001, 0.228, 0.465, 0.46, 0.437, 0.329, 0.303, 0.219, 0.234, 0.236, 0.13, 0.024, 0.004, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.033, 0.075, 0.467, 0.798, 0.469, 0.017, 0.004, 0.004, 0.157, 0.285, 0.147, 0.105, 0.148, 0.175, 0.165, 0.158, 0.154, 0.179, 0.186, 0.17, 0.162, 0.136, 0.143, 0.095, 0.037, 0.003, 0.015, 0.169, 0.278, 0.183, 0.164, 0.101, 0.046, 0.005, 0.0, 0.004, 0.004, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.049, 0.095, 0.248, 0.639, 0.752, 0.649, 0.539, 0.281, 0.085, 0.016, 0.002, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.152, 0.837, 0.85, 0.263, 0.031, 0.1, 0.541, 0.381, 0.219, 0.1, 0.045, 0.108, 0.128, 0.137, 0.16, 0.078, 0.019, 0.062, 0.398, 0.377, 0.073, 0.083, 0.048, 0.004, 0.013, 0.131, 0.153, 0.127, 0.135, 0.156, 0.047, 0.0, 0.002, 0.033, 0.101, 0.208, 0.254, 0.191, 0.177, 0.151, 0.061, 0.015, 0.0, 0.006, 0.001, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.064, 0.191, 0.138, 0.015, 0.113, 0.11, 0.574, 0.683, 0.137, 0.003, 0.012, 0.288, 0.16, 0.007, 0.1, 0.152, 0.006, 0.051, 0.616, 0.809, 0.733, 0.637, 0.157, 0.247, 0.11, 0.08, 0.118, 0.085, 0.002, 0.0, 0.034, 0.275, 0.416, 0.368, 0.28, 0.203, 0.13, 0.054, 0.013, 0.013, 0.042, 0.04, 0.024, 0.011, 0.001, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.005, 0.048, 0.227, 0.783, 0.791, 0.768, 0.714, 0.611, 0.486, 0.283, 0.149, 0.025, 0.004, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.008, 0.129, 0.557, 0.279, 0.138, 0.15, 0.11, 0.257, 0.391, 0.408, 0.269, 0.088, 0.494, 0.797, 0.668, 0.273, 0.125, 0.204, 0.15, 0.177, 0.557, 0.551, 0.229, 0.099, 0.18, 0.161, 0.151, 0.605, 0.67, 0.558, 0.236, 0.055, 0.119, 0.119, 0.077, 0.203, 0.049, 0.002, 0.027, 0.178, 0.372, 0.116, 0.006, 0.012, 0.171, 0.047, 0.001, 0.013, 0.237, 0.055, 0.004, 0.017, 0.205, 0.306, 0.276, 0.14, 0.143, 0.172, 0.226, 0.185, 0.111, 0.005, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.007, 0.271, 0.697, 0.771, 0.62, 0.429, 0.243, 0.069, 0.014, 0.013, 0.01, 0.005, 0.001, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.007, 0.378, 0.687, 0.187, 0.043, 0.157, 0.574, 0.445, 0.067, 0.107, 0.384, 0.774, 0.427, 0.179, 0.279, 0.078, 0.028, 0.307, 0.84, 0.536, 0.023, 0.003, 0.001, 0.175, 0.698, 0.739, 0.504, 0.261, 0.292, 0.018, 0.001, 0.026, 0.109, 0.678, 0.824, 0.676, 0.205, 0.039, 0.048, 0.233, 0.254, 0.196, 0.15, 0.113, 0.052, 0.013, 0.003, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.032, 0.242, 0.314, 0.273, 0.383, 0.414, 0.305, 0.035, 0.003, 0.01, 0.068, 0.435, 0.348, 0.354, 0.406, 0.317, 0.157, 0.04, 0.001, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.151, 0.361, 0.387, 0.387, 0.13, 0.065, 0.475, 0.583, 0.533, 0.324, 0.084, 0.255, 0.735, 0.741, 0.323, 0.01, 0.001, 0.003, 0.085, 0.138, 0.105, 0.144, 0.295, 0.208, 0.175, 0.11, 0.076, 0.059, 0.02, 0.056, 0.073, 0.031, 0.003, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.025, 0.268, 0.281, 0.329, 0.104, 0.088, 0.271, 0.336, 0.105, 0.135, 0.099, 0.024, 0.206, 0.466, 0.433, 0.216, 0.035, 0.001, 0.001, 0.002, 0.014, 0.4, 0.542, 0.523, 0.519, 0.462, 0.388, 0.265, 0.085, 0.003, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.04, 0.26, 0.375, 0.177, 0.038, 0.109, 0.577, 0.599, 0.495, 0.135, 0.007, 0.001, 0.039, 0.12, 0.345, 0.346, 0.291, 0.193, 0.107, 0.099, 0.135, 0.134, 0.16, 0.127, 0.121, 0.075, 0.079, 0.055, 0.039, 0.015, 0.002, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.006, 0.101, 0.401, 0.048, 0.008, 0.028, 0.222, 0.551, 0.483, 0.118, 0.007, 0.058, 0.07, 0.424, 0.716, 0.172, 0.006, 0.023, 0.058, 0.178, 0.108, 0.051, 0.118, 0.057, 0.003, 0.006, 0.149, 0.264, 0.119, 0.078, 0.127, 0.264, 0.157, 0.101, 0.009, 0.009, 0.026, 0.094, 0.397, 0.598, 0.576, 0.478, 0.133, 0.056, 0.116, 0.106, 0.317, 0.223, 0.02, 0.001, 0.0, 0.028, 0.261, 0.44, 0.488, 0.317, 0.069, 0.038, 0.018, 0.318, 0.584, 0.513, 0.105, 0.003, 0.0, 0.0, 0.014, 0.047, 0.033, 0.146, 0.254, 0.251, 0.251, 0.196, 0.142, 0.064, 0.037, 0.011, 0.004, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.001, 0.031, 0.568, 1.0, 0.899, 0.836, 0.655, 0.432, 0.445, 0.342, 0.246, 0.11, 0.06, 0.02, 0.001, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.013, 0.069, 0.052, 0.312, 0.41, 0.238, 0.126, 0.118, 0.185, 0.202, 0.119, 0.076, 0.1, 0.33, 0.396, 0.339, 0.126, 0.022, 0.024, 0.103, 0.049, 0.225, 0.333, 0.242, 0.064, 0.008, 0.047, 0.104, 0.227, 0.303, 0.153, 0.049, 0.104, 0.168, 0.041, 0.026, 0.095, 0.333, 0.37, 0.208, 0.068, 0.034, 0.016, 0.346, 0.434, 0.396, 0.314, 0.227, 0.138, 0.136, 0.132, 0.01, 0.01, 0.322, 0.601, 0.568, 0.318, 0.251, 0.079, 0.004, 0.0, 0.005, 0.018, 0.034, 0.27, 0.285, 0.26, 0.162, 0.102, 0.069, 0.062, 0.04, 0.027, 0.019, 0.004, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]}`);const S=T.starts,D=T.durs;
+const LINES=["Your website is down.","And a customer just messaged you about it.","Don't panic. Check these 5 things, in order.","1. Is it down for everyone, or just you? Try your phone on mobile data.","2. Has your domain expired? Check the renewal date.","3. Log in to your hosting account, and check its status page.","4. Has your SSL certificate run out?","5. Did you just update a plugin, or your theme? Undo that change.","And just like that, you're back online.","The full checklist is on prositeguide.com","Follow, so your website never goes down without a plan."];
+const POSE=['p19','p22','p04','p17','p12','p07','p20','p11','p03','p18','p06'];
+const STEPS=[['Down for everyone?',3],['Domain expired?',4],['Hosting & status page',5],['SSL certificate',6],['Last update',7]];
+function $(i){return document.getElementById(i)}
+const me=$('me');POSE.forEach(p=>{const i=document.createElement('img');i.src=p+'.png';i.id='im'+p;me.appendChild(i)});
+$('list2').innerHTML=STEPS.map((s,k)=>`<div id="l${k}" style="display:flex;gap:12px;align-items:center;margin-top:11px;font-size:20px;font-weight:700;opacity:0"><span style="width:30px;height:30px;border-radius:8px;background:#1D4ED8;display:flex;align-items:center;justify-content:center;font-size:15px">${k+1}</span>${s[0]}</div>`).join('');
+$('up').innerHTML=Array.from({length:28},(_,k)=>`<div id="u${k}" style="flex:1;height:30px;border-radius:3px;background:#22C55E"></div>`).join('');
+$('up2').innerHTML=Array.from({length:28},(_,k)=>`<div id="v${k}" style="flex:1;height:26px;border-radius:3px;background:#334155"></div>`).join('');
+$('pl').innerHTML=[['Page builder','Updated 3 weeks ago',0],['SEO plugin','Updated 5 days ago',0],['Theme','Updated 10 minutes ago',1]].map((r,k)=>`<div id="p${k}" style="display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;margin-top:8px;background:#0F172A;border:1.5px solid ${r[2]?'#EF4444':'#334155'}"><span style="font-size:22px">${r[2]?'🧩':'🔌'}</span><div style="flex:1"><div style="font-weight:700;font-size:17px">${r[0]}</div><div style="font-size:14px;color:${r[2]?'#FCA5A5':'#94A3B8'}">${r[1]}</div></div>${r[2]?'<span class="pill red" style="font-size:14px;padding:5px 10px">Suspect</span>':''}</div>`).join('');
+function cl(x,a=0,b=1){return Math.max(a,Math.min(b,x))}function eo(x){x=cl(x);return 1-Math.pow(1-x,3)}function back(x){x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)}
+function scene(t){for(let i=S.length-1;i>=0;i--) if(t>=S[i]-0.1) return i;return 0}
+function caption(i,t){const ws=LINES[i].split(' ');const L=ws.reduce((a,w)=>a+w.length+1,0);let acc=0;const st=ws.map(w=>{const s=S[i]+D[i]*0.95*(acc/L);acc+=w.length+1;return s});
+ let cur=0;st.forEach((s,k)=>{if(t>=s)cur=k});const CH=5;const c0=Math.floor(cur/CH)*CH;
+ return ws.slice(c0,c0+CH).map((w,k)=>{const idx=c0+k;const on=idx===cur&&t<S[i]+D[i]+0.1;const shown=t>=st[idx]-0.02;return `<span class="${on?'on':''}" style="opacity:${shown?1:0.25}">${w}</span>`}).join('')}
+function showSc(id,t0,t){const e=$(id);const p=back((t-t0)/0.3);e.style.opacity=cl((t-t0)/0.15);e.style.transform=`translate(-50%,-50%) scale(${0.85+0.15*p})`}
+function render(t){const i=scene(t),ts=t-S[i];
+ // background mood
+ const alert=i<=1, ok=i>=8;
+ const pulse=alert?(0.5+0.5*Math.sin(t*7)):0;
+ $('bg').style.background=ok?'radial-gradient(ellipse at 50% 40%,#14532D 0%,#0F172A 60%,#0B1120 100%)':alert?`radial-gradient(ellipse at 50% 40%,rgba(185,28,28,${0.55+0.25*pulse}) 0%,#1E0B12 55%,#0B0710 100%)`:'radial-gradient(ellipse at 50% 40%,#1E3A8A 0%,#0F172A 58%,#0B1120 100%)';
+ const st=$('stat');const lab=st.querySelector('span'),dot=st.querySelector('b');
+ if(alert){st.style.background='rgba(239,68,68,.2)';st.style.border='1.5px solid #EF4444';lab.textContent='SITE DOWN';dot.style.background='#EF4444';dot.style.opacity=pulse>0.5?1:0.3}
+ else if(ok){st.style.background='rgba(34,197,94,.2)';st.style.border='1.5px solid #22C55E';lab.textContent='ONLINE';dot.style.background='#22C55E';dot.style.opacity=1}
+ else{st.style.background='rgba(250,204,21,.15)';st.style.border='1.5px solid #FACC15';lab.textContent='TROUBLESHOOTING';dot.style.background='#FACC15';dot.style.opacity=pulse>0.5?1:0.5}
+ // progress bars
+ for(let k=0;k<5;k++){const si=3+k;let w=0;if(i>si)w=100;else if(i===si)w=cl(ts/D[si])*100;if(i>=8)w=100;$('g'+k).style.width=w+'%';$('g'+k).style.background=i>=8?'#22C55E':'#fff'}
+ // header number
+ const hd=$('head');if(i>=3&&i<=7){const k=i-3;hd.style.opacity=cl(ts/0.2);$('num').textContent='0'+(k+1);$('ttlt').textContent=STEPS[k][0];hd.style.transform=`translateX(${(1-eo(ts/0.35))*-40}px)`}else hd.style.opacity=0;
+ for(let k=0;k<=10;k++)$('s'+k).style.opacity=0;showSc('s'+i,S[i]-0.1,t);
+ $('flash').style.opacity=0;
+ if(i==0){const g=$('glitch');const j=ts<1.2?(Math.sin(t*53)>0.3?1:0):0;g.style.textShadow=`${j*4}px 0 #EF4444,${-j*4}px 0 #22D3EE`;g.style.transform=`translateX(${j*(Math.sin(t*91)*6)}px)`;g.style.color='#fff';
+   if(ts<0.25){$('flash').style.background='#EF4444';$('flash').style.opacity=cl(0.55-ts*2.2)}}
+ if(i==1){const p=back((ts-0.2)/0.35);$('note').style.transform=`translateY(${(1-p)*-80}px)`;$('note').style.opacity=cl((ts-0.2)/0.1);const p2=back((ts-1.3)/0.35);$('note2').style.transform=`translateY(${(1-p2)*-80}px)`;$('note2').style.opacity=cl((ts-1.3)/0.1);
+   const sh=ts>0.2&&ts<0.6?Math.sin(t*90)*3:0;$('s1').style.transform=`translate(calc(-50% + ${sh}px),-50%)`}
+ if(i==2){STEPS.forEach((s,k)=>{const e=$('l'+k);const d=1.2+k*0.28;e.style.opacity=cl((ts-d)/0.12);e.style.transform=`translateX(${(1-eo((ts-d)/0.25))*-30}px)`})}
+ if(i==3){const w2=$('w2');if(ts>3.0){w2.className='pill grn';w2.textContent='✓ Loads fine'}else{w2.className='pill amb';w2.textContent='… checking'};$('w3').style.opacity=cl((ts-3.4)/0.25)}
+ if(i==4){$('exp').textContent=ts>1.4?'Yesterday':'Checking…';$('exp').style.color=ts>1.4?'#FCA5A5':'#fff';$('ar').textContent=ts>1.8?'Off':'…';$('ar').style.color=ts>1.8?'#FCA5A5':'#fff';$('d3').style.opacity=cl((ts-2.6)/0.2)}
+ if(i==5){$('inv').innerHTML=ts>1.4?'<span style="color:#86EFAC">✓ Paid</span>':'…';$('sp').innerHTML=ts>2.4?'<span style="color:#FDE68A">⚠ Server issue</span>':'…';for(let k=0;k<28;k++){const bad=k>=25&&ts>2.4;$('u'+k).style.background=bad?'#EF4444':'#22C55E'}}
+ if(i==6){$('lock').textContent='⚠️';$('sslp').style.transform=`scale(${1+0.06*Math.sin(t*8)})`}
+ if(i==7){const r=$('rb');r.style.opacity=cl((ts-4.2)/0.25);$('p2').style.borderColor=ts>4.2?'#22C55E':'#EF4444'}
+ if(i==8){const c=back(ts/0.35);$('chk').style.transform=`scale(${c})`;for(let k=0;k<28;k++){$('v'+k).style.background=ts>k*0.05?'#22C55E':'#334155'}
+   if(ts<0.25){$('flash').style.background='#22C55E';$('flash').style.opacity=cl(0.45-ts*1.8)}}
+ if(i==10){$('fb').style.transform=`scale(${1+0.06*Math.sin(t*8)})`}
+ $('cap').innerHTML=i===0?'':caption(i,t);
+ POSE.forEach((p,k)=>{const im=$('im'+p);if(k!==i){im.style.opacity=0;return}const pop=back((t-S[i]+0.1)/0.3);const e=T.env[Math.floor(t*30)]||0;im.style.opacity=1;im.style.transform=`translateY(${-Math.sin(t*9)*e*3}px) scale(${0.75+0.25*pop})`});
+ $('plat').style.opacity=0.8+0.2*Math.sin(t*3);}
+</script></body></html>
