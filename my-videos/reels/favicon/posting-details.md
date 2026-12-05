@@ -1,6 +1,6 @@
 # Favicon reel (Jayce's own voice): posting details
 
-Video: `favicon-reel-my-voice.mp4` (35.4 s, 1080 x 1920, 9:16). Jayce's own voice, cleaned and enhanced, + sound effects.
+Video: `favicon-reel-studio.mp4` (35.4 s, 1080 x 1920, 9:16). Jayce's own voice with studio processing, full effects layer and sound design. (`favicon-reel-my-voice.mp4` is the earlier, simpler version.)
 Cover: `cover.png` (the yellow "FAVICON" label pointing at the tab icon, about 3.4 s).
 Article: https://prositeguide.com/favicon/
 Best time to post: 9 to 10 PM Philippine time (US morning).
@@ -47,7 +47,7 @@ Add yours in 2 minutes:
 
 ## YouTube Short (all upload fields, in YouTube Studio order)
 
-**File:** `favicon-reel-my-voice.mp4`
+**File:** `favicon-reel-studio.mp4`
 
 **Title** (100 characters max):
 ```
