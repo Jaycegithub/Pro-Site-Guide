@@ -1,0 +1,139 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><style>
+#bg{background:radial-gradient(ellipse at 50% 38%,#1E3A8A 0%,#0F172A 58%,#0B1120 100%)}
+.tabs{display:flex;gap:4px;background:#0B1120;padding:10px 10px 0;border-radius:14px 14px 0 0}
+.tab{flex:1;display:flex;align-items:center;gap:8px;background:#1E293B;border-radius:10px 10px 0 0;padding:10px 10px;font-size:14px;font-weight:600;color:#CBD5E1;white-space:nowrap;overflow:hidden}
+.tab.act{background:#F8FAFC;color:#0F172A}
+.fi{width:20px;height:20px;border-radius:5px;flex:none;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff}
+.globe{width:20px;height:20px;flex:none}
+.res{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #E2E8F0}
+.rfi{width:34px;height:34px;border-radius:50%;background:#F1F5F9;border:1px solid #E2E8F0;display:flex;align-items:center;justify-content:center;flex:none}
+#zoomwrap{transform-origin:38.5% 10%}
+</style></head><body>
+<div id="bg"></div><div id="grid"></div>
+<div id="bars"><div class="seg"><i id="g0"></i></div><div class="seg"><i id="g1"></i></div><div class="seg"><i id="g2"></i></div><div class="seg"><i id="g3"></i></div></div>
+<img id="logo" src="logo.svg">
+<div id="head"><div id="num">01</div><div id="ttl"><small>STEP</small><span id="ttlt"></span></div></div>
+<svg width="0" height="0" style="position:absolute"><defs><symbol id="gl" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="#94A3B8" stroke-width="2"/><ellipse cx="12" cy="12" rx="4.5" ry="10" fill="none" stroke="#94A3B8" stroke-width="2"/><path d="M2 12h20M4 7h16M4 17h16" stroke="#94A3B8" stroke-width="1.6"/></symbol></defs></svg>
+<div id="stage">
+ <!-- 0 hook: zoom out from tiny favicon -->
+ <div class="sc" id="s0"><div id="zoomwrap">
+  <div class="tabs">
+   <div class="tab"><span class="fi" style="background:#EA4335">G</span>Gmail</div>
+   <div class="tab act" id="ourtab"><svg class="globe" id="tg"><use href="#gl"/></svg><span id="tabname">yourbusiness.com</span></div>
+   <div class="tab"><span class="fi" style="background:#1877F2">f</span>Facebook</div>
+  </div>
+  <div style="background:#F8FAFC;padding:12px 14px;border-radius:0 0 14px 14px"><div class="mono" style="background:#E2E8F0;border-radius:8px;padding:8px 12px;font-size:13px;color:#475569">🔒 yourbusiness.com</div>
+   <div style="height:120px;margin-top:12px;border-radius:10px;background:linear-gradient(135deg,#E2E8F0,#CBD5E1)"></div></div>
+ </div>
+ <div id="favlbl" style="position:absolute;left:150px;top:-64px;opacity:0;display:flex;flex-direction:column;align-items:center"><div style="background:#FACC15;color:#0F172A;font-family:SG;font-weight:700;font-size:26px;padding:4px 14px;border-radius:10px">FAVICON</div><div style="width:3px;height:30px;background:#FACC15"></div></div>
+ </div>
+ <!-- 1 google results -->
+ <div class="sc" id="s1"><div class="lt" style="padding:16px 18px">
+  <div style="display:flex;align-items:center;gap:10px;border:1px solid #CBD5E1;border-radius:30px;padding:9px 14px;font-size:15px;color:#475569">🔍 web designer near me</div>
+  <div class="res"><div class="rfi"><span class="fi" style="background:#7C3AED">S</span></div><div><div style="font-size:13px;color:#475569">studio-one.com</div><div style="color:#1A0DAB;font-weight:600;font-size:17px">Studio One · Web Design</div></div></div>
+  <div class="res" id="ourres" style="border-radius:10px"><div class="rfi" id="ourfi"><svg class="globe"><use href="#gl"/></svg></div><div><div style="font-size:13px;color:#475569">yourbusiness.com</div><div style="color:#1A0DAB;font-weight:600;font-size:17px">Your Business · Websites</div></div></div>
+  <div class="res" style="border:none"><div class="rfi"><span class="fi" style="background:#0EA5E9">P</span></div><div><div style="font-size:13px;color:#475569">pixelworks.co</div><div style="color:#1A0DAB;font-weight:600;font-size:17px">PixelWorks Agency</div></div></div>
+ </div></div>
+ <!-- 2 boring globe -->
+ <div class="sc" id="s2"><div style="display:flex;gap:14px">
+  <div class="panel" style="flex:1;text-align:center"><div class="lbl">Without</div><div style="position:relative;width:110px;height:110px;margin:14px auto"><svg width="110" height="110"><use href="#gl"/></svg><div id="x2" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:110px;color:#EF4444;opacity:0;font-weight:700">✕</div></div><div style="color:#94A3B8;font-weight:700">Forgettable</div></div>
+  <div class="panel" id="with2" style="flex:1;text-align:center;opacity:.25"><div class="lbl">With</div><img src="icon.svg" style="width:110px;height:110px;border-radius:26px;margin:14px auto;display:block"><div style="color:#86EFAC;font-weight:700">Recognisable</div></div>
+ </div></div>
+ <!-- 3 free -->
+ <div class="sc" id="s3" style="text-align:center">
+  <div id="st3" style="display:inline-block;font-family:SG;font-weight:700;font-size:110px;color:#FACC15;border:8px solid #FACC15;border-radius:24px;padding:0 30px;transform:rotate(-8deg);text-shadow:0 0 30px rgba(250,204,21,.5)">FREE</div>
+  <div id="ch3" style="margin:26px auto 0;display:inline-flex;gap:10px;align-items:center;background:#0F172A;border:2px solid #3B82F6;border-radius:40px;padding:10px 22px;font-size:24px;font-weight:700">⏱ 2-minute fix</div>
+ </div>
+ <!-- 4 square logo -->
+ <div class="sc" id="s4" style="text-align:center"><div class="panel" style="padding:26px">
+  <div style="position:relative;height:200px;display:flex;align-items:center;justify-content:center">
+   <img id="hlogo" src="logo.svg" style="position:absolute;width:400px">
+   <div id="sq" style="position:absolute;width:150px;height:150px;border:3px dashed #FACC15;border-radius:10px;opacity:0"></div>
+   <img id="sqi" src="icon.svg" style="position:absolute;width:150px;height:150px;border-radius:34px;opacity:0">
+  </div>
+  <div id="t4" style="margin-top:8px;font-weight:700;font-size:19px;opacity:0">Logo → <span style="color:#FACC15">simple square icon</span></div>
+ </div></div>
+ <!-- 5 512 -->
+ <div class="sc" id="s5" style="text-align:center"><div class="panel" style="padding:26px">
+  <div style="position:relative;width:230px;height:230px;margin:10px auto 20px">
+   <div style="position:absolute;inset:0;border-radius:12px;background-image:linear-gradient(rgba(96,165,250,.25) 1px,transparent 1px),linear-gradient(90deg,rgba(96,165,250,.25) 1px,transparent 1px);background-size:23px 23px;border:2px solid #60A5FA"></div>
+   <img src="icon.svg" style="position:absolute;left:25px;top:25px;width:180px;height:180px;border-radius:40px">
+   <div style="position:absolute;left:0;right:0;top:-26px;font-weight:700;color:#93C5FD" class="mono"><span id="pw">0</span> px</div>
+   <div style="position:absolute;top:0;bottom:0;right:-74px;display:flex;align-items:center;font-weight:700;color:#93C5FD" class="mono"><span id="ph">0</span> px</div>
+  </div>
+  <div id="t5" class="pill grn" style="opacity:0">✓ At least 512 × 512 pixels</div>
+ </div></div>
+ <!-- 6 wordpress site icon -->
+ <div class="sc" id="s6"><div class="lt" style="padding:0;overflow:hidden">
+  <div style="background:#1D2327;color:#fff;padding:12px 16px;font-weight:700;font-size:15px">WordPress · Site Identity</div>
+  <div style="padding:18px">
+   <div style="font-weight:700;font-size:17px">Site Icon</div>
+   <div style="font-size:13px;color:#64748B;margin-top:2px">Should be square and at least 512 × 512 pixels.</div>
+   <div style="display:flex;gap:14px;align-items:center;margin-top:14px">
+    <div id="up6" style="width:96px;height:96px;border:2px dashed #94A3B8;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:30px;color:#94A3B8;position:relative;overflow:hidden">+<img id="ic6" src="icon.svg" style="position:absolute;inset:0;width:100%;height:100%;opacity:0"></div>
+    <div id="bt6" style="background:#2271B1;color:#fff;font-weight:700;padding:10px 16px;border-radius:6px;font-size:15px">Select site icon</div>
+   </div>
+   <div id="pub6" style="margin-top:14px;display:inline-block;background:#2271B1;color:#fff;font-weight:700;padding:10px 22px;border-radius:6px;font-size:15px;opacity:.4">Publish</div>
+  </div></div></div>
+ <!-- 7 check tab + phone -->
+ <div class="sc" id="s7"><div style="display:flex;gap:14px;align-items:stretch">
+  <div class="panel" style="flex:1.3"><div class="lbl">Browser tab</div>
+   <div style="margin-top:14px;display:flex;align-items:center;gap:8px;background:#F8FAFC;color:#0F172A;border-radius:10px 10px 0 0;padding:10px;font-weight:600;font-size:14px"><img src="icon.svg" style="width:22px;height:22px;border-radius:6px">Your Business</div>
+   <div id="c71" class="pill grn" style="margin-top:12px;opacity:0;font-size:15px">✓ Looks sharp</div></div>
+  <div class="panel" style="flex:1;text-align:center"><div class="lbl">Phone</div>
+   <img src="icon.svg" style="width:70px;height:70px;border-radius:18px;margin:12px auto 4px;display:block"><div style="font-size:13px;color:#CBD5E1">Your Business</div>
+   <div id="c72" class="pill grn" style="margin-top:10px;opacity:0;font-size:15px">✓ Clear</div></div>
+ </div></div>
+ <!-- 8 guide -->
+ <div class="sc" id="s8"><div class="panel" style="padding:14px">
+  <div style="display:flex;gap:6px;align-items:center;margin-bottom:10px"><span style="width:10px;height:10px;border-radius:50%;background:#EF4444"></span><span style="width:10px;height:10px;border-radius:50%;background:#FACC15"></span><span style="width:10px;height:10px;border-radius:50%;background:#22C55E"></span><span class="mono" style="margin-left:10px;font-size:13px;color:#CBD5E1;background:#1E293B;border-radius:6px;padding:4px 10px;flex:1">🔒 prositeguide.com/favicon</span></div>
+  <img src="feat.webp" style="width:100%;border-radius:10px;display:block">
+  <div style="font-weight:700;font-size:20px;margin-top:12px;line-height:1.25">What Is a Favicon? How to Make and Add One (Free)</div>
+ </div></div>
+ <!-- 9 follow -->
+ <div class="sc" id="s9" style="text-align:center"><div class="panel" style="padding:28px">
+  <img src="icon.svg" style="width:84px;height:84px;border-radius:20px">
+  <div style="font-family:SG;font-weight:700;font-size:34px;margin-top:12px">ProSiteGuide</div>
+  <div style="font-size:18px;color:#CBD5E1;margin-top:6px;font-weight:600">Website tips from Jayce</div>
+  <div id="fb" style="margin:18px auto 0;display:inline-block;background:#FACC15;color:#0F172A;font-weight:700;font-size:24px;border-radius:14px;padding:12px 34px">+ Follow</div>
+ </div></div>
+</div>
+<div id="cap"></div>
+<div id="plat"></div><div id="me"></div>
+<div id="flash"></div><div id="scan" style="opacity:.5"></div>
+<script>
+const T=JSON.parse(`{"starts": [0.08, 4.35, 8.57, 11.97, 15.67, 18.57, 21.89, 25.73, 29.18, 32.31], "ends": [3.93, 8.25, 11.52, 15.35, 18.27, 21.57, 25.41, 28.73, 31.96, 34.26], "end": 35.46, "words": [[0.34, 0.74, "tiny"], [0.74, 1.1, "icon"], [1.1, 1.34, "in"], [1.34, 1.56, "your"], [1.56, 1.86, "browser"], [1.86, 2.28, "tab"], [2.28, 2.87, "it's"], [2.87, 3.07, "called"], [3.07, 3.31, "a"], [3.31, 3.83, "favicon"], [3.83, 4.53, "and"], [4.53, 4.73, "Google"], [4.73, 5.35, "shows"], [5.35, 5.69, "it"], [5.69, 5.93, "right"], [5.93, 6.23, "next"], [6.23, 6.45, "to"], [6.45, 6.63, "your"], [6.63, 7.03, "website"], [7.03, 7.31, "in"], [7.31, 7.55, "search"], [7.55, 8.13, "results."], [8.66, 8.96, "No"], [8.96, 9.52, "favicon,"], [9.92, 10.2, "you"], [10.2, 10.38, "get"], [10.38, 10.6, "a"], [10.6, 10.92, "boring"], [10.92, 11.24, "regular."], [12.09, 12.61, "Here's"], [12.61, 12.83, "how"], [12.83, 13.05, "to"], [13.05, 13.25, "add"], [13.25, 13.63, "one"], [13.63, 14.35, "free"], [14.35, 14.73, "in"], [14.73, 14.91, "two"], [14.91, 15.29, "minutes."], [15.75, 16.17, "Use"], [16.17, 16.33, "a"], [16.33, 16.67, "simple"], [16.67, 17.05, "square"], [17.05, 17.45, "version"], [17.45, 17.63, "of"], [17.63, 17.83, "your"], [17.83, 18.19, "logo."], [18.65, 18.95, "Make"], [18.95, 19.13, "it"], [19.13, 19.31, "at"], [19.31, 19.49, "least"], [19.49, 19.97, "512"], [19.97, 20.55, "by"], [20.55, 21.13, "512"], [21.13, 21.49, "pixels."], [21.97, 22.37, "In"], [22.37, 22.83, "WordPress"], [22.83, 23.81, "upload"], [23.81, 24.07, "it"], [24.07, 24.31, "as"], [24.31, 24.53, "your"], [24.53, 24.85, "site"], [24.85, 25.33, "icon."], [25.79, 26.01, "Then"], [26.01, 26.27, "check"], [26.27, 26.49, "it"], [26.49, 26.71, "in"], [26.71, 26.83, "a"], [26.83, 27.07, "browser"], [27.07, 27.47, "tab"], [27.47, 27.97, "and"], [27.97, 28.11, "on"], [28.11, 28.29, "your"], [28.29, 28.65, "phone."], [29.26, 29.42, "The"], [29.42, 29.62, "full"], [29.62, 29.9, "guide"], [29.9, 30.18, "is"], [30.18, 30.42, "on"], [30.42, 31.18, "prosightguide"], [31.18, 31.94, ".com."], [32.37, 32.61, "Follow"], [32.61, 32.93, "for"], [32.93, 33.19, "more"], [33.19, 33.71, "website"], [33.71, 34.11, "tips."]], "env": [0.0, 0.0, 0.008, 0.019, 0.332, 0.524, 0.368, 0.662, 0.795, 0.65, 0.329, 0.16, 0.125, 0.157, 0.238, 0.781, 0.577, 0.616, 0.559, 0.542, 0.651, 0.567, 0.462, 0.456, 0.427, 0.511, 0.559, 0.473, 0.167, 0.034, 0.215, 0.169, 0.603, 0.489, 0.495, 0.521, 0.435, 0.506, 0.618, 0.594, 0.734, 0.681, 0.614, 0.644, 0.707, 0.588, 0.62, 0.419, 0.347, 0.505, 0.679, 0.658, 0.569, 0.489, 0.345, 0.488, 0.323, 0.651, 0.539, 0.491, 0.309, 0.102, 0.082, 0.28, 0.577, 0.581, 0.559, 0.439, 0.211, 0.244, 0.16, 0.031, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.005, 0.018, 0.048, 0.69, 0.394, 0.159, 0.533, 0.468, 0.107, 0.19, 0.718, 0.716, 0.718, 0.623, 0.383, 0.237, 0.148, 0.184, 0.686, 0.477, 0.141, 0.203, 0.252, 0.658, 0.63, 0.556, 0.55, 0.347, 0.156, 0.351, 0.486, 0.21, 0.085, 0.171, 0.368, 0.265, 0.215, 0.258, 0.201, 0.134, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.006, 0.017, 0.056, 0.682, 0.681, 0.826, 0.756, 0.51, 0.58, 0.878, 0.842, 0.841, 0.487, 0.517, 0.809, 0.785, 0.712, 0.653, 0.557, 0.447, 0.553, 0.243, 0.083, 0.047, 0.062, 0.498, 0.638, 0.511, 0.6, 0.796, 0.742, 0.642, 0.566, 0.428, 0.577, 0.328, 0.081, 0.258, 0.575, 0.555, 0.169, 0.051, 0.115, 0.297, 0.341, 0.547, 0.661, 0.567, 0.394, 0.097, 0.069, 0.042, 0.031, 0.414, 0.475, 0.457, 0.252, 0.105, 0.55, 0.53, 0.134, 0.065, 0.456, 0.496, 0.444, 0.549, 0.594, 0.517, 0.451, 0.52, 0.319, 0.34, 0.62, 0.689, 0.521, 0.249, 0.196, 0.559, 0.35, 0.429, 0.497, 0.384, 0.221, 0.075, 0.059, 0.044, 0.173, 0.362, 0.413, 0.338, 0.454, 0.423, 0.249, 0.436, 0.464, 0.389, 0.139, 0.121, 0.327, 0.097, 0.165, 0.426, 0.46, 0.314, 0.422, 0.275, 0.533, 0.583, 0.416, 0.257, 0.121, 0.051, 0.311, 0.442, 0.271, 0.325, 0.204, 0.015, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.048, 0.036, 0.037, 0.032, 0.042, 0.02, 0.02, 0.246, 0.744, 0.653, 0.647, 0.67, 0.538, 0.228, 0.261, 0.293, 0.74, 0.707, 0.606, 0.528, 0.417, 0.322, 0.472, 0.553, 0.256, 0.078, 0.397, 0.523, 0.456, 0.433, 0.408, 0.376, 0.486, 0.426, 0.281, 0.059, 0.04, 0.032, 0.027, 0.015, 0.013, 0.014, 0.013, 0.013, 0.025, 0.11, 0.594, 0.703, 0.681, 0.631, 0.32, 0.326, 0.693, 0.64, 0.602, 0.145, 0.072, 0.138, 0.338, 0.78, 0.424, 0.428, 0.392, 0.711, 0.637, 0.673, 0.677, 0.547, 0.609, 0.494, 0.422, 0.533, 0.562, 0.376, 0.394, 0.536, 0.574, 0.516, 0.505, 0.307, 0.215, 0.38, 0.407, 0.316, 0.39, 0.361, 0.294, 0.233, 0.061, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.017, 0.026, 0.031, 0.035, 0.033, 0.029, 0.023, 0.014, 0.138, 0.339, 0.406, 0.514, 0.934, 0.966, 0.868, 0.708, 0.469, 0.56, 0.574, 0.344, 0.431, 0.44, 0.365, 0.328, 0.443, 0.52, 0.576, 0.585, 0.373, 0.099, 0.075, 0.566, 0.505, 0.079, 0.239, 0.681, 0.573, 0.446, 0.368, 0.418, 0.431, 0.349, 0.399, 0.537, 0.465, 0.347, 0.325, 0.275, 0.343, 0.221, 0.16, 0.028, 0.021, 0.017, 0.018, 0.021, 0.034, 0.034, 0.026, 0.049, 0.027, 0.017, 0.016, 0.019, 0.053, 0.077, 0.07, 0.06, 0.754, 0.863, 0.632, 0.543, 0.474, 0.343, 0.223, 0.183, 0.069, 0.028, 0.145, 0.299, 0.487, 0.477, 0.559, 0.243, 0.073, 0.079, 0.73, 0.662, 0.557, 0.38, 0.503, 0.423, 0.325, 0.42, 0.357, 0.329, 0.19, 0.052, 0.057, 0.403, 0.411, 0.164, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.019, 0.021, 0.018, 0.017, 0.02, 0.027, 0.022, 0.021, 0.028, 0.025, 0.021, 0.084, 0.775, 0.782, 0.899, 0.594, 0.518, 0.612, 0.688, 0.478, 0.504, 0.522, 0.699, 0.553, 0.539, 0.613, 0.415, 0.093, 0.573, 0.708, 0.596, 0.497, 0.459, 0.584, 0.582, 0.328, 0.079, 0.084, 0.395, 0.705, 0.674, 0.679, 0.675, 0.523, 0.294, 0.222, 0.647, 0.767, 0.697, 0.544, 0.573, 0.653, 0.287, 0.537, 0.434, 0.552, 0.48, 0.513, 0.292, 0.179, 0.326, 0.522, 0.625, 0.556, 0.528, 0.517, 0.527, 0.591, 0.526, 0.625, 0.569, 0.509, 0.214, 0.141, 0.288, 0.316, 0.167, 0.137, 0.003, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.064, 0.024, 0.034, 0.108, 0.113, 0.021, 0.158, 0.737, 0.726, 0.677, 0.645, 0.178, 0.08, 0.244, 0.769, 0.613, 0.095, 0.072, 0.15, 0.121, 0.635, 0.162, 0.076, 0.262, 0.568, 0.665, 0.618, 0.477, 0.586, 0.592, 0.249, 0.271, 0.133, 0.125, 0.298, 0.693, 0.564, 0.538, 0.366, 0.25, 0.219, 0.092, 0.125, 0.636, 0.675, 0.756, 0.648, 0.503, 0.311, 0.269, 0.226, 0.098, 0.081, 0.054, 0.083, 0.425, 0.424, 0.681, 0.718, 0.606, 0.556, 0.291, 0.18, 0.18, 0.234, 0.709, 0.573, 0.577, 0.444, 0.168, 0.267, 0.299, 0.359, 0.606, 0.771, 0.703, 0.575, 0.245, 0.097, 0.069, 0.098, 0.047, 0.516, 0.407, 0.06, 0.294, 0.66, 0.604, 0.338, 0.41, 0.004, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.007, 0.121, 0.125, 0.081, 0.042, 0.048, 0.051, 0.035, 0.028, 0.058, 0.114, 0.064, 0.367, 0.725, 0.822, 0.755, 0.734, 0.759, 0.801, 0.749, 0.751, 0.703, 0.609, 0.341, 0.172, 0.059, 0.035, 0.568, 0.683, 0.622, 0.583, 0.625, 0.421, 0.6, 0.571, 0.093, 0.043, 0.034, 0.018, 0.023, 0.017, 0.014, 0.015, 0.046, 0.027, 0.018, 0.016, 0.012, 0.06, 0.065, 0.843, 0.325, 0.062, 0.052, 0.046, 0.444, 0.765, 0.831, 0.771, 0.785, 0.828, 0.378, 0.414, 0.795, 0.546, 0.195, 0.083, 0.087, 0.062, 0.073, 0.681, 0.594, 0.511, 0.551, 0.451, 0.464, 0.575, 0.685, 0.524, 0.472, 0.376, 0.59, 0.594, 0.499, 0.158, 0.429, 0.491, 0.438, 0.352, 0.093, 0.09, 0.319, 0.119, 0.168, 0.575, 0.509, 0.376, 0.224, 0.062, 0.048, 0.126, 0.118, 0.22, 0.17, 0.149, 0.129, 0.018, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.023, 0.069, 0.368, 0.354, 0.188, 0.739, 0.567, 0.589, 0.674, 0.597, 0.212, 0.68, 0.496, 0.624, 0.553, 0.293, 0.072, 0.065, 0.063, 0.308, 0.655, 0.455, 0.065, 0.053, 0.088, 0.023, 0.122, 0.578, 0.582, 0.589, 0.589, 0.356, 0.341, 0.541, 0.723, 0.661, 0.658, 0.499, 0.451, 0.549, 0.37, 0.707, 0.652, 0.546, 0.364, 0.14, 0.271, 0.534, 0.741, 0.715, 0.606, 0.584, 0.184, 0.178, 0.149, 0.099, 0.045, 0.026, 0.028, 0.029, 0.043, 0.131, 0.066, 0.04, 0.667, 0.728, 0.591, 0.684, 0.591, 0.56, 0.527, 0.667, 0.681, 0.661, 0.742, 0.561, 0.536, 0.487, 0.321, 0.202, 0.281, 0.184, 0.534, 0.444, 0.392, 0.384, 0.305, 0.244, 0.261, 0.14, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.02, 0.041, 0.035, 0.027, 0.045, 0.59, 0.876, 0.597, 0.181, 0.352, 0.507, 1.0, 0.988, 0.955, 0.797, 0.514, 0.588, 0.536, 0.679, 0.558, 0.52, 0.489, 0.316, 0.189, 0.178, 0.039, 0.058, 0.628, 0.612, 0.534, 0.498, 0.512, 0.157, 0.301, 0.58, 0.433, 0.521, 0.645, 0.332, 0.109, 0.06, 0.53, 0.795, 0.733, 0.611, 0.561, 0.557, 0.523, 0.394, 0.57, 0.573, 0.402, 0.124, 0.074, 0.053, 0.236, 0.597, 0.436, 0.716, 0.718, 0.575, 0.56, 0.285, 0.33, 0.297, 0.322, 0.366, 0.621, 0.489, 0.21, 0.064, 0.072, 0.031, 0.088, 0.258, 0.157, 0.478, 0.348, 0.328, 0.276, 0.192, 0.175, 0.124, 0.045, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.009, 0.02, 0.02, 0.038, 0.08, 0.354, 0.907, 0.808, 0.602, 0.559, 0.676, 0.689, 0.488, 0.187, 0.094, 0.07, 0.05, 0.469, 0.522, 0.357, 0.281, 0.35, 0.433, 0.498, 0.552, 0.6, 0.525, 0.438, 0.291, 0.232, 0.196, 0.043, 0.074, 0.252, 0.618, 0.707, 0.418, 0.413, 0.412, 0.508, 0.397, 0.734, 0.495, 0.239, 0.097, 0.043, 0.035, 0.032, 0.256, 0.665, 0.589, 0.232, 0.061, 0.044, 0.152, 0.691, 0.612, 0.626, 0.212, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]}`);const S=T.starts,E=T.ends;
+const FIX={"regular.":"grey globe.","prosightguide":"prositeguide.com",".com.":"","tab":"tab?","it's":"It's","favicon":"favicon.","one":"one,","free":"free,"};
+const W=T.words.map(w=>[w[0],w[1],(FIX[w[2]]!==undefined?FIX[w[2]]:w[2])]).filter(w=>w[2]!=='');
+if(!W.length||W[0][2]!=='That')W.unshift([0.08,0.42,'That']);
+const POSE=['p17','p07','p21','p02','p05','p12','p18','p00','p08','p06'];
+const STEPS=['Simple square logo','At least 512 × 512','Upload as Site Icon','Check tab + phone'];
+function $(i){return document.getElementById(i)}
+const me=$('me');POSE.forEach(p=>{const i=document.createElement('img');i.src=p+'.png';i.id='im'+p;me.appendChild(i)});
+function cl(x,a=0,b=1){return Math.max(a,Math.min(b,x))}function eo(x){x=cl(x);return 1-Math.pow(1-x,3)}function back(x){x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)}
+function scene(t){for(let i=S.length-1;i>=0;i--) if(t>=S[i]-0.1) return i;return 0}
+function caption(i,t){const lo=S[i]-0.05,hi=(i+1<S.length?S[i+1]:1e9)-0.05;const ws=W.filter(w=>w[0]>=lo&&w[0]<hi);if(!ws.length)return'';
+ let cur=-1;ws.forEach((w,k)=>{if(t>=w[0])cur=k});if(cur<0)cur=0;const CH=5;const c0=Math.floor(cur/CH)*CH;
+ return ws.slice(c0,c0+CH).map((w,k)=>{const on=(c0+k)===cur&&t<=w[1]+0.25;const shown=t>=w[0]-0.02;return `<span class="${on?'on':''}" style="opacity:${shown?1:0.25}">${w[2]}</span>`}).join('')}
+function showSc(id,t0,t){const e=$(id);const p=back((t-t0)/0.3);e.style.opacity=cl((t-t0)/0.15);e.style.transform=`translate(-50%,-50%) scale(${0.85+0.15*p})`}
+function wt(word,i){const lo=S[i]-0.05,hi=(i+1<S.length?S[i+1]:1e9);const w=W.find(w=>w[0]>=lo&&w[0]<hi&&w[2].toLowerCase().startsWith(word));return w?w[0]:S[i]}
+function render(t){const i=scene(t),ts=t-S[i];
+ for(let k=0;k<4;k++){const si=4+k;let w=0;if(i>si)w=100;else if(i===si)w=cl(ts/(E[si]-S[si]))*100;$('g'+k).style.width=w+'%'}
+ const hd=$('head');if(i>=4&&i<=7){const k=i-4;hd.style.opacity=cl(ts/0.2);$('num').textContent='0'+(k+1);$('ttlt').textContent=STEPS[k];hd.style.transform=`translateX(${(1-eo(ts/0.35))*-40}px)`}else hd.style.opacity=0;
+ for(let k=0;k<=9;k++)$('s'+k).style.opacity=0;showSc('s'+i,S[i]-0.1,t);$('flash').style.opacity=0;
+ if(i==0){const z=$('zoomwrap');const p=eo((t-0.05)/2.0);const sc=7-6*p;z.style.transform=`scale(${sc})`;$('s0').style.transform='translate(-50%,-50%)';$('s0').style.opacity=1;
+   const tc=wt('it',0);const q=back((t-tc)/0.3);$('favlbl').style.opacity=cl((t-tc)/0.1);$('favlbl').style.transform=`scale(${0.5+0.5*q})`;
+   const pulse=t>tc?1+0.12*Math.sin(t*10):1;$('tg').style.transform=`scale(${pulse})`}
+ if(i==1){const tr=wt('right',1);const on=t>tr;$('ourres').style.background=on?'rgba(250,204,21,.18)':'transparent';$('ourres').style.boxShadow=on?'0 0 0 2px #FACC15':'none';$('ourfi').style.transform=`scale(${on?1+0.1*Math.sin(t*10):1})`}
+ if(i==2){const tb=wt('boring',2);const p=back((t-tb)/0.25);$('x2').style.opacity=cl((t-tb)/0.08);$('x2').style.transform=`scale(${1.8-0.8*p})`;$('with2').style.opacity=t>tb+0.4?1:0.25}
+ if(i==3){const p=eo(ts/0.22);$('st3').style.transform=`rotate(-8deg) scale(${2.2-1.2*p})`;$('st3').style.opacity=cl(ts/0.1);$('ch3').style.opacity=cl((ts-0.6)/0.15)}
+ if(i==4){const p=eo((ts-0.6)/0.7);$('hlogo').style.opacity=1-p;$('hlogo').style.transform=`scale(${1-0.3*p})`;$('sq').style.opacity=cl((ts-0.2)/0.2)*(1-cl((ts-1.3)/0.3));$('sqi').style.opacity=cl((ts-1.0)/0.3);$('sqi').style.transform=`scale(${0.7+0.3*back((ts-1.0)/0.35)})`;$('t4').style.opacity=cl((ts-1.3)/0.2)}
+ if(i==5){const n=Math.round(eo((ts-0.3)/1.4)*512);$('pw').textContent=n;$('ph').textContent=n;$('t5').style.opacity=cl((ts-1.9)/0.2)}
+ if(i==6){const tu=wt('upload',6);const on=t>tu+0.2;$('ic6').style.opacity=cl((t-tu-0.2)/0.25);$('bt6').style.transform=`scale(${t>tu&&t<tu+0.2?0.94:1})`;$('pub6').style.opacity=on?1:0.4;$('pub6').style.transform=`scale(${on?1+0.04*Math.sin(t*8):1})`}
+ if(i==7){$('c71').style.opacity=cl((t-wt('tab',7))/0.2);$('c72').style.opacity=cl((t-wt('phone',7))/0.2)}
+ if(i==9){$('fb').style.transform=`scale(${1+0.06*Math.sin(t*8)})`}
+ $('cap').innerHTML=caption(i,t);
+ POSE.forEach((p,k)=>{const im=$('im'+p);if(k!==i){im.style.opacity=0;return}const pop=back((t-S[i]+0.1)/0.3);const e=T.env[Math.floor(t*30)]||0;im.style.opacity=1;im.style.transform=`translateY(${-Math.sin(t*9)*e*3}px) scale(${0.75+0.25*pop})`});
+ $('plat').style.opacity=0.8+0.2*Math.sin(t*3);}
+</script></body></html>
