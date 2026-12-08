@@ -1,0 +1,195 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><style>
+.chat{background:#111827;border:1.5px solid #374151;border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.chathd{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid #1F2937;font-weight:700;font-size:15px;color:#E5E7EB}
+.ai{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#10B981,#3B82F6);display:flex;align-items:center;justify-content:center;font-size:15px}
+.msgs{padding:14px 16px;display:flex;flex-direction:column;gap:10px;min-height:300px}
+.ub{align-self:flex-end;background:#2563EB;color:#fff;border-radius:16px 16px 4px 16px;padding:11px 16px;font-weight:600;font-size:20px;max-width:85%}
+.ab{align-self:flex-start;display:flex;gap:8px;align-items:flex-start;width:100%}
+.res{background:#1F2937;border:1.5px solid #374151;border-radius:12px;padding:9px 12px;display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;color:#F3F4F6;margin-bottom:7px;opacity:0}
+.res small{display:block;font-weight:500;font-size:12px;color:#9CA3AF}
+.rk{width:26px;height:26px;border-radius:50%;background:#374151;display:flex;align-items:center;justify-content:center;font-size:13px;flex:none}
+.dots span{display:inline-block;width:8px;height:8px;border-radius:50%;background:#9CA3AF;margin-right:5px}
+.code{background:#0B1120;border:1.5px solid #334155;border-radius:12px;padding:14px 16px;font-size:18px;line-height:1.7}
+.card3{flex:1;border-radius:14px;padding:12px;background:#1E293B;border:1.5px solid #334155;font-size:15px;line-height:1.5}
+.card3 b{display:block;font-size:12px;letter-spacing:1.2px;color:#93C5FD;margin-bottom:6px}
+.brow{background:#F8FAFC;border-radius:14px;overflow:hidden;color:#0F172A;box-shadow:0 24px 50px rgba(0,0,0,.5)}
+.bbar{display:flex;gap:6px;align-items:center;background:#E2E8F0;padding:9px 12px}.bbar b{width:10px;height:10px;border-radius:50%;display:inline-block}
+.url{flex:1;margin-left:8px;background:#fff;border-radius:7px;padding:5px 10px;font-size:13px;color:#475569}
+.tag{position:absolute;font-weight:700;font-size:14px;padding:4px 10px;border-radius:8px;opacity:0;white-space:nowrap}
+.star{font-size:40px;color:#334155;display:inline-block}
+.rv{background:#fff;color:#0F172A;border-radius:12px;padding:9px 12px;font-size:14px;font-weight:600;box-shadow:0 10px 24px rgba(0,0,0,.35);opacity:0;position:absolute;white-space:nowrap}
+#cap span{margin:0 1px}
+</style></head><body>
+<div id="bg"></div><div id="grid"></div>
+<div id="bars"><div class="seg"><i id="g0"></i></div><div class="seg"><i id="g1"></i></div><div class="seg"><i id="g2"></i></div><div class="seg"><i id="g3"></i></div></div>
+<img id="logo" src="logo.svg">
+<div id="head"><div id="num">01</div><div id="ttl"><small>STEP</small><span id="ttlt"></span></div></div>
+<div id="stage">
+ <!-- 0 hook: chat prompt -->
+ <div class="sc" id="s0"><div class="chat"><div class="chathd"><span class="ai">✦</span>AI Chat</div>
+  <div class="msgs"><div class="ub" id="q0"><span id="q0t"></span><span id="q0c" style="display:inline-block;width:2px;height:18px;background:#fff;margin-left:2px;vertical-align:middle"></span></div>
+   <div class="ab" id="th0" style="opacity:0"><span class="ai">✦</span><div class="dots" style="padding-top:9px"><span></span><span></span><span></span></div></div></div></div></div>
+ <!-- 1 answer: competitors, not you -->
+ <div class="sc" id="s1"><div class="chat"><div class="chathd"><span class="ai">✦</span>AI Chat</div>
+  <div class="msgs"><div class="ub">Best bakery near me?</div>
+   <div class="ab"><span class="ai">✦</span><div style="flex:1">
+    <div style="font-size:15px;color:#D1D5DB;margin-bottom:8px;opacity:0" id="a1">Here are some top-rated options:</div>
+    <div class="res" id="r1"><span class="rk">1</span><div>Golden Crust Bakery <small>⭐ 4.8 · 320 reviews</small></div></div>
+    <div class="res" id="r2"><span class="rk">2</span><div>The Flour Shop <small>⭐ 4.7 · 210 reviews</small></div></div>
+    <div class="res" id="r3"><span class="rk">3</span><div>Sunrise Bakehouse <small>⭐ 4.6 · 150 reviews</small></div></div>
+   </div></div></div></div>
+  <div id="nf1" style="position:absolute;left:50%;bottom:-26px;transform:translateX(-50%);opacity:0;white-space:nowrap" class="pill red">🔍 Your business: not mentioned</div></div>
+ <!-- 2 how to get found -->
+ <div class="sc" id="s2" style="text-align:center"><div style="position:relative;height:250px">
+   <div id="rad" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)"></div>
+   <div id="pin2" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:120px;height:120px;border-radius:30px;background:linear-gradient(135deg,#10B981,#2563EB);display:flex;align-items:center;justify-content:center;font-size:60px;box-shadow:0 0 50px rgba(59,130,246,.6)">🏪</div></div>
+  <div id="t2" style="font-family:SG;font-weight:700;font-size:44px;line-height:1.05">Get found on<br><span style="color:#FACC15">ChatGPT</span></div></div>
+ <!-- 3 crawler -->
+ <div class="sc" id="s3"><div class="panel">
+  <div class="lbl">yourwebsite.com/robots.txt</div>
+  <div class="code mono" style="margin-top:10px"><div style="color:#94A3B8">User-agent: <span style="color:#93C5FD">OAI-SearchBot</span></div><div id="dis3" style="color:#FCA5A5">Disallow: /</div><div id="all3" style="color:#86EFAC;display:none">Allow: /</div></div>
+  <div style="display:flex;align-items:center;gap:12px;margin-top:16px;height:64px;position:relative">
+   <div id="bot3" style="font-size:46px;position:absolute;left:0">🤖</div>
+   <div id="wall3" style="position:absolute;left:150px;top:0;width:12px;height:64px;border-radius:6px;background:#EF4444;box-shadow:0 0 18px rgba(239,68,68,.7)"></div>
+   <div style="position:absolute;right:0;top:4px;background:#F8FAFC;color:#0F172A;border-radius:12px;padding:10px 14px;font-weight:700;font-size:16px">🌐 Your site <span id="ok3" style="color:#16A34A;opacity:0">✓</span></div>
+  </div></div></div>
+ <!-- 4 NAP -->
+ <div class="sc" id="s4"><div style="display:flex;gap:10px">
+  <div class="card3" id="c41"><b>WEBSITE</b>Harbour Lane Bakery<br>12 Main St<br><span>(207) 555-0142</span></div>
+  <div class="card3" id="c42"><b>GOOGLE</b>Harbour Lane Bakery<br>12 Main St<br><span id="ph42">(207) 555-0199</span></div>
+  <div class="card3" id="c43"><b>FACEBOOK</b><span id="nm43">Harbour Ln Bakes</span><br>12 Main St<br><span>(207) 555-0142</span></div></div>
+  <div style="text-align:center;margin-top:16px"><span id="m4" class="pill grn" style="opacity:0">✓ Same everywhere</span></div></div>
+ <!-- 5 clear page -->
+ <div class="sc" id="s5"><div class="brow" style="position:relative">
+  <div class="bbar"><b style="background:#EF4444"></b><b style="background:#FACC15"></b><b style="background:#22C55E"></b><div class="url">🔒 harbourlanebakery.com/wedding-cakes</div></div>
+  <div style="padding:44px 18px 20px">
+   <div style="font-family:SG;font-weight:700;font-size:28px;line-height:1.15"><span id="w5" style="border-radius:6px;padding:0 3px">Custom wedding cakes</span> in <span id="h5" style="border-radius:6px;padding:0 3px">Portland, Maine</span></div>
+   <div style="height:9px;background:#CBD5E1;border-radius:5px;margin-top:14px;width:95%"></div><div style="height:9px;background:#CBD5E1;border-radius:5px;margin-top:7px;width:85%"></div><div style="height:9px;background:#CBD5E1;border-radius:5px;margin-top:7px;width:70%"></div>
+   <div style="margin-top:14px;display:inline-block;background:#2563EB;color:#fff;font-weight:700;padding:9px 16px;border-radius:9px;font-size:15px">Order a cake →</div>
+  </div>
+  <div class="tag" id="tw5" style="left:20px;top:46px;background:#FACC15;color:#0F172A">WHAT you do</div>
+  <div class="tag" id="th5" style="right:20px;top:46px;background:#22C55E;color:#fff">WHERE you do it</div>
+ </div></div>
+ <!-- 6 reviews -->
+ <div class="sc" id="s6"><div class="panel" style="text-align:center;position:relative;height:300px">
+  <div class="lbl">Harbour Lane Bakery</div>
+  <div style="margin-top:12px" id="st6"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+  <div style="font-family:SG;font-weight:700;font-size:30px;margin-top:4px"><span id="rc6">0</span> reviews</div>
+  <div class="rv" id="rv1" style="left:16px;top:150px">“Best sourdough in town!” ⭐⭐⭐⭐⭐</div>
+  <div class="rv" id="rv2" style="right:16px;top:196px">“Our wedding cake was perfect” ⭐⭐⭐⭐⭐</div>
+  <div class="rv" id="rv3" style="left:40px;top:244px;background:#FACC15">📰 Featured in Portland Food Guide</div>
+ </div></div>
+ <!-- 7 llms.txt -->
+ <div class="sc" id="s7"><div class="panel">
+  <div style="display:flex;align-items:center;gap:10px"><div style="font-size:32px">📄</div><div class="mono" style="font-size:22px;font-weight:700">llms.txt</div><span id="n7" class="pill amb" style="margin-left:auto;opacity:0;font-size:15px">👍 Nice to have</span></div>
+  <div class="code mono" style="margin-top:12px;font-size:15px;line-height:1.6"><div style="color:#93C5FD"># Harbour Lane Bakery</div><div style="color:#CBD5E1">&gt; Family-run bakery in Portland,</div><div style="color:#CBD5E1">&gt; Maine. Custom cakes &amp; sourdough.</div><div style="color:#86EFAC">- [Wedding cakes](/wedding-cakes)</div></div>
+  <div id="m7" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;opacity:0"><span class="pill red" style="font-size:14px">Not a magic switch</span><span class="pill" style="font-size:14px;border:1.5px solid #475569;color:#CBD5E1">Google ignores it</span><span class="pill" style="font-size:14px;border:1.5px solid #475569;color:#CBD5E1">Not required</span></div>
+ </div></div>
+ <!-- 8 guide -->
+ <div class="sc" id="s8"><div class="panel" style="padding:14px">
+  <div style="display:flex;gap:6px;align-items:center;margin-bottom:10px"><span style="width:10px;height:10px;border-radius:50%;background:#EF4444"></span><span style="width:10px;height:10px;border-radius:50%;background:#FACC15"></span><span style="width:10px;height:10px;border-radius:50%;background:#22C55E"></span><span class="mono" style="margin-left:10px;font-size:12px;color:#CBD5E1;background:#1E293B;border-radius:6px;padding:4px 10px;flex:1">🔒 prositeguide.com/get-business-found-on-chatgpt</span></div>
+  <img src="feat.webp" style="width:100%;border-radius:10px;display:block">
+  <div style="font-weight:700;font-size:19px;margin-top:12px;line-height:1.25">How to Get Your Business Found on ChatGPT (and What llms.txt Does)</div>
+ </div></div>
+ <!-- 9 payoff: now you're in the answer -->
+ <div class="sc" id="s9"><div class="chat"><div class="chathd"><span class="ai">✦</span>AI Chat</div>
+  <div class="msgs" style="min-height:190px"><div class="ub">Best bakery near me?</div>
+   <div class="ab"><span class="ai">✦</span><div style="flex:1">
+    <div class="res" id="r9" style="border-color:#FACC15;box-shadow:0 0 24px rgba(250,204,21,.35)"><span class="rk" style="background:#FACC15;color:#0F172A">1</span><div>Your Business ✓ <small>⭐ 4.9 · clear info · trusted reviews</small></div></div>
+    <div class="res" id="r92" style="opacity:0"><span class="rk">2</span><div>Golden Crust Bakery <small>⭐ 4.8</small></div></div>
+   </div></div></div></div>
+  <div id="fb9" style="text-align:center;margin-top:14px;opacity:0"><span style="display:inline-block;background:#FACC15;color:#0F172A;font-weight:700;font-size:22px;border-radius:14px;padding:10px 28px">+ Follow ProSiteGuide</span></div></div>
+</div>
+<div id="cap"></div>
+<div id="plat"></div><div id="me"></div>
+<div id="flash"></div><div id="scan" style="opacity:.5"></div>
+<script>
+const T={"starts": [0.06, 3.544, 6.501, 9.61, 14.386, 20.285, 25.28, 29.61, 35.454, 38.446], "ends": [3.244, 6.201, 9.19, 13.966, 19.865, 24.86, 29.19, 35.034, 38.026, 41.966], "end": 42.636, "words": [[0.0, 0.32, "Ask"], [0.32, 1.14, "ChatGPT"], [1.14, 1.46, "to"], [1.46, 1.84, "recommend"], [1.84, 2.08, "a"], [2.08, 2.38, "business"], [2.38, 2.72, "like"], [2.72, 3.1, "yours."], [3.6, 3.64, "Are"], [3.64, 3.8, "you"], [3.8, 3.94, "in"], [3.94, 4.08, "the"], [4.08, 4.4, "answer?"], [5.06, 5.2, "Or"], [5.2, 5.36, "is"], [5.36, 5.52, "your"], [5.52, 5.9, "competitor?"], [6.54, 6.76, "Here's"], [6.76, 6.88, "how"], [6.88, 7.0, "to"], [7.0, 7.14, "get"], [7.14, 7.3, "your"], [7.3, 7.6, "business"], [7.6, 7.9, "found"], [7.9, 8.16, "on"], [8.16, 9.02, "ChatGPT."], [9.84, 9.86, "Step"], [9.86, 10.26, "1."], [10.92, 10.96, "Make"], [10.96, 11.14, "sure"], [11.14, 11.28, "your"], [11.28, 11.64, "website"], [11.64, 12.08, "doesn't"], [12.08, 12.3, "block"], [12.3, 13.3, "ChatGPT's"], [13.3, 13.88, "searchbot."], [14.64, 14.66, "Step"], [14.66, 15.1, "2."], [15.74, 15.88, "Use"], [15.88, 16.06, "the"], [16.06, 16.28, "same"], [16.28, 16.62, "business"], [16.62, 17.0, "name,"], [17.26, 17.5, "address,"], [17.76, 17.94, "and"], [17.94, 18.14, "phone"], [18.14, 18.48, "number"], [18.48, 18.96, "everywhere"], [18.96, 19.68, "online."], [20.28, 20.56, "Step"], [20.56, 21.02, "3."], [21.6, 21.72, "Have"], [21.72, 21.88, "a"], [21.88, 22.12, "clear"], [22.12, 22.46, "page"], [22.46, 22.68, "that"], [22.68, 22.96, "says"], [22.96, 23.22, "what"], [23.22, 23.38, "you"], [23.38, 23.7, "do"], [23.7, 24.04, "and"], [24.04, 24.22, "where"], [24.22, 24.4, "you"], [24.4, 24.6, "do"], [24.6, 24.9, "it."], [25.3, 25.54, "Step"], [25.54, 25.9, "4."], [26.5, 26.72, "Get"], [26.72, 27.12, "reviews"], [27.12, 27.48, "and"], [27.48, 27.9, "mentions"], [27.9, 28.22, "on"], [28.22, 28.52, "trusted"], [28.52, 29.16, "sites."], [30.14, 30.86, "nllms"], [30.86, 31.78, ".txt?"], [32.76, 32.82, "Nice"], [32.82, 33.0, "to"], [33.0, 33.26, "have."], [33.94, 34.08, "But"], [34.08, 34.26, "it's"], [34.26, 34.42, "not"], [34.42, 34.88, "magic."], [35.48, 35.58, "The"], [35.58, 35.84, "full"], [35.84, 36.14, "guide"], [36.14, 36.32, "is"], [36.32, 36.5, "on"], [36.5, 37.16, "prositeguide"], [37.16, 37.94, ".com."], [38.66, 38.68, "Follow"], [38.68, 38.94, "for"], [38.94, 39.2, "more."], [39.9, 40.1, "Then"], [40.1, 40.48, "ask"], [40.48, 41.28, "ChatGPT"], [41.28, 41.7, "again."]], "env": [0.0, 0.008, 1, 0.998, 1, 1, 0.882, 0.228, 0.164, 0.175, 0.293, 0.043, 0.309, 0.328, 1, 1, 1, 0.828, 0.422, 0.585, 0.576, 1, 1, 1, 1, 0.19, 0.187, 0.504, 0.524, 1, 0.995, 0.834, 0.219, 0.224, 0.287, 1, 1, 0.94, 1, 0.646, 0.263, 0.277, 1, 0.92, 1, 1, 1, 0.283, 0.168, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.867, 0.646, 0.26, 1, 1, 1, 1, 0.532, 0.322, 1, 1, 1, 1, 0.597, 0.222, 0.216, 0.993, 1, 1, 1, 0.816, 0.222, 0.284, 0.268, 1, 1, 1, 1, 1, 1, 1, 0.826, 0.408, 0.285, 0.214, 0.238, 0.073, 0.015, 0.006, 0.004, 0.003, 0.002, 0.001, 0.001, 0.001, 0.0, 0.198, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.961, 0.796, 0.989, 1, 1, 1, 1, 0.305, 0.307, 1, 1, 1, 1, 1, 0.47, 0.068, 0.015, 0.019, 0.015, 0.01, 0.02, 0.01, 0.01, 0.009, 0.012, 0.008, 0.012, 0.018, 0.022, 0.023, 0.025, 0.779, 1, 1, 1, 1, 1, 1, 1, 0.324, 0.532, 1, 1, 0.783, 0.076, 0.505, 1, 1, 1, 0.725, 0.411, 1, 1, 1, 0.668, 1, 0.964, 0.893, 1, 1, 1, 0.722, 0.403, 0.163, 0.048, 0.017, 0.004, 0.003, 0.002, 0.002, 0.001, 0.001, 0.001, 0.001, 0.125, 0.813, 1, 1, 1, 0.916, 0.222, 0.684, 1, 1, 1, 0.776, 1, 1, 0.818, 0.52, 0.97, 1, 0.914, 0.92, 0.956, 1, 1, 1, 0.728, 0.854, 1, 1, 0.505, 0.452, 1, 1, 1, 0.832, 0.223, 0.235, 0.234, 0.198, 0.755, 1, 1, 1, 1, 1, 0.972, 1, 1, 1, 1, 1, 0.607, 0.313, 0.603, 1, 1, 1, 0.762, 0.408, 0.376, 0.409, 1, 1, 1, 0.441, 0.249, 0.453, 1, 1, 1, 0.318, 0.224, 0.269, 1, 1, 1, 0.945, 0.623, 0.573, 0.346, 0.122, 0.015, 0.005, 0.003, 0.003, 0.002, 0.001, 0.001, 0.001, 0.0, 0.0, 0.0, 0.0, 0.0, 0.175, 0.261, 0.233, 0.149, 0.212, 1, 1, 1, 0.126, 0.037, 0.491, 1, 1, 1, 1, 1, 0.929, 0.805, 0.692, 0.482, 0.344, 0.196, 0.034, 0.026, 0.013, 0.007, 0.01, 0.01, 0.008, 0.011, 0.007, 0.008, 0.007, 0.009, 0.005, 0.007, 0.896, 1, 1, 1, 0.714, 0.191, 0.433, 0.342, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.922, 0.509, 0.271, 0.216, 0.91, 1, 1, 1, 1, 0.773, 0.041, 0.024, 1, 1, 0.962, 0.478, 1, 1, 1, 0.529, 0.266, 1, 1, 1, 1, 1, 0.773, 0.057, 0.03, 0.274, 0.329, 1, 1, 1, 1, 0.637, 0.061, 0.202, 0.343, 0.327, 1, 1, 1, 0.447, 0.151, 0.338, 1, 1, 0.887, 0.196, 0.278, 0.364, 1, 1, 1, 1, 0.264, 0.227, 0.224, 0.256, 1, 1, 1, 0.518, 0.298, 0.197, 0.022, 0.732, 1, 1, 1, 1, 1, 0.775, 0.075, 0.251, 0.029, 0.008, 0.005, 0.003, 0.003, 0.002, 0.001, 0.001, 0.001, 0.0, 0.0, 0.0, 0.0, 0.079, 0.452, 0.247, 0.211, 0.034, 0.565, 1, 1, 1, 0.203, 0.035, 0.073, 0.015, 0.28, 0.302, 1, 1, 1, 1, 1, 1, 1, 0.938, 0.619, 0.316, 0.234, 0.063, 0.026, 0.009, 0.011, 0.008, 0.006, 0.011, 0.017, 0.006, 0.005, 0.008, 0.007, 0.005, 0.011, 0.15, 1, 1, 1, 1, 0.541, 0.262, 0.432, 1, 1, 0.44, 0.221, 0.307, 1, 1, 1, 1, 1, 1, 0.807, 1, 1, 1, 0.594, 0.862, 1, 1, 1, 0.786, 0.236, 0.16, 0.782, 1, 1, 0.981, 1, 1, 1, 1, 1, 0.679, 0.097, 0.014, 0.013, 1, 1, 1, 0.849, 0.572, 0.89, 1, 1, 1, 1, 1, 0.945, 0.274, 0.228, 0.225, 0.112, 0.129, 0.728, 1, 1, 1, 1, 1, 0.612, 0.235, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.243, 0.024, 0.015, 0.013, 1, 1, 1, 0.813, 0.786, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.972, 0.895, 0.636, 0.414, 0.216, 0.016, 0.005, 0.004, 0.003, 0.003, 0.002, 0.001, 0.001, 0.001, 0.0, 0.0, 0.0, 0.0, 0.1, 0.314, 0.221, 0.117, 0.213, 1, 1, 1, 0.788, 0.093, 0.118, 0.148, 0.178, 0.23, 0.926, 0.962, 1, 1, 1, 0.963, 0.977, 1, 0.84, 0.576, 0.277, 0.102, 0.019, 0.019, 0.014, 0.008, 0.009, 0.012, 0.008, 0.009, 0.01, 0.005, 0.005, 0.005, 0.006, 0.013, 0.723, 1, 1, 0.894, 1, 1, 0.448, 0.041, 0.28, 0.457, 0.367, 1, 1, 1, 1, 1, 1, 0.585, 0.11, 0.437, 1, 1, 0.891, 1, 1, 0.739, 0.302, 0.195, 0.054, 0.736, 1, 0.799, 0.196, 0.229, 0.229, 0.228, 0.226, 1, 1, 1, 1, 1, 0.894, 0.303, 0.567, 0.741, 1, 1, 0.925, 0.898, 1, 1, 1, 1, 0.843, 0.357, 0.63, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.546, 0.045, 0.025, 0.1, 1, 1, 1, 1, 0.937, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.834, 0.407, 0.634, 1, 1, 1, 1, 1, 1, 0.649, 0.045, 0.352, 0.203, 0.029, 0.006, 0.004, 0.003, 0.002, 0.001, 0.001, 0.001, 0.0, 0.0, 0.0, 0.0, 0.0, 0.248, 0.313, 0.224, 0.174, 0.211, 1, 1, 1, 0.085, 0.044, 0.211, 0.165, 0.233, 1, 1, 1, 1, 1, 1, 1, 1, 0.542, 0.178, 0.033, 0.015, 0.011, 0.015, 0.013, 0.012, 0.009, 0.007, 0.012, 0.009, 0.009, 0.007, 0.009, 0.01, 0.021, 0.802, 0.736, 1, 1, 1, 0.835, 0.179, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.818, 0.232, 0.699, 0.975, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.395, 0.309, 1, 1, 1, 1, 1, 0.901, 0.235, 1, 1, 1, 1, 1, 0.431, 0.486, 0.614, 1, 1, 0.856, 0.235, 0.122, 0.427, 1, 1, 0.87, 0.269, 0.215, 0.216, 1, 1, 1, 1, 0.956, 0.891, 0.459, 0.05, 0.216, 0.212, 0.211, 0.261, 0.194, 0.025, 0.007, 0.004, 0.003, 0.002, 0.001, 0.001, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.898, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.519, 0.05, 0.551, 1, 1, 1, 1, 1, 1, 1, 0.228, 1, 1, 1, 1, 0.325, 0.208, 0.182, 0.019, 0.586, 1, 1, 1, 1, 0.156, 0.032, 0.019, 0.25, 0.321, 1, 0.986, 1, 1, 1, 1, 1, 0.782, 0.073, 0.215, 0.238, 0.167, 0.02, 0.321, 0.274, 1, 1, 1, 1, 1, 0.857, 0.605, 0.148, 0.022, 0.017, 0.01, 0.009, 0.006, 0.011, 0.007, 0.008, 0.01, 0.022, 0.019, 0.03, 0.031, 0.033, 0.025, 0.029, 1, 1, 1, 1, 1, 0.954, 0.229, 0.201, 0.218, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.61, 0.207, 0.203, 0.107, 0.037, 0.021, 0.01, 0.009, 0.006, 0.011, 0.011, 0.005, 0.008, 0.008, 0.005, 0.007, 0.007, 0.008, 0.006, 0.117, 0.37, 1, 1, 1, 1, 0.444, 0.232, 0.186, 1, 1, 1, 1, 1, 0.658, 0.212, 0.427, 1, 1, 1, 1, 1, 1, 0.69, 0.378, 0.625, 1, 0.864, 0.506, 0.057, 0.117, 0.179, 0.064, 0.015, 0.002, 0.002, 0.001, 0.001, 0.001, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.183, 1, 1, 1, 0.492, 0.194, 0.157, 0.993, 1, 1, 1, 1, 0.701, 0.579, 1, 1, 1, 1, 1, 1, 1, 1, 0.82, 1, 1, 0.706, 0.805, 1, 1, 1, 1, 1, 0.228, 0.038, 0.231, 0.992, 1, 1, 1, 0.922, 0.236, 0.218, 1, 1, 0.961, 0.56, 0.137, 0.031, 1, 1, 1, 1, 1, 0.984, 0.807, 0.254, 1, 1, 1, 1, 0.903, 0.094, 0.067, 0.018, 0.568, 0.326, 1, 1, 1, 1, 1, 1, 0.901, 0.578, 0.514, 0.339, 0.202, 0.041, 0.006, 0.004, 0.003, 0.002, 0.001, 0.001, 0.001, 0.0, 0.0, 0.0, 0.0, 0.0, 0.088, 0.265, 0.256, 1, 1, 1, 1, 1, 1, 1, 1, 0.372, 0.214, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.944, 0.409, 0.204, 0.043, 0.021, 0.018, 0.015, 0.013, 0.016, 0.009, 0.01, 0.013, 0.007, 0.01, 0.008, 0.006, 0.006, 0.008, 0.791, 0.859, 1, 1, 1, 1, 1, 1, 0.84, 0.11, 0.023, 1, 1, 1, 1, 0.952, 0.252, 0.161, 0.167, 0.403, 0.056, 0.327, 0.364, 1, 1, 1, 0.546, 0.541, 0.607, 0.477, 1, 1, 1, 0.586, 0.021, 0.391, 0.909, 1, 1, 1, 0.477, 0.244, 0.298, 1, 1, 1, 1, 1, 1, 0.643, 0.433, 1, 0.91, 1, 1, 1, 1, 0.823, 0.863, 0.626, 0.369, 0.257, 0.045, 0.005, 0.003, 0.003, 0.002, 0.001, 0.001, 0.001, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]};const S=T.starts,E=T.ends;
+const FIX={"1.":"one.","2.":"two.","3.":"three.","4.":"four.","searchbot.":"search bot.","prositeguide":"prositeguide"};
+let W=[];T.words.forEach(w=>{let x=FIX[w[2]]!==undefined?FIX[w[2]]:w[2];
+ if(x==='nllms'){W.push([w[0],w[0]+0.25,'And']);W.push([w[0]+0.25,w[1],'llms']);return}
+ if((x.startsWith('.')||x.startsWith('-'))&&W.length){W[W.length-1][2]+=x;W[W.length-1][1]=w[1];return}W.push([w[0],w[1],x])});
+W.forEach(w=>{if(w[2]==='prositeguide.com.')w[2]='prositeguide.com.'});
+const POSE=['p17','p22','p07','p18','p05','p08','p02','p24','p00','p06'];
+const STEPS=["Don't block the search bot",'Same name, address, phone','Say what + where','Reviews + mentions'];
+function $(i){return document.getElementById(i)}
+const me=$('me');POSE.forEach(p=>{const i=document.createElement('img');i.src=p+'.png';i.id='im'+p;me.appendChild(i)});
+const RAD=$('rad');const rads=[0,1,2,3].map(()=>{const d=document.createElement('div');d.style.cssText='position:absolute;left:50%;top:50%;border-radius:50%;border:2.5px solid #34D399;transform:translate(-50%,-50%)';RAD.appendChild(d);return d});
+function cl(x,a=0,b=1){return Math.max(a,Math.min(b,x))}function eo(x){x=cl(x);return 1-Math.pow(1-x,3)}function back(x){x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)}
+function scene(t){for(let i=S.length-1;i>=0;i--) if(t>=S[i]-0.1) return i;return 0}
+function caption(i,t){const lo=S[i]-0.15,hi=(i+1<S.length?S[i+1]:1e9)-0.15;const ws=W.filter(w=>w[0]>=lo&&w[0]<hi);if(!ws.length)return'';
+ let cur=-1;ws.forEach((w,k)=>{if(t>=w[0])cur=k});if(cur<0)cur=0;
+ let chunks=[],c=[];ws.forEach((w,k)=>{c.push(k);if(/[.,!?]$/.test(w[2])){chunks.push(c);c=[]}});if(c.length)chunks.push(c);
+ let out=[];chunks.forEach(se=>{const n=Math.ceil(se.length/4),L=Math.ceil(se.length/n);for(let j=0;j<se.length;j+=L)out.push(se.slice(j,j+L))});
+ const ch=out.find(c=>c.includes(cur))||out[0];
+ return ch.map(k=>{const w=ws[k];const on=k===cur&&t<=w[1]+0.25;const shown=t>=w[0]-0.02;return `<span class="${on?'on':''}" style="opacity:${shown?1:0.25}">${w[2].replace(/[.,]$/,'')}</span>`}).join(' ')}
+function showSc(id,t0,t){const e=$(id);const p=back((t-t0)/0.3);e.style.opacity=cl((t-t0)/0.15);e.style.transform=`translate(-50%,-50%) scale(${0.85+0.15*p})`}
+function wt(word,i){const lo=S[i]-0.15,hi=(i+1<S.length?S[i+1]:1e9);const w=W.find(w=>w[0]>=lo&&w[0]<hi&&w[2].toLowerCase().replace(/[^a-z0-9.']/g,'').startsWith(word));return w?w[0]:S[i]}
+function render(t){const i=scene(t),ts=t-S[i];
+ for(let k=0;k<4;k++){const si=3+k;let w=0;if(i>si)w=100;else if(i===si)w=cl(ts/(E[si]-S[si]))*100;$('g'+k).style.width=w+'%'}
+ const hd=$('head');if(i>=3&&i<=6){const k=i-3;hd.style.opacity=cl(ts/0.2);$('num').textContent='0'+(k+1);$('ttlt').textContent=STEPS[k];hd.style.transform=`translateX(${(1-eo(ts/0.35))*-40}px)`}else hd.style.opacity=0;
+ for(let k=0;k<=9;k++)$('s'+k).style.opacity=0;showSc('s'+i,S[i]-0.1,t);
+ if(i==0){$('s0').style.opacity=1;$('s0').style.transform=`translate(-50%,-50%) scale(${1.18-0.18*eo(t/0.6)})`;
+   const q='Best bakery near me?';const n=Math.floor(cl((t-0.15)/1.3)*q.length);$('q0t').textContent=q.slice(0,n);$('q0c').style.opacity=(n<q.length||Math.floor(t*4)%2)?1:0;
+   const tt=1.6;$('th0').style.opacity=cl((t-tt)/0.15);[...document.querySelectorAll('#th0 .dots span')].forEach((d,k)=>d.style.transform=`translateY(${-Math.max(0,Math.sin(t*9-k*0.8))*6}px)`)}
+ if(i==1){$('a1').style.opacity=cl((ts-0.05)/0.15);['r1','r2','r3'].forEach((r,k)=>{const u=ts-0.15-k*0.22;$(r).style.opacity=cl(u/0.15);$(r).style.transform=`translateX(${(1-eo(u/0.3))*30}px)`});
+   const ta=wt('answer',1);$('nf1').style.opacity=cl((t-ta-0.1)/0.15);$('nf1').style.transform=`translateX(-50%) scale(${0.6+0.4*back((t-ta-0.1)/0.3)})`;
+   const tc=wt('competitor',1);const on=t>tc;$('r1').style.borderColor=on?'#FACC15':'#374151';$('r1').style.boxShadow=on?'0 0 24px rgba(250,204,21,.4)':'none';$('r1').style.transform+=on?` scale(${1.03+0.02*Math.sin(t*10)})`:''}
+ if(i==2){rads.forEach((r,k)=>{const u=((ts*0.9+k*0.25)%1);const sz=120+u*300;r.style.width=r.style.height=sz+'px';r.style.opacity=(1-u)*0.8});$('pin2').style.transform=`translate(-50%,-50%) scale(${0.5+0.5*back(ts/0.35)})`;
+   $('t2').style.opacity=cl((ts-0.3)/0.2);$('t2').style.transform=`translateY(${(1-eo((ts-0.3)/0.35))*20}px)`}
+ if(i==3){const tb=wt('block',3);const fix=wt('block',3)+0.35;const u=ts;let bx;
+   if(t<fix){bx=Math.min(95,u*90);$('dis3').style.display='block';$('all3').style.display='none';$('wall3').style.opacity=1}else{$('dis3').style.display='none';$('all3').style.display='block';$('wall3').style.opacity=1-cl((t-fix)/0.2);bx=95+eo((t-fix-0.2)/0.8)*170}
+   const bump=t>tb-0.4&&t<fix?Math.sin(t*30)*3:0;$('bot3').style.left=(bx+bump)+'px';$('bot3').style.opacity=1-cl((t-fix-0.95)/0.2);$('ok3').style.opacity=cl((t-fix-1.0)/0.15);$('all3').style.textShadow='0 0 12px rgba(34,197,94,.7)'}
+ if(i==4){const te=wt('everywhere',4);const fixd=t>te;$('ph42').textContent=fixd?'(207) 555-0142':'(207) 555-0199';$('nm43').textContent=fixd?'Harbour Lane Bakery':'Harbour Ln Bakes';
+   $('ph42').style.color=fixd?'#86EFAC':'#FCA5A5';$('nm43').style.color=fixd?'#86EFAC':'#FCA5A5';$('ph42').style.fontWeight=$('nm43').style.fontWeight=700;
+   ['c41','c42','c43'].forEach((c,k)=>{const u=ts-0.1-k*0.15;$(c).style.opacity=cl(u/0.15);$(c).style.transform=`translateY(${(1-back(u/0.3))*30}px)`;$(c).style.borderColor=fixd?'#22C55E':'#334155'});
+   $('m4').style.opacity=cl((t-te-0.2)/0.15);$('m4').style.transform=`scale(${0.6+0.4*back((t-te-0.2)/0.3)})`}
+ if(i==5){const tw=wt('what',5),th=wt('where',5);$('w5').style.background=t>tw?'rgba(250,204,21,.45)':'transparent';$('h5').style.background=t>th?'rgba(34,197,94,.4)':'transparent';
+   $('tw5').style.opacity=cl((t-tw)/0.12);$('tw5').style.transform=`scale(${0.5+0.5*back((t-tw)/0.3)})`;$('th5').style.opacity=cl((t-th)/0.12);$('th5').style.transform=`scale(${0.5+0.5*back((t-th)/0.3)})`}
+ if(i==6){const tr=wt('reviews',6),tm=wt('mentions',6);[...document.querySelectorAll('#st6 .star')].forEach((s,k)=>{const u=t-(tr+k*0.1);s.style.color=u>0?'#FACC15':'#334155';s.style.transform=`scale(${u>0?0.6+0.4*back(u/0.25):1})`;s.style.textShadow=u>0?'0 0 14px rgba(250,204,21,.7)':'none'});
+   $('rc6').textContent=Math.round(eo((t-tr)/1.6)*128);
+   [['rv1',tr+0.4],['rv2',tr+0.8],['rv3',tm+0.1]].forEach(([r,t0])=>{const u=t-t0;$(r).style.opacity=cl(u/0.12);$(r).style.transform=`scale(${0.5+0.5*back(u/0.3)}) rotate(${r=='rv2'?2:-2}deg)`})}
+ if(i==7){const tn=wt('nice',7),tm=wt('magic',7);$('n7').style.opacity=cl((t-tn)/0.12);$('n7').style.transform=`scale(${0.5+0.5*back((t-tn)/0.3)})`;$('m7').style.opacity=cl((t-wt('but',7))/0.15);$('m7').style.transform=`translateY(${(1-eo((t-wt('but',7))/0.3))*14}px)`}
+ if(i==9){$('r9').style.opacity=cl((ts-0.2)/0.15);$('r9').style.transform=`scale(${0.7+0.3*back((ts-0.2)/0.35)})`;$('r92').style.opacity=cl((ts-0.6)/0.15)*0.6;const tf=wt('follow',9);$('fb9').style.opacity=cl((t-tf)/0.15);$('fb9').style.transform=`scale(${1+0.05*Math.sin(t*8)})`}
+ $('cap').innerHTML=caption(i,t);
+ POSE.forEach((p,k)=>{const im=$('im'+p);if(k!==i){im.style.opacity=0;return}const pop=back((t-S[i]+0.1)/0.3);const e=T.env[Math.floor(t*30)]||0;im.style.opacity=1;im.style.transform=`translateY(${-Math.sin(t*9)*e*3}px) scale(${0.75+0.25*pop})`});
+ $('plat').style.opacity=0.8+0.2*Math.sin(t*3);}
+</script>
+<div id="parts" style="position:absolute;inset:0;z-index:2;pointer-events:none"></div>
+<div id="wipe" style="position:absolute;top:-20%;left:-60%;width:40%;height:140%;z-index:33;background:linear-gradient(90deg,transparent,rgba(147,197,253,.55),rgba(255,255,255,.85),rgba(147,197,253,.55),transparent);transform:rotate(18deg);opacity:0;pointer-events:none;mix-blend-mode:screen"></div>
+<div id="fxl" style="position:absolute;inset:0;z-index:28;pointer-events:none"></div>
+<div id="rings" style="position:absolute;right:52px;bottom:30px;width:140px;height:140px;z-index:13;pointer-events:none"></div>
+<div id="vig" style="position:absolute;inset:0;z-index:34;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(0,0,0,.55) 100%)"></div>
+<div id="redf" style="position:absolute;inset:0;z-index:34;pointer-events:none;background:rgba(239,68,68,.3);opacity:0"></div>
+<script>
+(function(){
+const P=$('parts');const pts=[];for(let k=0;k<34;k++){const d=document.createElement('div');const rr=Math.abs((Math.sin(k*12.9898)*43758.5453)%1);const sz=2+rr*4;
+ d.style.cssText=`position:absolute;width:${sz}px;height:${sz}px;border-radius:50%;background:${k%3?'#93C5FD':'#FACC15'};opacity:${0.25+rr*0.45};box-shadow:0 0 8px ${k%3?'#60A5FA':'#FACC15'}`;P.appendChild(d);pts.push({d,x:Math.abs(Math.sin(k*7.1))*540,y:Math.abs(Math.cos(k*3.3))*960,v:12+rr*26,ph:k})}
+const FX=$('fxl');
+const BURSTS=[[S[2]+0.15,270,320],[wt('block',3)+1.4,420,430],[wt('everywhere',4)+0.2,270,480],[wt('where',5)+0.05,420,300],[wt('reviews',6)+0.5,270,330],[wt('nice',7),400,260],[S[9]+0.3,270,330]];
+const parts=[];BURSTS.forEach((b,bi)=>{for(let k=0;k<22;k++){const d=document.createElement('div');const a=k/22*Math.PI*2+bi;const sp=180+((k*37)%9)*28;const col=['#FACC15','#60A5FA','#22C55E','#F472B6','#fff'][k%5];
+ const star=k%3===0;d.style.cssText=`position:absolute;width:${star?10:7}px;height:${star?10:7}px;background:${col};border-radius:${star?'2px':'50%'};opacity:0`;FX.appendChild(d);parts.push({d,t0:b[0],x:b[1],y:b[2],vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-120,rot:(k*53)%360})}});
+const EMO=[[1.7,'🤔'],[wt('answer',1)+0.1,'😬'],[S[2]+0.2,'📍'],[wt('block',3),'🚫'],[wt('everywhere',4),'✅'],[wt('where',5),'🎯'],[wt('reviews',6)+0.2,'⭐'],[wt('magic',7),'🪄'],[S[8]+0.2,'📖'],[S[9]+0.3,'🏆']];
+const emos=EMO.map(e=>{const d=document.createElement('div');d.textContent=e[1];d.style.cssText='position:absolute;left:300px;top:728px;font-size:46px;opacity:0;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))';FX.appendChild(d);return {d,t0:e[0]}});
+const RG=$('rings');const rings=[0,1,2].map(()=>{const d=document.createElement('div');d.style.cssText='position:absolute;left:50%;top:50%;width:10px;height:10px;border-radius:50%;border:2px solid #60A5FA;opacity:0;transform:translate(-50%,-50%)';RG.appendChild(d);return d});
+const SHAKE=[[wt('answer',1)+0.1,10],[wt('competitor',1),6],[wt('block',3)+0.35,7],[wt('everywhere',4),5],[S[9]+0.25,5]];
+const base=render;
+render=function(t){base(t);
+ pts.forEach(p=>{const y=((p.y-t*p.v)%960+960)%960;const x=p.x+Math.sin(t*0.8+p.ph)*14;p.d.style.transform=`translate(${x}px,${y}px)`});
+ const i=scene(t);const ts=t-S[i];
+ const wp=cl(ts/0.42);const Wp=$('wipe');if(i>0&&ts<0.42){Wp.style.opacity=0.9*Math.sin(Math.PI*wp);Wp.style.left=(-60+180*wp)+'%'}else Wp.style.opacity=0;
+ let sx=0,sy=0,rot=0;SHAKE.forEach(([t0,a])=>{const u=t-t0;if(u>0&&u<0.35){const k=a*(1-u/0.35);sx+=Math.sin(u*90)*k;sy+=Math.cos(u*77)*k*0.6;rot+=Math.sin(u*60)*k*0.08}});
+ const punch=i>0?1+0.07*(1-eo(ts/0.3)):1;
+ $('stage').style.transform=`translate(${sx}px,${sy}px) rotate(${rot}deg) scale(${punch})`;
+ $('cap').style.transform=`translate(${sx*0.5}px,${sy*0.5}px)`;
+ const ta=wt('answer',1)+0.1;$('redf').style.opacity=t>ta&&t<ta+0.4?0.8*(1-(t-ta)/0.4):0;
+ $('flash').style.opacity=t<0.12?1-t/0.12:(t>T.end-0.15?(t-(T.end-0.15))/0.15:0);
+ parts.forEach(p=>{const u=t-p.t0;if(u<0||u>1.1){p.d.style.opacity=0;return}p.d.style.opacity=cl(1-u/1.1);p.d.style.transform=`translate(${p.x+p.vx*u}px,${p.y+p.vy*u+420*u*u}px) rotate(${p.rot+u*540}deg)`});
+ emos.forEach(e=>{const u=t-e.t0;if(u<0||u>1.6){e.d.style.opacity=0;return}const p=back(u/0.3);e.d.style.opacity=cl(u/0.08)*cl((1.6-u)/0.3);e.d.style.transform=`translate(${-u*10}px,${-u*40}px) scale(${0.3+0.7*p}) rotate(${Math.sin(u*6)*10}deg)`});
+ rings.forEach((r,k)=>{const u=ts-k*0.12;if(u<0||u>0.8){r.style.opacity=0;return}const sz=20+u*220;r.style.width=r.style.height=sz+'px';r.style.opacity=cl(0.7*(1-u/0.8))});
+ const on=document.querySelector('#cap .on');if(on){on.style.textShadow='0 0 18px rgba(250,204,21,.8),0 3px 14px rgba(0,0,0,.8)'}
+};
+})();
+</script>
+</body></html>
