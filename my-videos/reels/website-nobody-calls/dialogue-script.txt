@@ -1,0 +1,12 @@
+M|I paid a lot for my website. It looks beautiful. And nobody calls!
+J|Let me guess. Pull it up on your phone.
+M|Okay. Here it is.
+J|Problem one. Your phone number isn't a button. Customers can't just tap to call.
+M|Wait, what?
+J|Problem two. Your contact form sends to an old email. Nobody reads it.
+M|So all those messages?
+J|Gone. And problem three. Your homepage just says welcome. It never says what you do, or where.
+M|That's it? That's why nobody calls?
+J|That's it. Beautiful doesn't sell. Clear does.
+M|Oh my gosh. Someone's calling!
+J|Follow for more website fixes like this.
