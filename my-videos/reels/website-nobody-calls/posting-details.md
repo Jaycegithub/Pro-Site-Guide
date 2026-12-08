@@ -1,6 +1,6 @@
 # "My website is beautiful… so why does nobody call?" reel: posting details
 
-Video: `nobody-calls-reel.mp4` (41 s, 1080 x 1920, 9:16). It's a two-person dialogue in a "talk-show" layout: camera cuts between Mia, a café owner, on a warm café set (Lessac female voice) and Jayce, lip-synced, on the ProSiteGuide studio set (your HFC voice). It has bold word-by-word captions, TV-style name tags, and Mia's website shown on a phone between them. It has original background music made for this reel (no copyright claims) and full sound design, so don't add another sound in the app.
+Video: `nobody-calls-reel.mp4` (41 s, 1080 x 1920, 9:16). It's a two-person dialogue in a "talk-show" layout: camera cuts between Mia, a café owner, on a warm café set (Lessac female voice) and Jayce on the ProSiteGuide studio set (your HFC voice), using your new high-resolution poses: thinking, pointing, magnifier, presenting, open palms and waving. It has bold word-by-word captions, TV-style name tags, and Mia's website shown on a phone between them. It has original background music made for this reel (no copyright claims) and full sound design, so don't add another sound in the app.
 Cover: `cover.png` (the hook headline, a frustrated Mia, and the "CALLS THIS MONTH: 0" counter with a cricket, at about 3.7 s).
 Main article to link: https://prositeguide.com/check-website-on-mobile/
 Best time to post: 9 to 10 PM Philippine time (US morning).

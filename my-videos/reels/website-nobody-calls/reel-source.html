@@ -125,7 +125,8 @@ function scene(t){for(let i=S.length-1;i>=0;i--) if(t>=S[i]-0.08) return i;retur
 function wt(word,i){const w=W.find(w=>w[3]===i&&w[2].toLowerCase().replace(/[^a-z0-9']/g,'').startsWith(word));return w?w[0]:S[i]}
 const MP=['frustrated','worried','surprised','confused','happy','excited'];const IM={};
 MP.forEach(p=>{const i=document.createElement('img');i.src='hm_'+p+'.png';$('mia').appendChild(i);IM['m'+p]=i});
-['c','h','o'].forEach(m=>['','-blink'].forEach(b=>{const i=document.createElement('img');i.src=`j_happy-${m}${b}.png`;$('jay').appendChild(i);IM['j'+m+b]=i}));
+const JN=['pointing','palms','presenting','magnifier','thinking','waving'];JN.forEach(p=>{const i=document.createElement('img');i.src='jn_'+p+'.png';i.style.left='50%';$('jay').appendChild(i);IM['j'+p]=i});
+function jayPose(i,t){if(i<=1)return t>wt('pull',1)-0.05?'pointing':'thinking';if(i<=4)return 'magnifier';if(i<=6)return 'presenting';if(i<=8)return 'palms';if(i==9)return t>wt('clear',9)?'pointing':'palms';if(i==10)return 'presenting';return 'waving'}
 // bokeh
 const BK=$('boks');const boks=[];for(let k=0;k<14;k++){const d=document.createElement('div');d.className='bok';const r=Math.abs(Math.sin(k*9.7));const sz=30+r*70;d.style.width=d.style.height=sz+'px';BK.appendChild(d);boks.push({d,x:Math.abs(Math.sin(k*4.1))*540,y:120+Math.abs(Math.cos(k*2.3))*520,r,k})}
 function miaPose(i,t){if(i>=10)return 'excited';if(i==9)return t>wt('clear',9)?'happy':'confused';if(i>=6)return 'confused';if(i>=4)return 'surprised';if(i>=2)return 'worried';return 'frustrated'}
@@ -152,15 +153,13 @@ function render(t){const i=scene(t),ts=t-S[i];const shot=i==11?'two':SP[i];const
  $('cam').style.transformOrigin=ox;$('cam').style.transform=`translate(${hx}px,${hy}px) scale(${z})`;
  // characters
  const mia=$('mia'),jay=$('jay');const e=T.env[Math.floor(t*30)]||0;
- if(shot=='two'){mia.style.opacity=1;jay.style.opacity=1;mia.style.height='400px';mia.style.bottom='20px';mia.style.left='20px';jay.style.height='450px';jay.style.width='278px';mia.style.width='240px';jay.style.bottom='-40px';jay.style.right='10px';}
- else{mia.style.height='530px';mia.style.bottom='-140px';mia.style.left='34px';jay.style.height='600px';jay.style.width='370px';mia.style.width='300px';jay.style.bottom='-195px';jay.style.right='16px';mia.style.opacity=shot=='M'?1:0;jay.style.opacity=shot=='J'?1:0}
+ if(shot=='two'){mia.style.opacity=1;jay.style.opacity=1;mia.style.height='400px';mia.style.bottom='20px';mia.style.left='20px';jay.style.height='420px';jay.style.width='300px';mia.style.width='240px';jay.style.bottom='20px';jay.style.right='6px';}
+ else{mia.style.height='530px';mia.style.bottom='-140px';mia.style.left='34px';jay.style.height='540px';jay.style.width='330px';mia.style.width='300px';jay.style.bottom='-150px';jay.style.right='0px';mia.style.opacity=shot=='M'?1:0;jay.style.opacity=shot=='J'?1:0}
  const mp=miaPose(i,t);MP.forEach(p=>IM['m'+p].style.opacity=p==mp?1:0);
  const mAct=sp=='M'&&t<E[i]+0.05;const jAct=sp=='J'&&t<E[i]+0.05;
  mia.style.transform=`translateY(${mAct?-Math.abs(Math.sin(t*8))*e*6:Math.sin(t*1.7)*2}px) rotate(${mAct?Math.sin(t*5)*e*1.2:0}deg) scaleY(${1+0.008*Math.sin(t*2.2)})`;
- let m='c';if(jAct){if(e>0.6)m='o';else if(e>0.2)m='h'}
- const bl=(t%3.4)<0.12?'-blink':'';
- ['c','h','o'].forEach(x=>['','-blink'].forEach(b=>IM['j'+x+b].style.opacity=(x==m&&b==bl)?1:0));
- jay.style.transform=`translateY(${jAct?-e*3:0}px) rotate(${jAct?Math.sin(t*3)*0.8:Math.sin(t*1.2)*0.5}deg) scaleY(${1+0.008*Math.sin(t*2)})`;
+ const jp=jayPose(i,t);JN.forEach(p=>{const im=IM['j'+p];im.style.opacity=p==jp?1:0;im.style.transform='translateX(-50%)'});
+ jay.style.transform=`translateY(${jAct?-Math.abs(Math.sin(t*8))*e*6:0}px) rotate(${jAct?Math.sin(t*3)*0.8:Math.sin(t*1.2)*0.5}deg) scaleY(${1+0.008*Math.sin(t*2)})`;
  jay.style.transformOrigin='50% 100%';
  if(shot=='two'){mia.style.filter=mAct?'':'';jay.style.filter=''}
  // lower thirds (first time each speaks + ending)
