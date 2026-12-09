@@ -99,7 +99,7 @@ Which problem did your site have? Comment 1, 2 or 3.
 #Shorts #SmallBusiness #WebsiteTips #WebDesign #SmallBusinessOwner
 ```
 
-**Thumbnail:** pick the "Calls this month: 0" frame (about 3.7 s) in the YouTube app, or upload `cover.png` from the desktop.
+**Thumbnail:** upload `thumbnail.png` (Mia vs. Jayce, "Why does nobody call?", "Calls this month: 0"). In the YouTube app you can only pick a frame, so upload it from YouTube Studio on a computer. On Instagram, use it as the cover: Edit cover → Add from camera roll.
 
 **Playlists:** `Website Fixes in 30 Seconds`
 
