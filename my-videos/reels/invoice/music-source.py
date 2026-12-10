@@ -2,7 +2,7 @@ import numpy as np, wave, json
 from scipy.signal import butter, sosfilt
 from pedalboard import Pedalboard, Reverb, Delay, Compressor, LowpassFilter, HighpassFilter, Chorus, Limiter, Gain
 T=json.load(open('timing.json')); S=T['starts']; sr=48000; END=T['end']+0.6; n=int(END*sr)
-BPM=110; beat=60/BPM; rng=np.random.default_rng(11)
+BPM=100; beat=60/BPM; rng=np.random.default_rng(11)
 def tt(L): return np.arange(int(L*sr))/sr
 def hp(x,f): return sosfilt(butter(2,f,'high',fs=sr,output='sos'),x)
 def bpf(x,lo,hi): return sosfilt(butter(2,[lo,hi],'band',fs=sr,output='sos'),x)
@@ -24,8 +24,8 @@ def clap():
     return bpf(x,900,3500)*env*0.6
 def hat(open_=False):
     t=tt(0.18 if open_ else 0.05); return hp(rng.standard_normal(len(t)),7500)*np.exp(-t*(18 if open_ else 90))*0.35
-CH=[[64,67,71],[60,64,67],[62,67,71],[62,66,69]]  # Em C G D
-ROOT=[40,36,43,38]
+CH=[[60,64,67],[55,59,62],[57,60,64],[53,57,60]]  # C G Am F
+ROOT=[48,43,45,41]
 # sections: energy per time
 def section(t):
     if t<S[1]-0.05: return 'intro'
@@ -64,7 +64,7 @@ for b in range(nb):
             s=(saw(f,L,8)*0.6+np.sin(2*np.pi*f*tt(L))*0.4)*np.exp(-tt(L)*14)
             put('pluck',t0+q*beat/4,s,0.32 if sec=='full' else 0.2)
 # final chord hit at outro
-L=3.0; put('pad',S[7]-0.05,sum(saw(mtof(m),L,6) for m in CH[0]+[76])*adsr(L,0.01,0.6,0.5,1.2)/4,0.6); put('kick',S[7]-0.05,kick(),1.0)
+L=3.0; put('pad',S[7]-0.05,sum(saw(mtof(m),L,6) for m in CH[0]+[72])*adsr(L,0.01,0.6,0.5,1.2)/4,0.6); put('kick',S[7]-0.05,kick(),1.0)
 # FX per track
 def fxb(x,board): return board(x.astype(np.float32).reshape(1,-1),sr).reshape(-1)
 tracks['pad']=fxb(tracks['pad'],Pedalboard([LowpassFilter(2400),Chorus(rate_hz=0.6,depth=0.25,mix=0.4),Reverb(room_size=0.6,wet_level=0.35,dry_level=0.7)]))

@@ -1,22 +1,22 @@
 # "5 things every invoice needs" reel: posting details
 
 Video: `invoice-reel.mp4` (47.6 s, 1080 x 1920, 9:16).
-- Style is based on inspo-4: a 3D stage with a ProSiteGuide pedestal, floating data screens, a countdown card for each item, chapter pills, and karaoke captions in a pill. Everything is in your brand colours and logo, with no photo of you.
-- The voice-over is your HFC voice.
-- It has original music made for this reel and full sound design, so don't add another sound in the app.
+- Style: a real paper invoice for a sample business, "Bright Studio", that fills in step by step as each tip is explained. The camera zooms into each section, with yellow highlighter swipes, handwritten sticky notes, a red "OVERDUE" stamp in the hook and a green "PAID" stamp at the end.
+- Colours: warm, light desk background in your brand colours (navy, blue, yellow) with the ProSiteGuide logo. No photo of you, only your HFC voice.
+- It has original music (C–G–Am–F, 100 BPM) and paper, typing, marker, stamp and cash-register sound effects, so don't add another sound in the app.
 
-Cover: `cover.png` (the "Invoice number 0003" screen with "✕ Never reuse", at about 8.6 s).
+Cover: `cover.png` (the finished invoice with "PAID" stamped on it and the "Comment INVOICE" button, at about 44 s).
 Article: https://prositeguide.com/how-to-make-an-invoice/
 
 Scenes:
-1. Hook: "5 things every invoice needs to get paid faster", with an invoice builder loading 5 items.
-2. #1: the invoice number counts 0001 → 0003, then "✕ Never reuse".
-3. #2: client details type in, "✕ Missing PO" appears, then "✓ PO added".
-4. #3: "Net 30" gets struck out, and a calendar pops in with "Sat, Jan 9, 2027".
-5. #4: "Website work" gets "❓ What work?". It's replaced by specific line items, the total counts up, then "✓ Approved".
-6. #5: payment hub connects "Bank details", "Pay now link" and "Ref: INV-2026-003", then "✓ Paid faster".
-7. Bonus: Zoho Invoice, Wave and PayPal tiles, with "⚡ Auto-numbering".
-8. A 5/5 checklist, then "Comment 'INVOICE'" and a fade to black.
+1. Hook: "5 things every invoice needs to get paid faster" over a blank invoice, and an "OVERDUE" stamp slams down.
+2. #1: the business name types in and gets highlighted. The invoice number flips 2026-001 → 003, with a "Never reuse a number!" note.
+3. #2: the client details type in. The PO number is highlighted red with "No PO = no payment", then it fills in green, "PO-4471".
+4. #3: "Terms: Net 30" gets struck out. "Due date: 9 Jan 2027" is written and highlighted, with "Write the date. Don't make them count!".
+5. #4: "Website work… what work? 🤔" is crossed out and replaced by specific line items. The total counts up to $945, with "Specific = paid ✓".
+6. #5: bank details type in, the "Pay now →" button lights up, and the reference is added.
+7. Bonus: Zoho Invoice, Wave and PayPal cards pop up, with "Auto-numbered ✓".
+8. "PAID" stamp, confetti, a cash-register sound, the "Comment 'INVOICE'" button, then a fade out.
 
 ---
 
@@ -75,7 +75,7 @@ Comment "INVOICE" and I'll reply with the template.
 #Shorts #Invoice #SmallBusiness #Freelancer #GetPaid
 ```
 
-**Thumbnail:** upload `cover.png` from YouTube Studio on a computer, or pick the "0003 / Never reuse" frame (about 8.6 s) in the app.
+**Thumbnail:** upload `cover.png` from YouTube Studio on a computer, or pick the "PAID" frame (about 44 s) in the app.
 **Playlists:** `Website Fixes in 30 Seconds` (or create `Small Business Basics`)
 **Audience:** No, it's not made for kids.
 **Age restriction:** No.
