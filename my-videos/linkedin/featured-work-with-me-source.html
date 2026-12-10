@@ -1,0 +1,36 @@
+<html><head><style>
+@font-face{font-family:SG;src:url(sg2.ttf);font-weight:700}
+@font-face{font-family:IN;src:url(Inter-Medium.ttf);font-weight:500}
+@font-face{font-family:IN;src:url(Inter-SemiBold.ttf);font-weight:600}
+*{margin:0;box-sizing:border-box}
+body{width:1200px;height:627px;overflow:hidden;background:#0B1224;position:relative;font-family:IN}
+.bg{position:absolute;inset:0;background:radial-gradient(700px 520px at 930px 330px,rgba(29,78,216,.55),transparent 70%),linear-gradient(110deg,#0B1224 0%,#0F172A 45%,#102257 100%)}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(147,197,253,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(147,197,253,.06) 1px,transparent 1px);background-size:40px 40px;-webkit-mask:linear-gradient(90deg,#000 0%,transparent 60%)}
+.photo{position:absolute;right:-40px;top:-8px;height:820px;-webkit-mask:linear-gradient(90deg,transparent 0%,#000 22%),linear-gradient(#000 70%,#000);-webkit-mask-composite:source-in}
+.win{position:absolute;left:600px;top:70px;width:200px;height:130px;border:1.5px solid rgba(147,197,253,.22);border-radius:12px}
+.win:before{content:"";position:absolute;left:0;right:0;top:22px;border-top:1.5px solid rgba(147,197,253,.22)}
+.win i{position:absolute;top:8px;width:7px;height:7px;border-radius:50%;background:rgba(147,197,253,.3)}
+.txt{position:absolute;left:68px;top:78px;width:600px}
+.pill{display:inline-block;font:600 15px IN;letter-spacing:.14em;color:#BFDBFE;background:rgba(59,130,246,.18);border:1px solid rgba(147,197,253,.4);padding:8px 16px;border-radius:99px}
+h1{font:700 58px/1.05 SG;color:#fff;margin-top:26px;letter-spacing:-.02em}
+h1 em{font-style:normal;color:#60A5FA}
+p{font:500 21px/1.4 IN;color:#A9B8D3;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:10px;margin-top:34px;font:600 20px IN;color:#fff;background:#3B82F6;padding:16px 28px;border-radius:12px;box-shadow:0 10px 30px rgba(59,130,246,.45)}
+.chips{display:flex;gap:10px;margin-left:22px}
+.logo{position:absolute;left:68px;bottom:40px;height:30px;opacity:.85}
+.badge{position:absolute;display:flex;align-items:center;gap:10px;background:rgba(15,23,42,.75);border:1px solid rgba(147,197,253,.3);backdrop-filter:blur(6px);color:#E2E8F0;font:600 16px IN;padding:11px 16px;border-radius:12px}
+.badge b{width:30px;height:30px;border-radius:8px;background:#1D4ED8;display:grid;place-items:center}
+</style></head><body>
+<div class="bg"></div><div class="grid"></div>
+<img class="photo" src="me.webp">
+<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,18,36,.55) 0%,transparent 30%),radial-gradient(420px 380px at 1010px 330px,transparent 55%,rgba(11,18,36,.35) 100%)"></div>
+<div class="badge" style="left:700px;top:415px"><b><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></b>Secure</div>
+<div class="badge" style="left:1010px;top:470px"><b><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></b>Fast</div>
+<div class="txt">
+<span class="pill">WORK WITH ME</span>
+<h1>Fast, secure websites that <em>bring in clients</em></h1>
+<p>For small businesses, professionals and creators.</p>
+<div class="btn">Book a free call <span>→</span></div>
+</div>
+<img class="logo" src="logo.svg">
+</body></html>
