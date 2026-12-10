@@ -1,0 +1,82 @@
+<html><head><style>
+@font-face{font-family:SG;src:url(sg2.ttf);font-weight:700}
+@font-face{font-family:IN;src:url(Inter-Medium.ttf);font-weight:500}
+@font-face{font-family:IN;src:url(Inter-SemiBold.ttf);font-weight:600}
+*{margin:0;box-sizing:border-box}
+body{width:1200px;height:627px;overflow:hidden;background:#070D1F;position:relative;font-family:IN}
+.bg{position:absolute;inset:0;background:
+ radial-gradient(520px 420px at 1000px 300px,rgba(59,130,246,.55),transparent 70%),
+ radial-gradient(500px 300px at 120px 640px,rgba(124,58,237,.28),transparent 70%),
+ radial-gradient(400px 260px at 560px -40px,rgba(29,78,216,.45),transparent 70%),
+ linear-gradient(115deg,#070D1F 0%,#0B1430 50%,#0E1E55 100%)}
+.grid{position:absolute;left:-200px;right:-200px;bottom:-60px;height:330px;background-image:linear-gradient(rgba(96,165,250,.35) 1px,transparent 1px),linear-gradient(90deg,rgba(96,165,250,.35) 1px,transparent 1px);background-size:56px 56px;transform:perspective(500px) rotateX(62deg);transform-origin:bottom;-webkit-mask:linear-gradient(transparent,#000 70%);opacity:.7}
+.streak{position:absolute;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#93C5FD,#fff,transparent);transform:rotate(-24deg);filter:drop-shadow(0 0 6px #60A5FA)}
+.ring{display:none;position:absolute;border-radius:50%;border:1.5px solid rgba(147,197,253,.35)}
+.dot{position:absolute;width:4px;height:4px;border-radius:50%;background:#BFDBFE;box-shadow:0 0 10px 2px #60A5FA}
+.photo{position:absolute;right:-30px;top:-4px;height:800px;-webkit-mask:linear-gradient(90deg,transparent 0%,#000 25%);filter:contrast(1.05) saturate(1.05)}
+.rim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,13,31,.6),transparent 28%),linear-gradient(0deg,rgba(7,13,31,.7),transparent 25%)}
+.glass{position:absolute;background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.04));border:1px solid rgba(191,219,254,.35);backdrop-filter:blur(10px);border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.25)}
+.txt{position:absolute;left:64px;top:70px;width:620px;z-index:5}
+.pill{display:inline-flex;align-items:center;gap:8px;font:600 14px IN;letter-spacing:.16em;color:#DBEAFE;background:rgba(59,130,246,.2);border:1px solid rgba(147,197,253,.5);padding:8px 16px;border-radius:99px;box-shadow:0 0 20px rgba(59,130,246,.35)}
+.pill i{width:8px;height:8px;border-radius:50%;background:#34D399;box-shadow:0 0 10px #34D399}
+h1{font:700 60px/1.03 SG;color:#fff;margin-top:24px;letter-spacing:-.025em;text-shadow:0 4px 30px rgba(59,130,246,.35)}
+h1 em{font-style:normal;background:linear-gradient(90deg,#60A5FA,#A5B4FC 50%,#67E8F9);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(96,165,250,.55))}
+h1 u{text-decoration:none;position:relative}
+h1 u:after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:6px;border-radius:6px;background:linear-gradient(90deg,#3B82F6,#67E8F9);box-shadow:0 0 14px #3B82F6}
+p{font:500 20px/1.4 IN;color:#B4C3DE;margin-top:24px}
+.btn{display:inline-flex;align-items:center;gap:12px;margin-top:30px;font:600 20px IN;color:#fff;background:linear-gradient(135deg,#3B82F6,#1D4ED8);padding:16px 30px;border-radius:14px;box-shadow:0 0 0 4px rgba(59,130,246,.2),0 12px 40px rgba(59,130,246,.6),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff;color:#1D4ED8;font-size:16px}
+.logo{position:absolute;left:64px;bottom:34px;height:28px;z-index:5}
+.lab{font:600 12px IN;color:#93C5FD;letter-spacing:.08em}
+</style></head><body>
+<div class="bg"></div><div class="grid"></div>
+<div class="streak" style="left:560px;top:70px;width:260px"></div>
+<div class="streak" style="left:430px;top:600px;width:200px;opacity:.6"></div>
+<div class="dot" style="left:720px;top:40px"></div><div class="dot" style="left:640px;top:330px;opacity:.6"></div><div class="dot" style="left:1150px;top:620px"></div><div class="dot" style="left:470px;top:40px;opacity:.5"></div>
+<div style="position:absolute;left:660px;right:40px;top:560px;border-top:1.5px solid rgba(147,197,253,.35)"></div>
+<div style="position:absolute;left:660px;bottom:67px;width:158px;z-index:3">
+ <div class="glass" style="position:relative;background:rgba(15,23,42,.9);padding:11px 13px;margin-bottom:10px;border-radius:12px">
+  <div style="font:600 11px IN;letter-spacing:.08em;color:#34D399">SOLO</div>
+  <div style="font:700 24px SG;color:#fff;margin-top:3px;white-space:nowrap">Under $1k</div>
+  <div style="font:500 11px IN;color:#94A3B8">DIY builder · year 1</div>
+ </div>
+ <div style="height:70px;border-radius:12px 12px 4px 4px;background:linear-gradient(180deg,#34D399,#059669);box-shadow:0 0 35px #34D39966,inset 0 1px 0 rgba(255,255,255,.4);position:relative;overflow:hidden">
+  <div style="position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 28px,rgba(255,255,255,.12) 28px 30px)"></div>
+  <div style="position:absolute;left:0;right:0;bottom:10px;text-align:center;font:600 11px IN;color:rgba(255,255,255,.85)">~$450/yr after</div>
+ </div>
+</div>
+<div style="position:absolute;left:832px;bottom:67px;width:158px;z-index:3">
+ <div class="glass" style="position:relative;background:rgba(15,23,42,.9);padding:11px 13px;margin-bottom:10px;border-radius:12px">
+  <div style="font:600 11px IN;letter-spacing:.08em;color:#60A5FA">SMALL FIRM</div>
+  <div style="font:700 24px SG;color:#fff;margin-top:3px;white-space:nowrap">$10k–$15k</div>
+  <div style="font:500 11px IN;color:#94A3B8">Freelancer · year 1</div>
+ </div>
+ <div style="height:170px;border-radius:12px 12px 4px 4px;background:linear-gradient(180deg,#60A5FA,#1D4ED8);box-shadow:0 0 35px #60A5FA66,inset 0 1px 0 rgba(255,255,255,.4);position:relative;overflow:hidden">
+  <div style="position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 28px,rgba(255,255,255,.12) 28px 30px)"></div>
+  <div style="position:absolute;left:0;right:0;bottom:10px;text-align:center;font:600 11px IN;color:rgba(255,255,255,.85)">$2k–$2.5k/yr after</div>
+ </div>
+</div>
+<div style="position:absolute;left:1004px;bottom:67px;width:158px;z-index:3">
+ <div class="glass" style="position:relative;background:rgba(15,23,42,.9);padding:11px 13px;margin-bottom:10px;border-radius:12px">
+  <div style="font:600 11px IN;letter-spacing:.08em;color:#C084FC">GROWING FIRM</div>
+  <div style="font:700 24px SG;color:#fff;margin-top:3px;white-space:nowrap">$50k+</div>
+  <div style="font:500 11px IN;color:#94A3B8">Agency + SEO · year 1</div>
+ </div>
+ <div style="height:290px;border-radius:12px 12px 4px 4px;background:linear-gradient(180deg,#C084FC,#7C3AED);box-shadow:0 0 35px #C084FC66,inset 0 1px 0 rgba(255,255,255,.4);position:relative;overflow:hidden">
+  <div style="position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 28px,rgba(255,255,255,.12) 28px 30px)"></div>
+  <div style="position:absolute;left:0;right:0;bottom:10px;text-align:center;font:600 11px IN;color:rgba(255,255,255,.85)">$15k–$20k/yr after</div>
+ </div>
+</div>
+<div class="glass" style="background:rgba(15,23,42,.9);left:690px;top:90px;padding:11px 15px;display:flex;gap:10px;align-items:center;z-index:5;transform:rotate(-3deg)">
+ <div style="width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#F87171,#DC2626);display:grid;place-items:center;box-shadow:0 0 16px rgba(248,113,113,.55)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></div>
+ <div><div style="font:600 15px IN;color:#fff">Red flags in quotes</div><div style="font:500 12px IN;color:#FCA5A5">What to watch for</div></div>
+</div>
+
+<div class="txt" style="width:580px">
+<span class="pill"><i></i>2026 COST GUIDE</span>
+<h1 style="font-size:54px">How much does a law firm website <em><u>really cost?</u></em></h1>
+<p>Line-item prices from official vendor pages, three real budgets and the red flags to watch for.</p>
+<div class="btn">See the 3 budgets <b>→</b></div>
+</div>
+<img class="logo" src="logo.svg">
+</body></html>
