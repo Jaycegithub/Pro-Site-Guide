@@ -89,9 +89,9 @@ Keep it to 5 things:
 4. One phone number
 5. Your website
 
-Gmail (on a computer): Settings (gear) > See all settings > scroll to the Signature section > add your signature > scroll to the bottom of the page and click Save Changes. If you leave without saving, it isn't kept.
+Gmail (on a computer): Settings (gear) → See all settings → scroll to the Signature section → add your signature → scroll to the bottom of the page and click Save Changes. If you leave without saving, it isn't kept.
 
-New Outlook and Outlook on the web: Settings > Accounts > Signatures > Add signature > type it > Save.
+New Outlook and Outlook on the web: Settings → Accounts → Signatures → Add signature → type it → Save.
 (Classic Outlook for Windows keeps it in a different place. The full guide shows every version.)
 
 Phone apps: the Gmail app has its own text-only mobile signature. Set it up too.
