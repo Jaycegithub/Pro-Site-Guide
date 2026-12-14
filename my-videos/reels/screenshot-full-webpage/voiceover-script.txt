@@ -1,0 +1,8 @@
+Stop taking ten screenshots of one web page. Your browser can capture the whole thing, for free.
+In Chrome, open DevTools. Press Control Shift P, type screenshot, and choose Capture full size screenshot.
+In Firefox, right click the page, choose Take Screenshot, then Save full page.
+In Edge, press Control Shift S, and pick the full page option.
+On iPhone, take a screenshot in Safari, tap the preview, then tap Full Page.
+On Android, take a screenshot and tap Capture more. On Samsung, it's Scroll capture.
+Pro tip. Scroll to the bottom first, so every image loads.
+Comment screenshot, and I'll send you the full guide.
