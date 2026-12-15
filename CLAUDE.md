@@ -32,3 +32,9 @@ These are the owner's instructions. Follow them in every session.
 ## Never commit credentials
 
 - Never write passwords, API keys or auth headers into files in this repository.
+
+## Social graphics (ChatGPT image prompts)
+
+- Always put the domain "prositeguide.com" as visible text in every graphic (Facebook, LinkedIn, Pinterest,
+  thumbnails, covers), in addition to the ProSiteGuide logo.
+- Brand colours: navy #0F172A, blue #2563EB, yellow #FACC15. No other brands' logos. No unverified statistics.
