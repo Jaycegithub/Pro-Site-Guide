@@ -1,0 +1,323 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><style>
+@font-face{font-family:CV;src:url(caveat.woff2)}
+html,body{background:#070D1F;color:#fff;margin:0;overflow:hidden;width:540px;height:960px;position:relative}
+#bgx{position:absolute;inset:0;background:radial-gradient(480px 380px at 85% 18%,rgba(59,130,246,.45),transparent 70%),radial-gradient(460px 420px at 5% 85%,rgba(124,58,237,.30),transparent 70%),linear-gradient(180deg,#0B1430,#070D1F)}
+#gridx{position:absolute;inset:0;background-image:linear-gradient(rgba(147,197,253,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(147,197,253,.06) 1px,transparent 1px);background-size:30px 30px}
+.orb{position:absolute;width:6px;height:6px;border-radius:50%;background:#BFDBFE;box-shadow:0 0 12px 3px #60A5FA;opacity:.7}
+#world{position:absolute;left:0;top:0;width:540px;height:960px;transform-origin:0 0;z-index:10}
+.scn{position:absolute;left:0;top:0;width:540px;height:960px;opacity:0}
+#lg{position:absolute;left:22px;top:22px;height:28px;z-index:40}
+#steps{position:absolute;right:22px;top:32px;display:flex;gap:6px;z-index:40}
+#steps i{width:20px;height:6px;border-radius:3px;background:rgba(255,255,255,.2)}
+#band{position:absolute;left:0;right:0;top:0;height:130px;z-index:35;background:linear-gradient(180deg,#0B1430 0%,rgba(11,20,48,.9) 55%,rgba(11,20,48,0) 100%)}
+#pill{position:absolute;left:50%;top:74px;z-index:40;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.1);border:1.5px solid rgba(147,197,253,.4);color:#fff;border-radius:30px;padding:7px 18px 7px 7px;font-family:SG;font-weight:700;font-size:20px;white-space:nowrap;opacity:0}
+#pill b{width:30px;height:30px;border-radius:50%;background:#FACC15;color:#0F172A;display:flex;align-items:center;justify-content:center;font-size:16px}
+#title{position:absolute;left:0;right:0;top:78px;z-index:40;text-align:center;font-family:SG;font-weight:700;font-size:42px;line-height:1.05;opacity:0}
+#title em{font-style:normal;color:#F87171}
+#cap{position:absolute;left:0;right:0;top:796px;z-index:45;text-align:center;font-family:SG;font-weight:700;font-size:42px;line-height:1.1;white-space:nowrap;letter-spacing:-.3px}
+#cap span{display:inline-block;margin:0 5px;color:#fff;text-shadow:0 0 2px #0B1120,0 2px 0 #0B1120,0 -2px 0 #0B1120,2px 0 0 #0B1120,-2px 0 0 #0B1120,2px 2px 0 #0B1120,-2px 2px 0 #0B1120,2px -2px 0 #0B1120,-2px -2px 0 #0B1120,0 6px 18px rgba(0,0,0,.75)}
+#cap span.on{color:#FACC15}
+#cap span.no{color:rgba(255,255,255,.42)}
+/* phone */
+.ph{position:absolute;width:262px;height:530px;border-radius:42px;background:#0B1120;padding:10px;box-sizing:border-box;box-shadow:0 0 0 2px #334155,0 30px 80px rgba(0,0,0,.6),0 0 60px rgba(59,130,246,.25)}
+.ph .scr{position:relative;width:100%;height:100%;border-radius:33px;overflow:hidden;background:#F1F5F9;color:#0F172A}
+.ph .isl{position:absolute;left:50%;top:9px;width:74px;height:20px;margin-left:-37px;border-radius:12px;background:#0B1120;z-index:9}
+.sb{height:36px;display:flex;justify-content:space-between;align-items:center;padding:4px 22px 0;font:700 12px I;color:#0F172A}
+/* social page (generic) */
+.soc .cov{height:92px;background:linear-gradient(135deg,#FDBA74,#F472B6)}
+.soc .av{position:absolute;left:16px;top:98px;width:66px;height:66px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#FDE68A,#D97706);border:4px solid #fff;display:flex;align-items:center;justify-content:center;font:700 20px SG;color:#7C2D12}
+.soc .nm{margin:40px 16px 0;font:700 19px SG}
+.soc .mt{margin:2px 16px 0;font:500 11px I;color:#64748B}
+.soc .bt{display:flex;gap:8px;margin:10px 16px}
+.soc .bt span{flex:1;height:28px;border-radius:8px;background:#2563EB;color:#fff;font:700 12px I;display:flex;align-items:center;justify-content:center}
+.soc .bt span+span{background:#E2E8F0;color:#0F172A}
+.post{margin:8px 10px;background:#fff;border-radius:14px;padding:10px;box-shadow:0 2px 6px rgba(15,23,42,.08)}
+.post .ph1{height:110px;border-radius:10px;background:radial-gradient(circle at 35% 40%,#FDE68A,#EA580C);margin-top:8px}
+.post .hd{display:flex;align-items:center;gap:8px;font:700 12px I}
+.post .hd i{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#FDE68A,#D97706)}
+.post .hd small{display:block;font:500 10px I;color:#94A3B8}
+.post .tx{font:500 11.5px I;color:#334155;margin-top:6px}
+.post .rc{display:flex;gap:14px;margin-top:8px;font:600 11px I;color:#64748B}
+.stamp{position:absolute;font:700 54px SG;letter-spacing:3px;padding:6px 20px;border:6px solid;border-radius:14px;opacity:0;z-index:20;white-space:nowrap}
+.stamp.red{color:#EF4444;border-color:#EF4444;background:rgba(127,29,29,.18)}
+.stamp.grn{color:#22C55E;border-color:#22C55E;background:rgba(20,83,45,.25)}
+.chip{position:absolute;display:inline-flex;align-items:center;gap:8px;border-radius:30px;padding:8px 16px;font:700 18px SG;white-space:nowrap;opacity:0;z-index:30;box-shadow:0 12px 28px rgba(0,0,0,.45)}
+.chip.red{background:#FEE2E2;color:#B91C1C}.chip.grn{background:#DCFCE7;color:#15803D}.chip.yl{background:#FACC15;color:#0F172A}.chip.dk{background:rgba(15,23,42,.92);color:#fff;border:1.5px solid rgba(147,197,253,.4)}
+.note{position:absolute;font-family:CV;font-size:28px;line-height:1.0;color:#1E293B;background:#FDE68A;padding:9px 13px 11px;box-shadow:0 10px 22px rgba(0,0,0,.35);opacity:0;z-index:30;white-space:nowrap}
+.note.gn{background:#BBF7D0}.note.bl{background:#BFDBFE}.note.pk{background:#FBCFE8}
+/* reach card */
+.card{position:absolute;background:#fff;color:#0F172A;border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.55);opacity:0;z-index:25}
+#reach{left:250px;top:250px;width:250px;padding:16px 18px}
+#reach h4{margin:0;font:700 16px SG}#reach p{margin:4px 0 12px;font:500 12px I;color:#64748B}
+.bar{height:16px;border-radius:8px;background:#E2E8F0;overflow:hidden}.bar i{display:block;height:100%;width:100%;border-radius:8px;background:linear-gradient(90deg,#22C55E,#84CC16)}
+#modal{position:absolute;inset:0;background:rgba(15,23,42,.72);display:flex;align-items:center;justify-content:center;opacity:0;z-index:8}
+#modal .bx{width:200px;background:#fff;border-radius:18px;padding:20px 16px;text-align:center}
+#modal .bx b{display:block;font:700 17px SG;margin-top:8px}#modal .bx p{font:500 11px I;color:#64748B;margin:6px 0 0}
+/* search */
+.sbx{margin:12px 12px 8px;height:40px;border-radius:20px;background:#fff;box-shadow:0 2px 8px rgba(15,23,42,.12);display:flex;align-items:center;gap:8px;padding:0 14px;font:500 14px I;color:#0F172A}
+.res{margin:8px 12px;background:#fff;border-radius:14px;padding:11px 12px;box-shadow:0 2px 6px rgba(15,23,42,.08);opacity:0}
+.res .u{font:500 10px I;color:#64748B}.res b{display:block;font:700 14px SG;color:#1D4ED8;margin-top:2px}.res p{font:500 11px I;color:#475569;margin:4px 0 0}
+.res .tg{display:inline-block;margin-top:6px;font:700 10px I;padding:3px 8px;border-radius:10px}
+.tap{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:rgba(37,99,235,.35);border:2px solid #fff;box-shadow:0 0 18px rgba(255,255,255,.7);opacity:0;z-index:30}
+/* browser */
+.bw{position:absolute;left:40px;top:205px;width:460px;height:520px;border-radius:14px;overflow:hidden;background:#FFFBF5;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08),0 0 60px rgba(59,130,246,.25)}
+.tabs{height:32px;display:flex;align-items:flex-end;gap:6px;padding:0 10px;background:#DEE3EA}
+.tab{height:26px;border-radius:9px 9px 0 0;background:#fff;padding:0 12px;display:flex;align-items:center;gap:7px;font:600 11px I;color:#334155}
+.tab i{width:12px;height:12px;border-radius:3px;background:#EA580C}
+.addr{height:34px;display:flex;align-items:center;gap:10px;padding:0 10px;background:#fff;border-bottom:1px solid #E2E8F0;font:500 12px I;color:#475569}
+.addr .u{flex:1;height:24px;border-radius:12px;background:#F1F5F9;line-height:24px;padding-left:12px;color:#0F172A;font-weight:600}
+.site .nav{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;font:700 16px SG;color:#7C2D12}.site .nav span{font:700 10px I;color:#9A3412;letter-spacing:1px}
+.site .hero{margin:0 14px;height:170px;border-radius:14px;background:linear-gradient(120deg,#FB923C,#EC4899);position:relative;overflow:hidden;padding:20px;box-sizing:border-box;color:#fff}
+.site .hero h2{margin:0;font:700 26px/1.05 SG;width:250px}.site .hero p{font:500 12px I;margin:8px 0 12px}
+.site .hero .b{background:#fff;color:#9A3412;font:700 12px I;padding:7px 14px;border-radius:16px}
+.site .hero .bun{position:absolute;right:-30px;bottom:-40px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#FDE68A,#D97706)}
+.site .info{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:12px 14px}
+.site .info div{background:#fff;border-radius:10px;padding:10px;font:700 12px SG;color:#7C2D12;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.site .info p{font:500 10px I;color:#78716C;margin:4px 0 0}
+.site .rv{margin:0 14px;background:#fff;border-radius:10px;padding:10px 12px;font:500 11px I;color:#44403C}.site .rv b{color:#F59E0B}
+/* business profile */
+#gbp{left:70px;top:215px;width:400px;border-radius:22px;overflow:hidden;background:#fff;color:#0F172A}
+#gsb{margin:12px 14px;height:38px;border-radius:19px;background:#F1F5F9;display:flex;align-items:center;gap:8px;padding:0 14px;font:500 14px I;color:#0F172A}
+#map{position:relative;height:200px;background:#E8F0E3;overflow:hidden}
+#map .rd{position:absolute;background:#fff}
+#pin{position:absolute;left:186px;top:80px;width:30px;height:40px;opacity:0}
+#gbp .bd{padding:14px 18px 18px}
+#gbp h3{margin:0;font:700 22px SG}#gbp .st{font:600 13px I;color:#475569;margin-top:4px}#gbp .st b{color:#16A34A}
+#gbp .acts{display:flex;gap:8px;margin-top:14px}
+#gbp .acts span{flex:1;border:1.5px solid #CBD5E1;border-radius:18px;padding:7px 0;text-align:center;font:700 12px I;color:#1D4ED8;opacity:0}
+#gbp .ln{font:500 12px I;color:#475569;margin-top:12px;display:flex;gap:8px;align-items:center}
+/* pages */
+.pgc{position:absolute;width:132px;height:170px;border-radius:14px;background:#fff;color:#0F172A;box-shadow:0 18px 44px rgba(0,0,0,.5);opacity:0;overflow:hidden}
+.pgc .tp{height:22px;background:#F1F5F9;display:flex;gap:4px;align-items:center;padding-left:8px}.pgc .tp i{width:6px;height:6px;border-radius:50%;background:#CBD5E1}
+.pgc .ic{width:46px;height:46px;border-radius:12px;margin:16px auto 8px;display:flex;align-items:center;justify-content:center}
+.pgc b{display:block;text-align:center;font:700 18px SG}
+.pgc .ln2{height:6px;border-radius:3px;background:#E2E8F0;margin:8px 18px 0}
+.pgc .ok{position:absolute;right:8px;top:30px;width:22px;height:22px;border-radius:50%;background:#22C55E;color:#fff;font:700 13px I;display:flex;align-items:center;justify-content:center}
+#five{position:absolute;left:0;right:0;top:160px;text-align:center;font:700 120px/1 SG;color:#FACC15;opacity:0;text-shadow:0 10px 40px rgba(250,204,21,.4)}
+#five small{display:block;font:700 26px SG;color:#fff;margin-top:-4px}
+/* domain */
+#dom{left:50px;top:230px;width:440px;padding:22px 24px}
+#dom .lb{font:700 11px I;letter-spacing:1px;color:#64748B}
+#dom .dn{font:700 32px SG;color:#0F172A;margin:6px 0 16px;height:40px}
+#dom .row{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-top:1px solid #E2E8F0;font:600 15px I;color:#334155;opacity:0}
+#dom .row b{font:700 15px SG}
+.tg2{width:52px;height:30px;border-radius:15px;background:#CBD5E1;position:relative}.tg2 i{position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.25)}
+#key{position:absolute;left:400px;top:500px;width:84px;opacity:0;z-index:26}
+#cta{position:absolute;left:50%;top:640px;z-index:44;transform:translateX(-50%);opacity:0;white-space:nowrap;background:linear-gradient(135deg,#3B82F6,#1D4ED8);color:#fff;font-family:SG;font-weight:700;font-size:30px;padding:13px 28px;border-radius:18px;box-shadow:0 0 0 4px rgba(59,130,246,.25),0 16px 40px rgba(59,130,246,.55);text-align:center}
+#cta small{display:block;font-family:I;font-size:14px;font-weight:600;color:#DBEAFE;margin-top:2px}
+#endc{position:absolute;inset:0;z-index:55;opacity:0;background:radial-gradient(ellipse at 50% 40%,#1E3A8A,#070D1F 65%);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center}
+#blk{position:absolute;inset:0;z-index:60;background:#000;opacity:0}
+#flash{position:absolute;inset:0;z-index:58;background:#fff;opacity:0}
+.shk{will-change:transform}
+</style></head><body>
+<div id="bgx"></div><div id="gridx"></div><div id="orbs"></div>
+<div id="band"></div>
+<img id="lg" src="logo.svg">
+<div id="steps"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div id="title">Your Facebook page<br><em>isn't yours.</em></div>
+<div id="pill"><b id="pn">1</b><span id="pt"></span></div>
+
+<div id="world">
+ <!-- S0 hook: social page + RENTED -->
+ <div class="scn" id="s0">
+  <div class="ph shk" id="p0" style="left:139px;top:205px"><div class="isl"></div><div class="scr soc">
+   <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+   <div class="cov"></div><div class="av">BB</div>
+   <div class="nm">Bloom Bakery</div><div class="mt">Bakery · 1.2K followers</div>
+   <div class="bt"><span>Follow</span><span>Message</span></div>
+   <div class="post"><div class="hd"><i></i><div>Bloom Bakery<small>Yesterday</small></div></div><div class="tx">Fresh sourdough out of the oven! 🥖</div><div class="ph1"></div></div>
+  </div></div>
+  <div class="stamp red" id="st0" style="left:120px;top:400px">RENTED</div>
+  <div class="chip dk" id="c0" style="left:50%;top:690px">Owner: <span style="color:#F87171">the platform</span></div>
+ </div>
+ <!-- S1 the catch -->
+ <div class="scn" id="s1">
+  <div class="ph shk" id="p1" style="left:40px;top:200px"><div class="isl"></div><div class="scr soc">
+   <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+   <div class="post" style="margin-top:8px"><div class="hd"><i></i><div>Bloom Bakery<small>2 hours ago</small></div></div><div class="tx">New this week: cinnamon rolls! Order before Friday.</div><div class="ph1" style="height:150px;background:radial-gradient(circle at 60% 40%,#FED7AA,#C2410C)"></div><div class="rc"><span>♡ Like</span><span>💬 Comment</span><span>↗ Share</span></div></div>
+   <div class="post"><div class="hd"><i></i><div>Bloom Bakery<small>3 days ago</small></div></div><div class="tx">Open late this Saturday.</div></div>
+   <div id="modal"><div class="bx"><svg width="44" height="44" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2.5" fill="#EF4444"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#EF4444" stroke-width="2.4" fill="none"/></svg><b>Account restricted</b><p>Your page can't post right now.</p></div></div>
+  </div></div>
+  <div class="card" id="reach"><h4>Who sees this post?</h4><p>Reach</p><div class="bar"><i id="rbar"></i></div><div style="margin-top:12px;font:700 14px SG;color:#B91C1C" id="rtx">The platform decides.</div></div>
+  <div class="chip red" id="c1" style="left:255px;top:470px">✕ You don't control it</div>
+ </div>
+ <!-- S2 they search -->
+ <div class="scn" id="s2">
+  <div class="ph shk" id="p2" style="left:139px;top:200px"><div class="isl"></div><div class="scr">
+   <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+   <div class="sbx"><svg width="16" height="16" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7" stroke="#64748B" stroke-width="2.5" fill="none"/><path d="M15 15l6 6" stroke="#64748B" stroke-width="2.5"/></svg><span id="q"></span></div>
+   <div class="res" id="ra"><div class="u">Social page</div><b>Bloom Bakery</b><p id="raold">Last post: 9 weeks ago</p><span class="tg" style="background:#FEE2E2;color:#B91C1C">No website</span></div>
+   <div class="res" id="rb"><div class="u">rosebakery.com</div><b>Rose Bakery · Fresh bread daily</b><p>Prices · Opening hours · Order online</p><span class="tg" style="background:#DCFCE7;color:#15803D">✓ Open now</span></div>
+  </div></div>
+  <div class="tap" id="tap2"></div>
+  <div class="note bl" id="n2a" style="left:22px;top:300px;transform:rotate(-6deg)">"Try Bloom<br>Bakery!"</div>
+  <div class="note pk" id="n2" style="left:362px;top:250px;transform:rotate(6deg)">Hmm...<br>still open?</div>
+  <div class="chip red" id="c2" style="left:50%;top:690px">✕ Customer gone to a competitor</div>
+ </div>
+ <!-- S3 own it -->
+ <div class="scn" id="s3">
+  <div class="bw" id="b3">
+   <div class="tabs"><div class="tab"><i></i>Bloom Bakery</div></div>
+   <div class="addr"><span>←&nbsp;→&nbsp;⟳</span><div class="u">🔒 bloombakery.com</div></div>
+   <div class="site"><div class="nav">Bloom Bakery<span>MENU · ORDER · VISIT</span></div>
+    <div class="hero"><h2>Fresh bread, every morning.</h2><p>Baked in small batches.</p><span class="b">Order online</span><div class="bun"></div></div>
+    <div class="info"><div>Prices<p>Sourdough from $6</p></div><div>Hours<p>Mon–Sat 7–3</p></div><div>Order<p>Book a cake</p></div></div>
+    <div class="rv"><b>★★★★★</b> "Best sourdough in town." <span style="color:#A8A29E">– Jamie R.</span></div></div>
+  </div>
+  <div class="stamp grn" id="st3" style="left:150px;top:330px">OWNED</div>
+  <div class="chip dk" id="ck3" style="left:300px;top:168px">🕑 2:14 AM · still working</div>
+  <div class="chip grn" id="q1" style="left:30px;top:520px">✓ Prices</div>
+  <div class="chip grn" id="q2" style="left:200px;top:560px">✓ Hours</div>
+  <div class="chip grn" id="q3" style="left:360px;top:520px">✓ How to book</div>
+  <div class="chip yl" id="tr3" style="left:50%;top:690px">★ Builds trust</div>
+ </div>
+ <!-- S4 business profile -->
+ <div class="scn" id="s4">
+  <div class="card" id="gbp" style="opacity:1">
+   <div id="gsb"><svg width="16" height="16" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7" stroke="#64748B" stroke-width="2.5" fill="none"/><path d="M15 15l6 6" stroke="#64748B" stroke-width="2.5"/></svg><span id="gq"></span></div>
+   <div id="map">
+    <div class="rd" style="left:-10px;top:120px;width:420px;height:16px;transform:rotate(-8deg)"></div>
+    <div class="rd" style="left:230px;top:-20px;width:16px;height:280px;transform:rotate(12deg)"></div>
+    <div class="rd" style="left:40px;top:-20px;width:12px;height:280px;transform:rotate(-20deg)"></div>
+    <div style="position:absolute;left:290px;top:150px;width:90px;height:60px;border-radius:12px;background:#C7E2B8"></div>
+    <div style="position:absolute;left:20px;top:20px;width:110px;height:70px;border-radius:12px;background:#BFDBFE;opacity:.7"></div>
+    <svg id="pin" viewBox="0 0 24 32"><path d="M12 0C5.4 0 0 5.4 0 12c0 9 12 20 12 20s12-11 12-20C24 5.4 18.6 0 12 0z" fill="#EF4444"/><circle cx="12" cy="12" r="5" fill="#fff"/></svg>
+   </div>
+   <div class="bd"><h3>Bloom Bakery</h3><div class="st">Bakery · <b>Open</b> · Closes 3 PM</div>
+    <div class="acts"><span id="a1">Website</span><span id="a2">Directions</span><span id="a3">Call</span></div>
+    <div class="ln">📍 12 Market Street</div><div class="ln">⭐ Reviews from local customers</div></div>
+  </div>
+  <div class="chip yl" id="fr4" style="left:360px;top:170px;transform:rotate(8deg)">FREE</div>
+  <div class="chip dk" id="lb4" style="left:50%;top:160px">Business Profile</div>
+  <div class="chip grn" id="sm4" style="left:50%;top:695px">✓ Found on Search + Maps</div>
+ </div>
+ <!-- S5 five pages -->
+ <div class="scn" id="s5">
+  <div id="five">5<small>pages is enough</small></div>
+  <div class="pgc" id="g1" style="left:44px;top:380px"><div class="tp"><i></i><i></i><i></i></div><div class="ok">✓</div><div class="ic" style="background:#DBEAFE"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z" fill="#2563EB"/></svg></div><b>Home</b><div class="ln2"></div><div class="ln2" style="width:60%"></div></div>
+  <div class="pgc" id="g2" style="left:204px;top:380px"><div class="tp"><i></i><i></i><i></i></div><div class="ok">✓</div><div class="ic" style="background:#FCE7F3"><svg width="26" height="26" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.5" fill="#DB2777"/><path d="M3 22c1-5 5-8 9-8s8 3 9 8z" fill="#DB2777"/></svg></div><b>About</b><div class="ln2"></div><div class="ln2" style="width:60%"></div></div>
+  <div class="pgc" id="g3" style="left:364px;top:380px"><div class="tp"><i></i><i></i><i></i></div><div class="ok">✓</div><div class="ic" style="background:#FEF3C7"><svg width="26" height="26" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2" fill="#D97706"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" stroke="#D97706" stroke-width="2" fill="none"/></svg></div><b>Services</b><div class="ln2"></div><div class="ln2" style="width:60%"></div></div>
+  <div class="pgc" id="g4" style="left:124px;top:572px"><div class="tp"><i></i><i></i><i></i></div><div class="ok">✓</div><div class="ic" style="background:#DCFCE7"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z" fill="#16A34A"/></svg></div><b>Contact</b><div class="ln2"></div><div class="ln2" style="width:60%"></div></div>
+  <div class="pgc" id="g5" style="left:284px;top:572px"><div class="tp"><i></i><i></i><i></i></div><div class="ok">✓</div><div class="ic" style="background:#FEF9C3"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.7 1.5 7L12 17.5 5.7 21l1.5-7L2 9.3l7-.8z" fill="#EAB308"/></svg></div><b>Reviews</b><div class="ln2"></div><div class="ln2" style="width:60%"></div></div>
+ </div>
+ <!-- S6 domain -->
+ <div class="scn" id="s6">
+  <div class="card" id="dom"><div class="lb">YOUR DOMAIN</div><div class="dn"><span id="dn"></span><span id="dcar" style="color:#2563EB">|</span></div>
+   <div class="row" id="d1"><span>Registered to</span><b style="color:#15803D">✓ You (your own account)</b></div>
+   <div class="row" id="d2"><span>Contact email</span><b>✓ Your email</b></div>
+   <div class="row" id="d3"><span>Auto-renew</span><div class="tg2" id="tg"><i id="tgk"></i></div></div>
+  </div>
+  <svg id="key" viewBox="0 0 64 64"><circle cx="20" cy="32" r="14" fill="none" stroke="#FACC15" stroke-width="7"/><path d="M33 32h26M50 32v9M58 32v7" stroke="#FACC15" stroke-width="7" stroke-linecap="round"/></svg>
+  <div class="chip red" id="c6" style="left:50%;top:640px">✕ Not in your web designer's name</div>
+ </div>
+ <!-- S7 cta -->
+ <div class="scn" id="s7">
+  <div class="bw" style="left:120px;top:190px;width:300px;height:400px;transform:rotate(-3deg)"><div class="tabs"><div class="tab"><i></i>Bloom Bakery</div></div><div class="addr"><div class="u">🔒 bloombakery.com</div></div>
+   <div class="site" style="transform:scale(.65);transform-origin:0 0;width:460px"><div class="nav">Bloom Bakery<span>MENU · ORDER · VISIT</span></div><div class="hero"><h2>Fresh bread, every morning.</h2><p>Baked in small batches.</p><span class="b">Order online</span><div class="bun"></div></div><div class="info"><div>Prices<p>From $6</p></div><div>Hours<p>Mon–Sat</p></div><div>Order<p>Book</p></div></div></div></div>
+  <div class="note" id="n7" style="left:350px;top:200px;transform:rotate(6deg)">Free guide</div>
+  <div class="note gn" id="n7b" style="left:40px;top:470px;transform:rotate(-6deg)">Yours.<br>For good.</div>
+ </div>
+</div>
+
+<div id="cta">Comment “WEBSITE”<small>and I'll send you the full guide</small></div>
+<div id="cap"></div>
+<div id="endc">
+ <img src="icon.svg" style="width:96px;height:96px;margin-bottom:22px" id="eic">
+ <img src="logo.svg" style="height:40px" id="elg">
+ <div style="font:700 36px/1.15 SG;margin-top:34px" id="etx">Stop renting.<br><span style="color:#FACC15">Own your website.</span></div>
+ <div style="margin-top:30px;background:#2563EB;border-radius:30px;padding:13px 28px;font:700 19px SG;box-shadow:0 12px 30px rgba(37,99,235,.5)" id="ebt">Follow for more website tips</div>
+ <div style="margin-top:22px;font:700 22px SG;color:#93C5FD;letter-spacing:.5px" id="edm">prositeguide.com</div>
+</div>
+<div id="flash"></div>
+<div id="blk"></div>
+<script>const T={"starts": [0.06, 3.6, 7.619, 14.5, 20.543, 25.974, 32.357, 36.414], "ends": [3.3, 7.319, 14.08, 20.123, 25.554, 31.937, 35.994, 38.898], "end": 42.45, "words": [[0.0, 0.2, "Your"], [0.2, 0.56, "Facebook"], [0.56, 0.9, "page"], [0.9, 1.3, "isn't"], [1.3, 1.5, "yours."], [2.2, 2.38, "You're"], [2.38, 2.62, "only"], [2.62, 2.92, "renting"], [2.92, 3.3, "it."], [3.64, 3.74, "The"], [3.74, 4.14, "platform"], [4.14, 4.6, "decides"], [4.6, 4.88, "who"], [4.88, 5.06, "sees"], [5.06, 5.28, "your"], [5.28, 5.58, "posts"], [5.58, 5.94, "and"], [5.94, 6.08, "it"], [6.08, 6.22, "can"], [6.22, 6.58, "restrict"], [6.58, 6.8, "your"], [6.8, 7.16, "account."], [7.66, 7.76, "When"], [7.76, 8.08, "people"], [8.08, 8.34, "hear"], [8.34, 8.58, "about"], [8.58, 8.76, "your"], [8.76, 9.16, "business,"], [9.46, 9.62, "they"], [9.62, 9.84, "search"], [9.84, 10.06, "for"], [10.06, 10.32, "you."], [10.76, 10.96, "If"], [10.96, 11.14, "they"], [11.14, 11.38, "find"], [11.38, 11.72, "nothing"], [11.72, 12.2, "or"], [12.2, 12.34, "an"], [12.34, 12.62, "old"], [12.62, 12.98, "post,"], [13.24, 13.4, "many"], [13.4, 13.66, "move"], [13.66, 14.0, "on."], [14.5, 14.6, "A"], [14.6, 14.88, "website"], [14.88, 15.14, "is"], [15.14, 15.28, "the"], [15.28, 15.52, "one"], [15.52, 15.78, "place"], [15.78, 16.16, "online"], [16.16, 16.4, "you"], [16.4, 16.62, "own."], [17.2, 17.34, "It"], [17.34, 17.68, "answers"], [17.68, 18.08, "questions"], [18.08, 18.32, "at"], [18.32, 18.58, "any"], [18.58, 18.86, "hour"], [18.86, 19.16, "and"], [19.16, 19.32, "it"], [19.32, 19.56, "builds"], [19.56, 19.94, "trust."], [20.58, 20.78, "Start"], [20.78, 20.98, "with"], [20.98, 21.12, "a"], [21.12, 21.4, "free"], [21.4, 21.64, "Google"], [21.64, 22.1, "Business"], [22.1, 22.58, "Profile"], [22.58, 23.1, "so"], [23.1, 23.38, "local"], [23.38, 23.8, "customers"], [23.8, 24.04, "can"], [24.04, 24.26, "find"], [24.26, 24.42, "you"], [24.42, 24.6, "on"], [24.6, 24.84, "Search"], [24.84, 25.06, "and"], [25.06, 25.3, "Maps."], [25.84, 26.14, "Then"], [26.14, 26.4, "add"], [26.4, 26.56, "a"], [26.56, 26.86, "simple"], [26.86, 27.16, "five"], [27.16, 27.48, "-page"], [27.48, 27.96, "website."], [28.72, 28.82, "Home,"], [29.34, 29.42, "about,"], [29.66, 29.98, "services,"], [30.8, 30.82, "contact"], [30.82, 31.26, "and"], [31.26, 31.7, "reviews."], [32.42, 32.5, "And"], [32.5, 32.82, "register"], [32.82, 33.1, "your"], [33.1, 33.38, "domain"], [33.38, 33.62, "in"], [33.62, 33.74, "your"], [33.74, 33.98, "own"], [33.98, 34.34, "name"], [34.34, 34.62, "with"], [34.62, 34.92, "auto"], [34.92, 35.2, "renew"], [35.2, 35.6, "turned"], [35.6, 35.98, "on."], [36.56, 36.68, "Comment"], [36.68, 37.12, "website"], [37.12, 37.54, "and"], [37.54, 37.68, "I'll"], [37.68, 37.84, "send"], [37.84, 38.0, "you"], [38.0, 38.12, "the"], [38.12, 38.34, "full"], [38.34, 38.68, "guide."]], "env": [0.0, 0.008, 1, 1, 1, 0.859, 0.264, 0.226, 0.237, 1, 1, 1, 1, 0.499, 0.185, 0.039, 0.17, 1, 0.674, 0.143, 0.027, 0.014, 0.768, 1, 0.783, 0.944, 0.962, 0.993, 0.751, 0.476, 1, 1, 0.901, 0.449, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.779, 0.316, 0.234, 0.224, 0.291, 0.047, 0.013, 0.016, 0.017, 0.009, 0.014, 0.015, 0.011, 0.013, 0.005, 0.015, 0.015, 0.007, 0.012, 0.019, 0.664, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.939, 1, 1, 1, 1, 1, 0.601, 0.891, 1, 1, 1, 1, 1, 1, 0.45, 0.069, 0.263, 0.233, 0.036, 0.015, 0.004, 0.003, 0.001, 0.001, 0.001, 0.001, 0.0, 0.0, 0.957, 1, 1, 0.564, 0.147, 0.38, 1, 1, 1, 0.899, 0.185, 0.181, 0.208, 0.233, 1, 1, 1, 1, 1, 1, 0.947, 1, 0.796, 0.234, 0.212, 0.218, 0.969, 1, 1, 1, 1, 1, 1, 0.475, 0.216, 0.347, 1, 0.894, 0.283, 0.212, 0.771, 1, 1, 1, 0.477, 0.639, 1, 1, 0.999, 0.206, 0.153, 0.204, 0.181, 1, 1, 1, 1, 1, 0.464, 0.223, 0.146, 0.174, 0.264, 0.227, 0.146, 0.024, 0.621, 1, 1, 1, 1, 1, 0.853, 0.336, 0.351, 0.862, 1, 1, 1, 1, 1, 1, 0.495, 0.245, 0.177, 0.214, 0.987, 1, 1, 0.441, 0.039, 0.183, 0.296, 1, 1, 1, 1, 1, 0.8, 0.079, 0.34, 1, 1, 1, 1, 1, 0.757, 0.293, 0.157, 0.401, 0.15, 0.028, 0.004, 0.003, 0.002, 0.001, 0.001, 0.001, 0.001, 0.0, 0.052, 1, 1, 1, 1, 0.999, 0.379, 1, 1, 1, 0.817, 0.116, 0.267, 1, 1, 1, 1, 0.562, 1, 1, 1, 1, 1, 1, 1, 0.677, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.808, 0.433, 1, 1, 1, 0.726, 0.324, 1, 1, 1, 1, 1, 0.757, 0.229, 0.217, 0.206, 0.228, 0.096, 0.014, 0.012, 0.017, 0.731, 1, 1, 1, 1, 0.308, 0.223, 0.243, 1, 1, 1, 0.734, 0.25, 0.215, 0.223, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.898, 0.554, 0.273, 0.065, 0.02, 0.014, 0.015, 0.015, 0.019, 0.012, 0.009, 0.011, 0.01, 0.013, 0.011, 0.012, 0.018, 1, 1, 1, 0.335, 0.113, 0.853, 1, 1, 1, 0.257, 0.176, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.269, 0.205, 1, 1, 1, 1, 1, 1, 0.577, 0.067, 0.018, 0.021, 0.048, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.811, 0.633, 0.092, 0.299, 1, 1, 1, 1, 1, 1, 0.536, 0.216, 0.194, 0.116, 0.306, 0.028, 0.017, 0.016, 0.085, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.622, 1, 1, 1, 1, 1, 1, 1, 0.973, 0.841, 0.416, 0.07, 0.011, 0.007, 0.006, 0.005, 0.002, 0.002, 0.002, 0.001, 0.001, 0.0, 0.0, 0.0, 0.003, 1, 1, 1, 1, 1, 1, 1, 0.826, 0.379, 0.212, 0.206, 1, 1, 1, 1, 0.707, 1, 1, 0.594, 0.408, 1, 1, 1, 0.981, 0.858, 1, 1, 1, 1, 1, 1, 0.81, 0.423, 0.339, 1, 1, 1, 1, 0.836, 0.22, 0.202, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.931, 0.882, 0.604, 0.405, 0.166, 0.031, 0.014, 0.008, 0.008, 0.007, 0.007, 0.012, 0.012, 0.01, 0.005, 0.005, 0.009, 0.009, 0.01, 0.181, 1, 1, 0.675, 0.598, 0.782, 1, 1, 1, 1, 0.809, 0.215, 0.996, 1, 1, 0.383, 0.206, 0.301, 0.335, 1, 1, 1, 0.809, 0.256, 0.331, 0.467, 1, 1, 1, 0.872, 0.828, 0.973, 0.657, 0.172, 1, 1, 0.957, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.59, 0.038, 0.16, 1, 1, 1, 1, 1, 0.927, 0.686, 0.295, 0.127, 1, 1, 1, 1, 1, 0.582, 0.226, 0.175, 0.192, 0.448, 0.35, 1, 1, 1, 1, 1, 0.441, 0.199, 0.207, 0.16, 0.254, 0.17, 0.027, 0.006, 0.004, 0.003, 0.002, 0.001, 0.001, 0.001, 0.0, 0.0, 0.0, 0.0, 0.0, 0.249, 0.364, 0.215, 0.064, 0.696, 1, 1, 1, 0.843, 0.5, 1, 1, 1, 0.711, 1, 0.98, 0.38, 0.212, 0.206, 0.215, 0.214, 0.907, 1, 1, 1, 1, 0.758, 0.599, 1, 1, 1, 1, 0.583, 1, 1, 1, 1, 0.711, 0.949, 1, 1, 0.977, 0.382, 0.934, 1, 1, 0.817, 0.218, 0.039, 0.024, 0.281, 1, 1, 1, 1, 0.648, 0.213, 0.604, 1, 1, 1, 1, 1, 1, 1, 0.707, 0.169, 0.021, 0.012, 0.01, 0.009, 0.069, 0.36, 0.198, 1, 1, 1, 1, 1, 1, 1, 1, 0.338, 0.221, 1, 1, 0.378, 0.425, 0.966, 1, 0.994, 0.449, 0.185, 0.299, 1, 1, 1, 1, 1, 0.449, 0.155, 0.086, 0.334, 1, 1, 0.631, 0.229, 0.773, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.404, 0.208, 0.222, 0.796, 1, 1, 1, 0.779, 0.214, 0.315, 0.839, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.978, 0.052, 0.022, 0.242, 0.206, 0.219, 0.324, 0.132, 0.018, 0.006, 0.003, 0.002, 0.001, 0.001, 0.001, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.501, 0.865, 1, 1, 1, 1, 1, 1, 0.716, 1, 1, 1, 1, 1, 1, 0.929, 0.246, 0.214, 0.216, 0.769, 1, 1, 1, 0.47, 1, 1, 1, 0.845, 0.297, 0.243, 0.304, 1, 1, 1, 1, 0.894, 0.315, 0.054, 0.018, 0.454, 1, 0.963, 1, 1, 0.668, 0.429, 0.343, 1, 1, 1, 0.929, 0.8, 0.377, 0.214, 0.348, 1, 1, 1, 0.809, 0.647, 0.055, 0.229, 0.217, 0.023, 0.014, 0.011, 0.016, 0.008, 0.01, 0.01, 0.009, 0.013, 0.011, 0.007, 0.008, 0.007, 0.013, 0.057, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.623, 0.098, 0.021, 0.017, 0.011, 0.021, 0.262, 1, 1, 0.795, 0.503, 1, 1, 1, 1, 1, 1, 0.404, 0.043, 0.196, 0.227, 0.222, 0.666, 1, 1, 1, 0.782, 1, 1, 0.983, 0.218, 0.216, 0.882, 1, 1, 1, 0.32, 0.219, 0.24, 0.074, 0.016, 0.011, 0.013, 0.02, 0.012, 0.355, 0.744, 1, 1, 1, 1, 1, 0.582, 0.321, 1, 1, 1, 1, 1, 0.498, 0.047, 0.276, 0.139, 0.02, 0.009, 0.008, 0.013, 1, 1, 1, 1, 1, 1, 1, 1, 0.776, 0.462, 1, 1, 1, 1, 1, 1, 1, 1, 0.788, 0.327, 0.229, 0.246, 0.242, 0.029, 0.011, 0.007, 0.004, 0.003, 0.001, 0.001, 0.001, 0.0, 0.0, 0.0, 0.0, 0.0, 0.154, 1, 1, 1, 1, 0.945, 1, 1, 1, 0.545, 0.81, 1, 0.69, 0.231, 0.115, 0.327, 1, 1, 1, 1, 1, 1, 1, 0.774, 0.453, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.867, 0.784, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.883, 0.269, 0.027, 0.329, 1, 1, 0.781, 0.274, 0.232, 1, 1, 1, 1, 0.794, 1, 1, 1, 1, 0.878, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.767, 0.114, 0.444, 0.654, 1, 1, 1, 1, 1, 0.923, 1, 1, 1, 1, 1, 1, 0.742, 0.7, 0.52, 0.181, 0.034, 0.006, 0.004, 0.003, 0.003, 0.002, 0.001, 0.001, 0.001, 0.001, 0.0, 0.0, 0.0, 0.254, 0.342, 1, 1, 1, 1, 1, 1, 1, 1, 0.4, 0.543, 1, 1, 1, 0.71, 0.406, 0.218, 0.19, 1, 1, 1, 0.931, 1, 0.215, 0.029, 0.016, 0.013, 0.01, 0.015, 0.017, 1, 1, 1, 1, 1, 1, 1, 0.499, 0.209, 0.203, 1, 1, 1, 1, 1, 1, 1, 0.684, 1, 0.778, 0.256, 0.217, 0.195, 1, 1, 1, 1, 1, 0.864, 0.454, 0.774, 1, 1, 1, 1, 1, 1, 0.647, 0.724, 0.676, 0.273, 0.271, 0.213, 0.042, 0.004, 0.003, 0.002, 0.001, 0.001, 0.001, 0.001, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "cw": [[0.0, 0.2, "Your", 0], [0.2, 0.56, "Facebook", 0], [0.56, 0.9, "page", 0], [0.9, 1.3, "isn't", 0], [1.3, 1.5, "yours.", 0], [2.2, 2.38, "You're", 0], [2.38, 2.62, "only", 0], [2.62, 2.92, "renting", 0], [2.92, 3.3, "it.", 0], [3.64, 3.74, "The", 1], [3.74, 4.14, "platform", 1], [4.14, 4.6, "decides", 1], [4.6, 4.88, "who", 1], [4.88, 5.06, "sees", 1], [5.06, 5.28, "your", 1], [5.28, 5.58, "posts,", 1], [5.58, 5.94, "and", 1], [5.94, 6.08, "it", 1], [6.08, 6.22, "can", 1], [6.22, 6.58, "restrict", 1], [6.58, 6.8, "your", 1], [6.8, 7.16, "account.", 1], [7.66, 7.76, "When", 2], [7.76, 8.08, "people", 2], [8.08, 8.34, "hear", 2], [8.34, 8.58, "about", 2], [8.58, 8.76, "your", 2], [8.76, 9.16, "business,", 2], [9.46, 9.62, "they", 2], [9.62, 9.84, "search", 2], [9.84, 10.06, "for", 2], [10.06, 10.32, "you.", 2], [10.76, 10.96, "If", 2], [10.96, 11.14, "they", 2], [11.14, 11.38, "find", 2], [11.38, 11.72, "nothing,", 2], [11.72, 12.2, "or", 2], [12.2, 12.34, "an", 2], [12.34, 12.62, "old", 2], [12.62, 12.98, "post,", 2], [13.24, 13.4, "many", 2], [13.4, 13.66, "move", 2], [13.66, 14.0, "on.", 2], [14.5, 14.6, "A", 3], [14.6, 14.88, "website", 3], [14.88, 15.14, "is", 3], [15.14, 15.28, "the", 3], [15.28, 15.52, "one", 3], [15.52, 15.78, "place", 3], [15.78, 16.16, "online", 3], [16.16, 16.4, "you", 3], [16.4, 16.62, "own.", 3], [17.2, 17.34, "It", 3], [17.34, 17.68, "answers", 3], [17.68, 18.08, "questions", 3], [18.08, 18.32, "at", 3], [18.32, 18.58, "any", 3], [18.58, 18.86, "hour,", 3], [18.86, 19.16, "and", 3], [19.16, 19.32, "it", 3], [19.32, 19.56, "builds", 3], [19.56, 19.94, "trust.", 3], [20.58, 20.78, "Start", 4], [20.78, 20.98, "with", 4], [20.98, 21.12, "a", 4], [21.12, 21.4, "free", 4], [21.4, 21.64, "Google", 4], [21.64, 22.1, "Business", 4], [22.1, 22.58, "Profile,", 4], [22.58, 23.1, "so", 4], [23.1, 23.38, "local", 4], [23.38, 23.8, "customers", 4], [23.8, 24.04, "can", 4], [24.04, 24.26, "find", 4], [24.26, 24.42, "you", 4], [24.42, 24.6, "on", 4], [24.6, 24.84, "Search", 4], [24.84, 25.06, "and", 4], [25.06, 25.3, "Maps.", 4], [25.84, 26.14, "Then", 5], [26.14, 26.4, "add", 5], [26.4, 26.56, "a", 5], [26.56, 26.86, "simple", 5], [26.86, 27.48, "5-page", 5], [27.48, 27.96, "website.", 5], [28.72, 28.82, "Home,", 5], [29.34, 29.42, "About,", 5], [29.66, 29.98, "Services,", 5], [30.3, 30.82, "Contact,", 5], [30.82, 31.26, "and", 5], [31.26, 31.7, "Reviews.", 5], [32.42, 32.5, "And", 6], [32.5, 32.82, "register", 6], [32.82, 33.1, "your", 6], [33.1, 33.38, "domain", 6], [33.38, 33.62, "in", 6], [33.62, 33.74, "your", 6], [33.74, 33.98, "own", 6], [33.98, 34.34, "name,", 6], [34.34, 34.62, "with", 6], [34.62, 35.2, "auto-renew", 6], [35.2, 35.6, "turned", 6], [35.6, 35.98, "on.", 6], [36.56, 36.68, "Comment", 7], [36.98, 37.12, "website,", 7], [37.12, 37.54, "and", 7], [37.54, 37.68, "I'll", 7], [37.68, 37.84, "send", 7], [37.84, 38.0, "you", 7], [38.0, 38.12, "the", 7], [38.12, 38.34, "full", 7], [38.34, 38.68, "guide.", 7]]};</script><script>
+const S=T.starts,E=T.ends,W=T.cw,N=S.length;
+function $(i){return document.getElementById(i)}
+function cl(x,a=0,b=1){return Math.max(a,Math.min(b,x))}function eo(x){x=cl(x);return 1-Math.pow(1-x,3)}function eio(x){x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}function back(x){x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)}
+function scene(t){for(let i=N-1;i>=0;i--) if(t>=S[i]-0.1) return i;return 0}
+function wt(word,i,k=0){const ws=W.filter(w=>w[3]===i&&w[2].toLowerCase().replace(/[^a-z0-9'-]/g,'').startsWith(word));const w=ws[k]||ws[0];return w?w[0]:S[i]}
+const ENDC=E[7]+0.35;
+const PT=['','The catch','They search for you','Own it','Free Business Profile','A simple website','Own your domain','Free guide'];
+for(let k=0;k<14;k++){const d=document.createElement('div');d.className='orb';$('orbs').appendChild(d)}
+const ORBS=[...$('orbs').children];
+// camera keyframes [t, fx, fy, s]
+const Z=[[0,270,470,1],
+ [S[1]+0.3,270,470,1],[wt('restrict',1)-0.1,260,480,1.04],[S[2]-0.75,270,470,1],
+ [wt('find',2)-0.3,270,440,1.1],[S[3]-0.75,270,470,1],
+ [wt('any',3)-0.3,270,450,1.05],[S[4]-0.75,270,470,1],
+ [S[5]-0.75,270,470,1],[S[6]-0.75,270,470,1],[wt('auto',6)-0.2,270,430,1.06],[S[7]-0.75,270,470,1]];
+function zoom(t){let k=0;for(let j=0;j<Z.length;j++)if(t>=Z[j][0])k=j;const a=Z[Math.max(0,k-1)],b=Z[k];const p=k==0?1:eio((t-b[0])/0.6);return [1,2,3].map(i=>a[i]+(b[i]-a[i])*p)}
+let ZX=0,ZY=0,ZS=1;
+function wpos(id){const r=$(id).getBoundingClientRect();return [((r.left+r.width/2)-ZX)/ZS,((r.top+r.height/2)-ZY)/ZS]}
+// captions
+function chunksOf(i){const ws=W.filter(w=>w[3]===i);let chunks=[],c=[];ws.forEach((w,k)=>{c.push(k);if(/[.,!?]$/.test(w[2])){chunks.push(c);c=[]}});if(c.length)chunks.push(c);
+ let out=[];const split=(se,n)=>{let r=[],j=0;for(let q=0;q<n;q++){const sz=Math.round((se.length-j)/(n-q));r.push(se.slice(j,j+sz));j+=sz}return r};chunks.forEach(se=>{let n=Math.ceil(se.length/3.5),parts=split(se,n);while(parts.some(p=>p.map(k=>ws[k][2]).join(" ").length>21)&&n<se.length){n++;parts=split(se,n)}out.push(...parts)});return [ws,out]}
+function caption(i,t){const [ws,out]=chunksOf(i);let cur=-1;ws.forEach((w,k)=>{if(t>=w[0]-0.02)cur=k});if(cur<0)cur=0;
+ const ch=out.find(c=>c.includes(cur))||out[0];const c0=ws[ch[0]][0];
+ const html=ch.map(k=>{const w=ws[k];const said=t>=w[0]-0.02;const on=said&&k===cur&&t<w[1]+0.25;const u=(t-w[0])/0.18;const sc=said?(1+0.14*(1-eo(u))*(u<1?Math.sin(Math.PI*cl(u)):0)):1;
+  return `<span class="${on?'on':said?'':'no'}" style="transform:scale(${sc.toFixed(3)}) translateY(${said?0:4}px)">${w[2].replace(/[.,]$/,'')}</span>`}).join('');
+ return [html,c0]}
+// helpers
+function pop(id,t0,t,base='',s0=0.3,t1=1e9){const e=$(id);const u=t-t0;if(u<0||t>t1){e.style.opacity=0;return}e.style.opacity=cl(u/0.08)*cl((t1-t)/0.2);e.style.transform=`${base} scale(${s0+(1-s0)*back(u/0.32)})`}
+function stamp(id,t0,t,rot){const e=$(id);const u=t-t0;if(u<0){e.style.opacity=0;return}e.style.opacity=cl(u/0.06);const s=u<0.18?2.4-1.4*eio(u/0.18):1+0.06*Math.exp(-(u-0.18)*10)*Math.sin((u-0.18)*40);e.style.transform=`rotate(${rot}deg) scale(${s})`}
+function shake(id,t0,t,amp=7){const u=t-t0;const e=$(id);if(u>0&&u<0.45){const d=amp*Math.exp(-u*9);e.style.transform=`translate(${Math.sin(u*70)*d}px,${Math.cos(u*55)*d*0.5}px)`}else e.style.transform='none'}
+function typ(s,t0,t,cps=16){if(t<t0)return '';return s.slice(0,Math.floor((t-t0)*cps)+1)}
+function grp(id,t0,t1,t,first=false){const e=$(id);if(t<t0-0.01||t>t1+0.35){e.style.opacity=0;return false}
+ const ui=first?1:eo((t-t0)/0.4),uo=t>t1?eo((t-t1)/0.35):0;e.style.opacity=ui*(1-uo);e.style.transform=`translate(${(1-ui)*70-uo*80}px,0) scale(${0.94+0.06*ui})`;e.style.transformOrigin='270px 480px';return true}
+function tapAt(id,t0,t){const e=$('tap2');const u=t-t0+0.1;if(u>0&&u<0.5){const [x,y]=wpos(id);e.style.left=x+'px';e.style.top=y+'px';e.style.opacity=u<0.15?cl(u/0.05):cl(1-(u-0.15)/0.35);e.style.transform=`scale(${u<0.15?1-0.2*(u/0.15):0.8+0.8*(u-0.15)/0.35})`}else e.style.opacity=0}
+function render(t){const i=scene(t),ts=t-S[i];
+ for(let g=0;g<8;g++)grp('s'+g,S[g]-0.1,g<7?S[g+1]-0.1:1e9,t,g==0);
+ let [fx,fy,s]=zoom(t);const intro=t<0.7?1-eo(t/0.7):0;s*=1+0.15*intro;
+ ZS=s;ZX=270-fx*s;ZY=470-fy*s+50*intro;$('world').style.transform=`translate(${ZX}px,${ZY}px) scale(${s})`;
+ ORBS.forEach((d,k)=>{const x=(k*97+t*(8+k%5*3))%560-10,y=(k*151+Math.sin(t*0.6+k)*30)%960;d.style.transform=`translate(${x}px,${y}px)`;d.style.opacity=0.25+0.35*Math.abs(Math.sin(t*0.8+k))});
+ const tt=$('title');if(i==0){tt.style.opacity=cl((t-0.02)/0.15)*cl((S[1]-0.1-t)/0.2);tt.style.transform=`translateY(${(1-eo(t/0.45))*-20}px)`;tt.querySelector('em').style.display=t>wt('isn',0)-0.05?'inline':'none'}else tt.style.opacity=0;
+ const pl=$('pill');if(i>=1&&t<ENDC){$('pn').textContent=i;$('pt').textContent=PT[i];pl.style.opacity=cl(ts/0.12);pl.style.transform=`translateX(-50%) scale(${0.7+0.3*back(ts/0.35)})`}else pl.style.opacity=0;
+ [...$('steps').children].forEach((d,k)=>{const on=i>=k+1;d.style.background=on?'#60A5FA':'rgba(255,255,255,.2)';d.style.width=(i==k+1)?'32px':'20px'});
+ // S0
+ const tR=wt('renting',0);stamp('st0',tR,t,-12);shake('p0',tR+0.12,t,9);pop('c0',tR+0.35,t,'translateX(-50%)',0.4);
+ // S1
+ const tDe=wt('decides',1),tRs=wt('restrict',1);pop('reach',tDe-0.15,t,'',0.5);
+ $('rbar').style.width=(100-82*eio((t-wt('sees',1))/1.1))+'%';$('rbar').style.background=t>wt('posts',1)?'linear-gradient(90deg,#F97316,#EF4444)':'linear-gradient(90deg,#22C55E,#84CC16)';
+ pop('c1',wt('posts',1)+0.25,t,'',0.4);
+ $('modal').style.opacity=cl((t-tRs)/0.15);$('modal').querySelector('.bx').style.transform=`scale(${t>tRs?0.6+0.4*back((t-tRs)/0.35):0.6})`;shake('p1',tRs+0.1,t,8);
+ // S2
+ const tSe=wt('search',2);$('q').innerHTML=typ('bloom bakery',tSe,t,15)+(t>tSe-0.3&&t<tSe+1.4&&Math.floor(t*3)%2==0?'<span style="color:#2563EB">|</span>':'');
+ const tFi=wt('find',2),tOl=wt('old',2),tMa=wt('many',2);
+ [['ra',tFi],['rb',tMa-0.35]].forEach(([id,t0])=>{const e=$(id);const u=t-t0;e.style.opacity=cl(u/0.15);e.style.transform=`translateY(${(1-eo(u/0.3))*16}px)`});
+ $('ra').style.filter=t>tMa?'grayscale(1)':'none';$('ra').style.opacity=t>tMa?0.5:$('ra').style.opacity;
+ $('raold').style.color=t>tOl?'#DC2626':'#475569';$('raold').style.fontWeight=t>tOl?700:500;$('raold').style.transform=t>tOl&&t<tOl+0.3?'scale(1.08)':'none';$('raold').style.transformOrigin='0 50%';
+ pop('n2a',wt('hear',2)-0.05,t,'rotate(-6deg)',0.3);pop('n2',tOl+0.25,t,'rotate(6deg)',0.3);$('rb').style.boxShadow=t>tMa+0.3?'0 0 0 3px #22C55E,0 8px 20px rgba(34,197,94,.35)':'0 2px 6px rgba(15,23,42,.08)';
+ tapAt('rb',tMa+0.3,t);pop('c2',wt('move',2)+0.1,t,'translateX(-50%)',0.4);
+ // S3
+ const b3=$('b3');{const u=t-S[3];b3.style.transform=`translateY(${(1-eo(u/0.5))*30}px)`}
+ stamp('st3',wt('own',3),t,-10);$('st3').style.opacity=t>wt('own',3)?cl((t-wt('own',3))/0.06)*cl((wt('answers',3)+0.2-t)/0.3):0;
+ [['q1',wt('answers',3)],['q2',wt('questions',3)],['q3',wt('questions',3)+0.3]].forEach(([id,t0])=>pop(id,t0,t,'',0.3));
+ pop('ck3',wt('any',3),t,'translateX(-50%)',0.4);pop('tr3',wt('trust',3)-0.05,t,'translateX(-50%)',0.4);
+ // S4
+ {const u=t-S[4];$('gbp').style.transform=`translateY(${(1-eo(u/0.5))*40}px)`}
+ pop('lb4',S[4]+0.2,t,'translateX(-50%)',0.5);pop('fr4',wt('free',4),t,'rotate(8deg)',0.3);
+ $('gq').innerHTML=typ('bakery near me',wt('so',4)-0.1,t,18)+(t>wt('so',4)-0.3&&t<wt('local',4)+0.6&&Math.floor(t*3)%2==0?'<span style="color:#2563EB">|</span>':'');
+ {const tp=wt('customers',4),u=t-tp,p=$('pin');p.style.opacity=u>0?1:0;p.style.transform=`translateY(${u>0?(-120*(1-eio(u/0.35))+(u>0.35&&u<0.6?-10*Math.sin((u-0.35)/0.25*Math.PI):0)):-120}px)`}
+ ['a1','a2','a3'].forEach((id,k)=>pop(id,wt('search',4)+k*0.15-0.2,t,'',0.5));pop('sm4',wt('maps',4),t,'translateX(-50%)',0.4);
+ // S5
+ pop('five',wt('5-page',5)-0.05,t,'',0.3);
+ [['g1','home'],['g2','about'],['g3','services'],['g4','contact'],['g5','reviews']].forEach(([id,w])=>{const t0=wt(w,5)-0.08;const e=$(id);const u=t-t0;e.style.opacity=cl(u/0.08);e.style.transform=`translateY(${(1-eo(u/0.35))*50}px) rotate(${(1-eo(u/0.4))*8}deg) scale(${u>0?0.7+0.3*back(u/0.35):0.7})`;e.querySelector('.ok').style.transform=`scale(${u>0.3?back((u-0.3)/0.3):0})`});
+ // S6
+ {const u=t-S[6];$('dom').style.opacity=cl(u/0.2);$('dom').style.transform=`translateY(${(1-eo(u/0.5))*30}px)`}
+ const tDo=wt('domain',6);$('dn').textContent=typ('bloombakery.com',tDo-0.25,t,22);$('dcar').style.opacity=t<tDo+0.6&&Math.floor(t*3)%2==0?1:0;
+ [['d1',wt('own',6)],['d2',wt('name',6)+0.15],['d3',wt('auto',6)]].forEach(([id,t0])=>{const e=$(id);const u=t-t0;e.style.opacity=cl(u/0.12);e.style.transform=`translateX(${(1-eo(u/0.3))*20}px)`});
+ {const tOn=wt('turned',6)+0.05,p=eio((t-tOn)/0.25);$('tg').style.background=p>0.5?'#22C55E':'#CBD5E1';$('tgk').style.transform=`translateX(${22*p}px)`}
+ {const u=t-wt('on',6,1)-0.1;const k=$('key');k.style.opacity=u>0?cl(u/0.1):0;k.style.transform=`rotate(${-30+30*eo(u/0.4)}deg) scale(${u>0?0.5+0.5*back(u/0.4):0.5})`}
+ pop('c6',wt('name',6)+0.5,t,'translateX(-50%)',0.4);
+ // S7
+ pop('n7',S[7]+0.3,t,'rotate(6deg)',0.3);pop('n7b',S[7]+0.5,t,'rotate(-6deg)',0.3);
+ const ct=$('cta');const tc=wt('comment',7);if(t>tc&&t<ENDC+0.3){const u=t-tc;ct.style.opacity=cl(u/0.12)*cl((ENDC+0.3-t)/0.3);ct.style.transform=`translateX(-50%) scale(${(0.6+0.4*back(u/0.4))*(1+0.03*Math.sin(t*7))})`}else ct.style.opacity=0;
+ // captions + end
+ const cap=$('cap');if(t<ENDC&&t>0){const [h,c0]=caption(i,t);cap.innerHTML=h;const u=(t-c0+0.02)/0.18;cap.style.opacity=cl(u*1.5);cap.style.transform=`translateY(${(1-eo(u))*14}px)`}else cap.style.opacity=t>=ENDC?cl(1-(t-ENDC)/0.2):0;
+ const ec=$('endc');const ue=t-ENDC;ec.style.opacity=cl(ue/0.4);
+ [['eic',0.1],['elg',0.25],['etx',0.4],['ebt',0.6],['edm',0.75]].forEach(([id,d])=>{const u=ue-d;const e=$(id);e.style.opacity=cl(u/0.2);e.style.transform=`translateY(${(1-eo(u/0.45))*24}px) scale(${u<0?0.8:0.8+0.2*back(u/0.45)})`});
+ $('flash').style.opacity=0;
+ $('blk').style.opacity=cl((t-(T.end-0.8))/0.8);
+}
+</script></body></html>
