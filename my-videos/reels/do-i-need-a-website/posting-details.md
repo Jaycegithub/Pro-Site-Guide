@@ -29,6 +29,12 @@ Comment "WEBSITE" and I'll send you the full free guide 👇
 
 #SmallBusiness #SmallBusinessTips #WebsiteTips #OwnYourWebsite #DigitalMarketing #prositeguide
 
+**Hashtags (already in the caption above; swap any of these in if you like):**
+#SmallBusiness #SmallBusinessTips #SmallBusinessOwner #WebsiteTips #OwnYourWebsite #DigitalMarketing #LocalBusiness #Entrepreneur #BusinessTips #prositeguide
+
+**Facebook has no separate tags box for Reels.** If Meta Business Suite shows a "Tags" or "Topics" field, use these keywords:
+do i need a website, small business website, website for small business, facebook page vs website, own your website, google business profile, domain name, small business tips, website tips, prositeguide
+
 ## Instagram Reel caption
 Your Facebook page isn't yours. You're only renting it. 😬
 
