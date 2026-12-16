@@ -1,0 +1,6 @@
+Case file: when was this web page published? Here are four clues.
+Clue one. Look near the title, or at the bottom of the page, for a date.
+Clue two. Open the page source, and search for date published.
+Clue three. Search Google, and check the date under the result.
+Clue four. The Wayback Machine shows when a page was first saved.
+Case closed. Comment date, and I'll send you the full guide.
