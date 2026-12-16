@@ -1,0 +1,7 @@
+Can't find your WordPress login page? Here's every way in.
+Type your domain, then slash W P admin.
+If that doesn't load, try slash W P login dot P H P.
+Forgot your password? Click lost your password, and reset it by email.
+Still stuck? Many hosting dashboards have a one click login.
+And if a security plugin changed your login address, bookmark it.
+Comment login, and I'll send you the full guide.
