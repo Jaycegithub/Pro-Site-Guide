@@ -1,0 +1,47 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Maple &amp; Co. Cleaning</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;color:#1f2937;background:#fff}
+a{color:inherit}
+.c{transition:all .6s ease}
+.gone{opacity:0!important;max-height:0!important;padding-top:0!important;padding-bottom:0!important;margin:0!important;overflow:hidden;border:0!important}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;border-bottom:1px solid #e5e7eb;max-height:80px;overflow:hidden}
+.logo{font-weight:800;font-size:19px;color:#14532d;text-decoration:none}.logo span{color:#ca8a04}
+nav a{margin-left:14px;font-size:14px;text-decoration:none;color:#374151}
+.burger{display:none}
+.hero{display:flex;gap:24px;align-items:center;padding:34px 24px 28px;background:#f0fdf4;max-height:600px}
+.hero h1{font-size:36px;line-height:1.15;margin:0 0 12px;color:#14532d;min-height:84px}
+.hero p{margin:0 0 18px;color:#4b5563;font-size:16px}
+.btn{display:inline-block;padding:11px 18px;border-radius:8px;background:#15803d;color:#fff;text-decoration:none;font-weight:700;font-size:15px;margin-right:8px;border:0}
+.btn.o{background:#fff;color:#15803d;border:2px solid #15803d}
+.ph{flex:0 0 250px;height:190px;border-radius:14px;background:linear-gradient(135deg,#86efac,#22c55e 60%,#166534);position:relative;overflow:hidden}
+.ph:after{content:'';position:absolute;left:30px;bottom:-30px;width:120px;height:150px;border-radius:60px 60px 0 0;background:rgba(255,255,255,.35)}
+form{display:none;max-height:0;opacity:0}
+form.show{display:block;max-height:400px;opacity:1;background:#fff;border:1px solid #d1d5db;border-radius:12px;padding:16px;max-width:380px}
+form input{display:block;width:100%;padding:11px;border:1px solid #d1d5db;border-radius:8px;margin-bottom:10px;font-size:15px}
+form .btn{width:100%;font-size:17px;padding:14px;background:#ca8a04}
+.trust{font-size:13px;color:#15803d;margin-top:8px;font-weight:600}
+section{padding:22px 24px;max-height:600px}
+h2{margin:0 0 12px;font-size:21px}
+.cards{display:flex;gap:12px}.card{flex:1;border:1px solid #e5e7eb;border-radius:10px;padding:12px;font-size:14px}.card b{display:block;margin-bottom:4px}.card a{color:#15803d;font-weight:600;font-size:13px}
+.news{background:#f9fafb}.post{display:block;margin:6px 0;color:#1d4ed8;font-size:14px}
+.nl{display:flex;gap:10px;align-items:center;background:#14532d;color:#fff;font-size:14px}.nl input{padding:9px;border-radius:6px;border:0;flex:1}.nl .btn{background:#ca8a04}
+footer{display:flex;justify-content:space-between;align-items:center;padding:16px 24px;font-size:13px;color:#6b7280;border-top:1px solid #e5e7eb;max-height:80px}
+.soc a{display:inline-block;width:30px;height:30px;border-radius:50%;background:#e5e7eb;margin-left:6px;text-align:center;line-height:30px;font-weight:700;color:#374151;text-decoration:none;font-size:12px}
+@media(max-width:600px){nav{display:none}.burger{display:block;font-size:22px}.hero{flex-direction:column;align-items:flex-start;padding:24px 18px}.hero h1{font-size:30px;min-height:0}.ph{display:none}form.show{max-width:none;width:100%}.cards{flex-direction:column}}
+</style></head><body>
+<header class="c" id="hd"><a class="logo" id="lg" href="#">Maple <span>&amp;</span> Co.</a><nav id="nav"><a href="#">Home</a><a href="#">About</a><a href="#">Services</a><a href="#">Pricing</a><a href="#">Blog</a><a href="#">Careers</a><a href="#">Contact</a></nav><span class="burger">☰</span></header>
+<div class="hero c"><div style="flex:1"><h1 id="h1">Welcome to Maple &amp; Co.</h1><p id="sub">Family-run cleaning since 2009. Homes, offices and more.</p>
+<div id="btns"><a class="btn" href="#">Learn more</a><a class="btn o" href="#">Our story</a></div>
+<form id="fm" class="c"><input placeholder="Your name"><input placeholder="Phone number"><button class="btn" type="button">Get my free quote</button><div class="trust">★★★★★ No spam. We reply within one day.</div></form>
+</div><div class="ph"></div></div>
+<section class="c cut"><h2>Our services</h2><div class="cards"><div class="card"><b>Homes</b>Weekly or one-off cleans. <a href="#">Read more</a></div><div class="card"><b>Offices</b>Before or after hours. <a href="#">Read more</a></div><div class="card"><b>Move-out</b>Get your deposit back. <a href="#">Read more</a></div></div></section>
+<section class="c cut news"><h2>From our blog</h2><a class="post" href="#">10 spring cleaning hacks</a><a class="post" href="#">We're hiring cleaners!</a></section>
+<section class="c cut nl">Get our newsletter <input placeholder="Email"><a class="btn" href="#">Subscribe</a></section>
+<footer class="c cut"><span>© Maple &amp; Co.</span><span class="soc"><a href="#">f</a><a href="#">in</a><a href="#">ig</a><a href="#">yt</a></span></footer>
+<script>
+window.exits=()=>[...document.querySelectorAll('a,button')].filter(e=>{const r=e.getBoundingClientRect();const st=getComputedStyle(e);return r.width>0&&r.height>0&&st.visibility!='hidden'&&+getComputedStyle(e.closest('.c')||document.body).opacity>0.5}).map(e=>{const r=e.getBoundingClientRect();return [r.left,r.top,r.width,r.height]});
+window.step1=()=>document.querySelectorAll('.cut').forEach(e=>e.classList.add('gone'));
+window.step2=(txt)=>new Promise(res=>{const h=document.getElementById('h1');let s=h.textContent;const del=()=>{if(s.length){s=s.slice(0,-1);h.textContent=s;setTimeout(del,22)}else add(0)};const add=i=>{if(i<=txt.length){h.textContent=txt.slice(0,i);setTimeout(()=>add(i+1),45)}else{document.getElementById('sub').textContent='Book by March 31. Homes and apartments.';res()}};del()});
+window.step3=()=>{document.getElementById('nav').style.cssText='transition:all .5s;opacity:0;transform:translateY(-10px)';setTimeout(()=>{document.getElementById('nav').style.display='none';const l=document.getElementById('lg');const s=document.createElement('span');s.className='logo';s.innerHTML=l.innerHTML;l.replaceWith(s)},500)};
+window.step4=()=>{const b=document.getElementById('btns');b.style.cssText='transition:all .4s;opacity:0';setTimeout(()=>{b.style.display='none';const f=document.getElementById('fm');f.style.display='block';requestAnimationFrame(()=>f.classList.add('show'))},400)};
+</script></body></html>
