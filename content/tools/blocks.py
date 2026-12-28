@@ -22,13 +22,19 @@ AFF = {
     "gd_backup": "https://www.jdoqocy.com/click-101932573-17258384",
     "gd_auctions": "https://www.jdoqocy.com/click-101932573-10419685",
     "gd_ddc": "https://www.anrdoezrs.net/click-101932573-15624319",
+    # Cloudways (own affiliate program; link already carries ?id=)
+    "cloudways": "https://www.cloudways.com/en/?id=2229219",
 }
 SITE = "https://prositeguide.com"
 
 
 def a(key, text, sub):
-    param = "sid" if key.startswith("gd_") else "subId1"  # CJ uses sid, impact.com uses subId1
-    return f'<a href="{AFF[key]}?{param}={sub}" target="_blank" rel="sponsored nofollow noopener">{text}</a>'
+    if key == "cloudways":  # no per-article sub-ID
+        url = AFF[key]
+    else:
+        param = "sid" if key.startswith("gd_") else "subId1"  # CJ uses sid, impact.com uses subId1
+        url = f"{AFF[key]}?{param}={sub}"
+    return f'<a href="{url}" target="_blank" rel="sponsored nofollow noopener">{text}</a>'
 
 
 def il(slug, text):

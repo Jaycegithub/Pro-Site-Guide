@@ -11,7 +11,7 @@ These are the owner's instructions. Follow them in every session.
 - Every article is at least 2,000 words.
 - Audience is general (small businesses, professionals, creators). Do not write new articles for law firms only.
 - Add affiliate links only where they genuinely fit (Automattic: WordPress.com, Jetpack, Pressable, WooCommerce,
-  Akismet, Sensei, WP Job Manager; Namecheap; GoDaddy via CJ, see `content/affiliates/godaddy-cj-links.md`). Use rel="sponsored nofollow noopener".
+  Akismet, Sensei, WP Job Manager; Namecheap; GoDaddy via CJ; Cloudways. All links and keys are listed in `content/affiliates/README.md`). Use rel="sponsored nofollow noopener".
 - Verify facts on official sources before publishing; leave out anything that can't be confirmed.
 - After publishing or scheduling, confirm the post is actually live (scheduled posts have missed their time before).
 

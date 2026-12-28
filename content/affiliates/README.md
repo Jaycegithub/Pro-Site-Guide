@@ -1,0 +1,10 @@
+# Affiliate programs
+
+Use affiliate links only where they genuinely help the reader. Always use `rel="sponsored nofollow noopener"` and `target="_blank"`, and a disclosure at the top of the article. Never copy prices from link names or banners; check the brand's official site first.
+
+| Brand | Network | Link or key | Per-article tracking | Notes |
+|---|---|---|---|---|
+| WordPress.com, Jetpack, Pressable, WooCommerce, Akismet, Sensei, WP Job Manager | impact.com (Automattic) | `a('wpcom' / 'jetpack' / ...)` in `content/tools/blocks.py` | `?subId1=<slug>` (added automatically) | |
+| Namecheap | impact.com | `nc()` in `content/tools/example_articles.py` | `subId1=<slug>` | Deep links with `&u=<page>` |
+| GoDaddy | CJ | `a('gd_domain' / 'gd_hosting' / ...)`, full list in `godaddy-cj-links.md` | `?sid=<slug>` (added automatically) | |
+| Cloudways | Cloudways' own affiliate program | `a('cloudways', ...)`, link https://www.cloudways.com/en/?id=2229219 | none (the link already has `?id=`) | Managed cloud hosting. Fits hosting comparisons, WordPress speed, moving to a new host, agencies and growing sites. Cloudflare blocks automated checks of cloudways.com from our cloud tools, so test the link in a normal browser. |
