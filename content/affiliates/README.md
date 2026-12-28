@@ -1,5 +1,7 @@
 # Affiliate programs
 
+**Master list:** `all-affiliate-links.tsv` has every saved link (213) in one table: program, network, asset name, tracking link, landing page, blocks.py key, coupon and expiry. Latest article audit: `article-fit-audit-2026-12-28.md`.
+
 Use affiliate links only where they genuinely help the reader. Always use `rel="sponsored nofollow noopener"` and `target="_blank"`, and a disclosure at the top of the article. Never copy prices from link names or banners; check the brand's official site first.
 
 | Brand | Network | Link or key | Per-article tracking | Notes |
