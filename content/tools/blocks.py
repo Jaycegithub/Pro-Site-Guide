@@ -51,6 +51,19 @@ AFF = {
     # Other impact.com programs (see content/affiliates/impact-programs.md)
     "inmotion": "https://partners.inmotionhosting.com/m4A93a",
     "hover": "https://hover-affiliates.pxf.io/k4dBOd",
+    # InMotion and Hover product links (full list: content/affiliates/inmotion-hover-assets.tsv)
+    "im_pricing": "https://partners.inmotionhosting.com/c/8231073/3781903/4222?p_prod=pricing&p_type=pricing",
+    "im_shared": "https://partners.inmotionhosting.com/c/8231073/353729/4222?p_prod=bh&p_type=bh",
+    "im_wp": "https://partners.inmotionhosting.com/c/8231073/353730/4222?p_prod=wp&p_type=wp-promo",
+    "im_woo": "https://partners.inmotionhosting.com/c/8231073/900210/4222?p_type=woocommerce-hosting&p_prod=wp",
+    "im_vps": "https://partners.inmotionhosting.com/c/8231073/832689/4222?p_prod=vps&p_type=vps-hosting",
+    "im_managed_vps": "https://partners.inmotionhosting.com/c/8231073/4219948/4222?p_prod=mvps&p_type=managed-vps",
+    "im_domains": "https://partners.inmotionhosting.com/c/8231073/875877/4222?p_type=domains&p_prod=domains",
+    "im_reseller": "https://partners.inmotionhosting.com/c/8231073/353727/4222?p_type=reseller-hosting&p_prod=rh",
+    "hover_email": "https://hover-affiliates.pxf.io/c/8231073/1965765/9658",
+    "hover_com": "https://hover-affiliates.pxf.io/c/8231073/1965763/9658",
+    "hover_org": "https://hover-affiliates.pxf.io/c/8231073/1965764/9658",
+    "hover_ca": "https://hover-affiliates.pxf.io/c/8231073/1965761/9658",
     # GoDaddy via CJ (see content/affiliates/godaddy-cj-links.md)
     "gd_domain": "https://www.tkqlhce.com/click-101932573-11067151",
     "gd_home": "https://www.dpbolvw.net/click-101932573-10378406",
@@ -77,7 +90,8 @@ def a(key, text, sub):
         url = AFF[key]
     else:
         param = "sid" if key.startswith("gd_") else "subId1"  # CJ uses sid, impact.com uses subId1
-        url = f"{AFF[key]}?{param}={sub}"
+        sep = "&" if "?" in AFF[key] else "?"  # some links already carry parameters
+        url = f"{AFF[key]}{sep}{param}={sub}"
     return f'<a href="{url}" target="_blank" rel="sponsored nofollow noopener">{text}</a>'
 
 
