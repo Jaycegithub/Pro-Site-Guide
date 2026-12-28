@@ -13,4 +13,4 @@ All four default links were tested on 28 Dec 2026 and redirect with tracking.
 
 Coupon (Automattic): Pressable "15% off first month", code shown as 2025PRESS15AFF but the description says PRESS15. Confirm the code before publishing it. Link: https://automattic.pxf.io/c/8231073/2032738/22744
 
-Full Automattic text-link list: `automattic-assets.tsv`. Namecheap assets: to be added.
+Full Automattic text-link list: `automattic-assets.tsv`. Namecheap assets: `namecheap-assets.tsv` (26 coupons, 28 text links).

@@ -38,6 +38,16 @@ AFF = {
     "jp_creator": "https://automattic.pxf.io/c/8231073/1946463/22744",
     "jp_videopress": "https://automattic.pxf.io/c/8231073/1946475/22744",
     "jp_ai": "https://automattic.pxf.io/c/8231073/1946454/22744",
+    # Namecheap product links (full list: content/affiliates/namecheap-assets.tsv; deep links: nc() in example_articles.py)
+    "nc_domains": "https://namecheap.pxf.io/c/8231073/2176068/5618",
+    "nc_hosting": "https://namecheap.pxf.io/c/8231073/2176070/5618",
+    "nc_bundle": "https://namecheap.pxf.io/c/8231073/738164/5618",
+    "nc_ssl": "https://namecheap.pxf.io/c/8231073/408767/5618",
+    "nc_beast": "https://namecheap.pxf.io/c/8231073/675272/5618",
+    "nc_starter_kit": "https://namecheap.pxf.io/c/8231073/4215547/5618",
+    "nc_vpn": "https://namecheap.pxf.io/c/8231073/4206964/5618",
+    "nc_vps": "https://namecheap.pxf.io/c/8231073/624643/5618",
+    "nc_promos": "https://namecheap.pxf.io/c/8231073/471235/5618",
     # Other impact.com programs (see content/affiliates/impact-programs.md)
     "inmotion": "https://partners.inmotionhosting.com/m4A93a",
     "hover": "https://hover-affiliates.pxf.io/k4dBOd",
