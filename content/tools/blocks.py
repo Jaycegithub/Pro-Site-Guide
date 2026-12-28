@@ -9,6 +9,38 @@ AFF = {
     "akismet": "https://automattic.pxf.io/c/8231073/2021511/22744",
     "sensei": "https://automattic.pxf.io/c/8231073/2021367/22744",
     "wpjm": "https://automattic.pxf.io/c/8231073/2021366/22744",
+    # More Automattic assets (full list: content/affiliates/automattic-assets.tsv)
+    "wpcom_pricing": "https://automattic.pxf.io/c/8231073/1919835/22744",
+    "wpcom_builder": "https://automattic.pxf.io/c/8231073/1927397/22744",
+    "wpcom_ai_builder": "https://automattic.pxf.io/c/8231073/3818201/22744",
+    "wpcom_domains": "https://automattic.pxf.io/c/8231073/1946432/22744",
+    "wpcom_ecommerce": "https://automattic.pxf.io/c/8231073/1919844/22744",
+    "wpcom_business": "https://automattic.pxf.io/c/8231073/4050133/22744",
+    "wpcom_blog": "https://automattic.pxf.io/c/8231073/2101725/22744",
+    "wpcom_themes": "https://automattic.pxf.io/c/8231073/3134192/22744",
+    "wpcom_course": "https://automattic.pxf.io/c/8231073/1946433/22744",
+    "wpcom_design": "https://automattic.pxf.io/c/8231073/2021365/22744",
+    "wpcom_studio": "https://automattic.pxf.io/c/8231073/3134357/22744",
+    "wpcom_vs_wix": "https://automattic.pxf.io/c/8231073/2101727/22744",
+    "wpcom_vs_godaddy": "https://automattic.pxf.io/c/8231073/2101731/22744",
+    "woocommerce": "https://automattic.pxf.io/c/8231073/1946428/22744",
+    "woopayments": "https://automattic.pxf.io/c/8231073/1969108/22744",
+    "pressable_pricing": "https://automattic.pxf.io/c/8231073/3134347/22744",
+    "pressable_woo": "https://automattic.pxf.io/c/8231073/3436741/22744",
+    "spacefast": "https://automattic.pxf.io/c/8231073/4151926/22744",
+    "jp_backup": "https://automattic.pxf.io/c/8231073/1946456/22744",
+    "jp_boost": "https://automattic.pxf.io/c/8231073/1946457/22744",
+    "jp_security": "https://automattic.pxf.io/c/8231073/1946472/22744",
+    "jp_scan": "https://automattic.pxf.io/c/8231073/1946464/22744",
+    "jp_antispam": "https://automattic.pxf.io/c/8231073/1946455/22744",
+    "jp_stats": "https://automattic.pxf.io/c/8231073/1946474/22744",
+    "jp_social": "https://automattic.pxf.io/c/8231073/1946473/22744",
+    "jp_creator": "https://automattic.pxf.io/c/8231073/1946463/22744",
+    "jp_videopress": "https://automattic.pxf.io/c/8231073/1946475/22744",
+    "jp_ai": "https://automattic.pxf.io/c/8231073/1946454/22744",
+    # Other impact.com programs (see content/affiliates/impact-programs.md)
+    "inmotion": "https://partners.inmotionhosting.com/m4A93a",
+    "hover": "https://hover-affiliates.pxf.io/k4dBOd",
     # GoDaddy via CJ (see content/affiliates/godaddy-cj-links.md)
     "gd_domain": "https://www.tkqlhce.com/click-101932573-11067151",
     "gd_home": "https://www.dpbolvw.net/click-101932573-10378406",
@@ -31,7 +63,7 @@ SITE = "https://prositeguide.com"
 
 
 def a(key, text, sub):
-    if key in ("cloudways", "memberpress"):  # no per-article sub-ID
+    if key in ("cloudways", "memberpress", "inmotion", "hover"):  # no per-article sub-ID
         url = AFF[key]
     else:
         param = "sid" if key.startswith("gd_") else "subId1"  # CJ uses sid, impact.com uses subId1
