@@ -38,7 +38,7 @@ Follow `/CLAUDE.md` (standing rules) as well as this file.
 - Copy the structure of `example_articles.py`: DISCLOSURE (only if there are affiliate links), Quick answer,
   Key takeaways, QUICK box, question-style H2s, tables, FAQ, Conclusion, a psg-related-money line, sources.
 - Affiliate links only where they genuinely fit (`a('jetpack', text, sub)` etc. in blocks.py; Namecheap
-  helper `nc()` is in example_articles.py). Internal links only to slugs that exist.
+  helper `nc()` is in example_articles.py; GoDaddy keys `gd_*` are listed in `content/affiliates/godaddy-cj-links.md`). Internal links only to slugs that exist.
 - Save the module as `content/daily-articles-<yyyy-mm>/<mmdd>_article.py`.
 
 ## 4. Featured image

@@ -9,12 +9,26 @@ AFF = {
     "akismet": "https://automattic.pxf.io/c/8231073/2021511/22744",
     "sensei": "https://automattic.pxf.io/c/8231073/2021367/22744",
     "wpjm": "https://automattic.pxf.io/c/8231073/2021366/22744",
+    # GoDaddy via CJ (see content/affiliates/godaddy-cj-links.md)
+    "gd_domain": "https://www.tkqlhce.com/click-101932573-11067151",
+    "gd_home": "https://www.dpbolvw.net/click-101932573-10378406",
+    "gd_hosting": "https://www.dpbolvw.net/click-101932573-10378494",
+    "gd_wp_hosting": "https://www.kqzyfj.com/click-101932573-14505098",
+    "gd_builder": "https://www.anrdoezrs.net/click-101932573-17374779",
+    "gd_m365": "https://www.jdoqocy.com/click-101932573-11725882",
+    "gd_email": "https://www.jdoqocy.com/click-101932573-17173101",
+    "gd_ssl": "https://www.dpbolvw.net/click-101932573-11658701",
+    "gd_security": "https://www.dpbolvw.net/click-101932573-12995378",
+    "gd_backup": "https://www.jdoqocy.com/click-101932573-17258384",
+    "gd_auctions": "https://www.jdoqocy.com/click-101932573-10419685",
+    "gd_ddc": "https://www.anrdoezrs.net/click-101932573-15624319",
 }
 SITE = "https://prositeguide.com"
 
 
 def a(key, text, sub):
-    return f'<a href="{AFF[key]}?subId1={sub}" target="_blank" rel="sponsored nofollow noopener">{text}</a>'
+    param = "sid" if key.startswith("gd_") else "subId1"  # CJ uses sid, impact.com uses subId1
+    return f'<a href="{AFF[key]}?{param}={sub}" target="_blank" rel="sponsored nofollow noopener">{text}</a>'
 
 
 def il(slug, text):
