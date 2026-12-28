@@ -646,5 +646,29 @@
    "It takes 2 minutes in most builders"
   ],
   "status": "planned"
+ },
+ {
+  "date": "2027-01-01",
+  "sheet_row": 41,
+  "captions_row": 37,
+  "title": "How to Start an Online Business: Step-by-Step Checklist (2027)",
+  "slug": "start-an-online-business",
+  "primary_keyword": "how to start an online business",
+  "secondary_keywords": "starting a business checklist; start a business checklist; free llc; how to start an llc online; how to form an llc online; starting a business checklist pdf; how to start an online business for free",
+  "angle": "New Year launch checklist for a general audience (small businesses, freelancers, creators): from idea to first sale, with the online setup done right (name check, domain, business email, simple website, payments, legal pages, Google Business Profile). Includes a US section on forming an LLC online (state fee always applies, EIN is separate and free from the IRS) and short notes for readers outside the US (register with your own government's business registry). Ends with a printable checklist table. Don't repeat our existing guides; link to them for the detailed steps.",
+  "internal_links": "how-to-choose-a-domain-name; how-to-start-a-wordpress-website; do-i-need-a-website; law-firm-business-email (domain email setup); email-signature; how-to-make-an-invoice; website-privacy-policy; google-business-profile-law-firms; create-a-newsletter; sell-digital-downloads-wordpress; link-in-bio-page; best-web-hosting-for-beginners",
+  "affiliate_or_money": "Affiliate: Namecheap Business Starter Kit (blocks.py key nc_starter_kit, fixed $200 commission; US only; verify on namecheap.com what is included, that the LLC is filed through Tailor Brands, that you still pay the state filing fee, that the EIN is not included, and what renews after year one), Namecheap domains/email, GoDaddy (gd_domain), WordPress.com (wpcom_builder), WooCommerce for selling. Services: website setup.",
+  "social_hook": "Starting a business in 2027? Here's the checklist to get it online, step by step.",
+  "tips_the_article_must_cover": [
+   "Check the name before you buy anything: business registry, trademark search, domain and social handles",
+   "Choose a business structure; in the US, an LLC is filed with your state and the state fee always applies, even with a 'free LLC' service",
+   "Get a free EIN directly from the IRS (never pay a third party for it)",
+   "Open a separate business bank account",
+   "Get a domain and a business email address on it",
+   "Launch a simple website first (homepage, services, contact, privacy policy) and add a Google Business Profile if you serve local customers",
+   "Set up a way to get paid (invoices, online payments or a shop)",
+   "Free printable checklist table at the end"
+  ],
+  "status": "planned"
  }
 ]
