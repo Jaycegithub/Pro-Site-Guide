@@ -24,12 +24,14 @@ AFF = {
     "gd_ddc": "https://www.anrdoezrs.net/click-101932573-15624319",
     # Cloudways (own affiliate program; link already carries ?id=)
     "cloudways": "https://www.cloudways.com/en/?id=2229219",
+    # MemberPress (own affiliate program)
+    "memberpress": "https://memberpress.com/?aff=prositeguide",
 }
 SITE = "https://prositeguide.com"
 
 
 def a(key, text, sub):
-    if key == "cloudways":  # no per-article sub-ID
+    if key in ("cloudways", "memberpress"):  # no per-article sub-ID
         url = AFF[key]
     else:
         param = "sid" if key.startswith("gd_") else "subId1"  # CJ uses sid, impact.com uses subId1
