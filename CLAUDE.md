@@ -22,8 +22,9 @@ These are the owner's instructions. Follow them in every session.
 
 ## Planning spreadsheet
 
-- Google Sheet ID: 175OG7f6SlBm-aY2Yho4GUsIg-5na-vVNt-99Do4CAR0 (tabs: Dec Ranking Plan, Social Media Plan,
-  Post Captions, KE Credit Budget, Keyword Bank, Weekly Scorecard, Daily Blog Plan, Competitors).
+- Google Sheet ID: 175OG7f6SlBm-aY2Yho4GUsIg-5na-vVNt-99Do4CAR0 (working tabs: Daily Blog Plan and Post Captions;
+  also KE Credit Budget, Keyword Bank, Weekly Scorecard, Competitors, and Social Media Plan for platform strategy only.
+  Dec Ranking Plan and the December calendar in Social Media Plan are hidden and no longer updated).
 
 ## Daily article
 

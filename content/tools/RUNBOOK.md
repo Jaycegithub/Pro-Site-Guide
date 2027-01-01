@@ -23,8 +23,7 @@ Follow `/CLAUDE.md` (standing rules) as well as this file.
 - `from wp import all_posts` and compare today's title, primary and secondary keywords against EVERY
   post's title and H2/H3 headings (published, scheduled, draft).
 - If an existing article already covers the topic or has a section on it, do NOT write it. Pick a new topic
-  with real search volume (see step 2), update the Daily Blog Plan row (C to N, Q, R, S), the Social Media Plan
-  hook and the Post Captions row, then continue.
+  with real search volume (see step 2), update the Daily Blog Plan row (C to N, Q, R, S) and the Post Captions row, then continue.
 - Write the result in column Q.
 
 ## 2. Keywords Everywhere (only if a new topic is needed)
